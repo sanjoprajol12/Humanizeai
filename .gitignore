@@ -1,0 +1,10 @@
+.pgdata/
+.env
+node_modules/
+dist/
+test-results/
+ai-service/models/
+training/.venv/
+training/private/
+training/runs/
+__pycache__/
