@@ -1,0 +1,302 @@
+@import "tailwindcss/utilities.css" layer(utilities);
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  color: #163d36;
+  background: #fafbf8;
+  font:
+    15px/1.55 system-ui,
+    sans-serif;
+}
+button,
+.brand,
+h4,
+.bar,
+header,
+.options,
+.segments,
+.v-btn__content {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+button,
+select {
+  cursor: pointer;
+}
+button:hover {
+  color: #15846a;
+}
+button {
+  font-weight: 600;
+}
+svg.lucide {
+  width: 18px;
+}
+.brand {
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.8px;
+}
+.brand svg {
+  width: 32px;
+  height: 32px;
+}
+.auth {
+  display: grid;
+  grid-template-columns: 48% auto;
+  min-height: 100dvh;
+}
+.cover {
+  position: relative;
+  background: #e0eddb;
+  overflow: hidden;
+  padding: 7vh 6vw;
+}
+.cover > svg {
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 100%;
+  max-height: 55%;
+  object-fit: cover;
+}
+h1,
+h2 {
+  font:
+    normal clamp(48px, 5.2vw, 90px)/1.06 Georgia,
+    serif;
+  letter-spacing: -0.05em;
+}
+h1 {
+  margin: 10vh 0 24px;
+}
+h1 i {
+  color: #367868;
+}
+.cover p {
+  font-size: 17px;
+}
+.cover p,
+h1 {
+  position: relative;
+  z-index: 1;
+}
+.center {
+  display: grid;
+  place-items: center;
+  padding: 40px 24px;
+}
+form {
+  width: min(100%, 392px);
+}
+h2 {
+  font-size: 40px;
+}
+p {
+  color: #59706b;
+  margin: 12px 0;
+}
+form p {
+  margin-bottom: 32px;
+}
+label {
+  font-size: 14px;
+  font-weight: 600;
+}
+form label {
+  display: block;
+  margin: 18px 0;
+}
+input,
+select {
+  background: white;
+  border: 1px solid #d5ddd9;
+  border-radius: 9px;
+  padding: 12px 14px;
+  font-weight: 400;
+  color: #183932;
+}
+input {
+  display: block;
+  margin-top: 7px;
+  width: 100%;
+  height: 50px;
+}
+select {
+  appearance: auto;
+  padding: 8px;
+  margin-left: 8px;
+}
+input:focus,
+textarea:focus {
+  outline: 2px solid #699d8e;
+}
+.v-btn {
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  font-weight: 600 !important;
+}
+form .v-btn {
+  margin: 10px 0 24px;
+}
+footer {
+  text-align: center;
+}
+footer button {
+  display: inline;
+  color: #18735b;
+}
+p[role="alert"] {
+  color: #a13729;
+}
+.mobile {
+  display: none;
+}
+header,
+.bar {
+  justify-content: space-between;
+}
+header {
+  padding: 18px 4%;
+  background: white;
+  border-bottom: 1px solid #dde4dd;
+}
+fieldset {
+  display: grid;
+  border: none;
+  grid-template-columns: 240px minmax(0, 1fr);
+  min-height: calc(100dvh - 70px);
+  min-width: 0;
+}
+aside {
+  background: #eef3ec;
+  padding: 32px 20px;
+  min-width: 0;
+}
+h4 {
+  margin: 30px 0 12px;
+}
+.doc {
+  width: 100%;
+  display: block;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  text-align: left;
+  padding: 10px;
+  font-size: 14px;
+  border-radius: 7px;
+  font-weight: 500;
+}
+article {
+  padding: 44px 4vw;
+  min-width: 0;
+}
+article p,
+aside p,
+small {
+  font-size: 13px;
+}
+.options {
+  margin: 24px 0;
+  flex-wrap: wrap;
+  gap: 22px;
+}
+.segments {
+  padding: 4px;
+  background: #edf0ec;
+  border-radius: 10px;
+  gap: 2px;
+}
+.segments button {
+  font-size: 13px;
+  padding: 7px 12px;
+  border-radius: 7px;
+}
+.selected {
+  background: #d1e7db;
+  color: #115b4a;
+}
+.editors {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 1px solid #d7dfda;
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  margin-top: 16px;
+}
+.editors section {
+  padding: 20px;
+  min-width: 0;
+}
+.editors section + section {
+  border-left: 1px solid #dce4df;
+  background: #f7faf6;
+}
+.editors .bar {
+  min-height: 40px;
+}
+textarea {
+  display: block;
+  width: 100%;
+  min-height: 38vh;
+  margin: 12px 0;
+  resize: vertical;
+  font:
+    18px/1.7 Georgia,
+    serif;
+  color: #203932;
+}
+@media (max-width: 900px) {
+  .auth,
+  .editors,
+  fieldset {
+    grid-template-columns: 1fr;
+  }
+  .cover {
+    display: none;
+  }
+  .mobile {
+    display: flex;
+    margin-bottom: 55px;
+  }
+  aside {
+    padding: 14px;
+    max-height: 165px;
+    overflow: auto;
+  }
+  h4 {
+    margin: 10px 0;
+  }
+  h2 {
+    font-size: 32px;
+  }
+  article {
+    padding: 24px 16px;
+  }
+  .bar {
+    flex-wrap: wrap;
+  }
+  textarea {
+    min-height: 200px;
+  }
+  .editors section + section {
+    border-top: 1px solid #dce4df;
+  }
+  .segments button {
+    padding: 7px 9px;
+  }
+}
+header {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.train-link {
+  background: #e0eee7;
+  padding: 6px 12px;
+  border-radius: 8px;
+}

@@ -1,0 +1,537 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "HumanWrite AI",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "/api/v1"
+    }
+  ],
+  "paths": {
+    "/auth/register": {
+      "post": {
+        "summary": "Create an account and session",
+        "responses": {
+          "200": {
+            "description": "Create an account and session"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "email",
+                  "password",
+                  "name"
+                ],
+                "properties": {
+                  "email": {
+                    "type": "string",
+                    "format": "email"
+                  },
+                  "password": {
+                    "type": "string",
+                    "minLength": 8,
+                    "maxLength": 72
+                  },
+                  "name": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/login": {
+      "post": {
+        "summary": "Start a session",
+        "responses": {
+          "200": {
+            "description": "Start a session"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "email",
+                  "password"
+                ],
+                "properties": {
+                  "email": {
+                    "type": "string",
+                    "format": "email"
+                  },
+                  "password": {
+                    "type": "string",
+                    "minLength": 8,
+                    "maxLength": 72
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/me": {
+      "get": {
+        "summary": "Read user, writing modes, intensities and provider availability",
+        "responses": {
+          "200": {
+            "description": "Read user, writing modes, intensities and provider availability"
+          }
+        }
+      }
+    },
+    "/auth/logout": {
+      "post": {
+        "summary": "End session",
+        "responses": {
+          "204": {
+            "description": "End session"
+          }
+        }
+      }
+    },
+    "/documents": {
+      "post": {
+        "summary": "Create or append a draft revision",
+        "responses": {
+          "200": {
+            "description": "Create or append a draft revision"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "text"
+                ],
+                "properties": {
+                  "text": {
+                    "type": "string",
+                    "maxLength": 15000
+                  },
+                  "document_id": {
+                    "type": "string",
+                    "format": "uuid"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "summary": "List owned documents ordered by last update",
+        "responses": {
+          "200": {
+            "description": "List owned documents ordered by last update"
+          }
+        },
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        ]
+      }
+    },
+    "/documents/{id}/revisions": {
+      "get": {
+        "summary": "List revisions newest first",
+        "responses": {
+          "200": {
+            "description": "List revisions newest first"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        ]
+      }
+    },
+    "/documents/{id}": {
+      "delete": {
+        "summary": "Delete document and revisions",
+        "responses": {
+          "204": {
+            "description": "Delete document and revisions"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/text/normalize": {
+      "post": {
+        "summary": "Normalize line endings and trailing spaces",
+        "responses": {
+          "200": {
+            "description": "Normalize line endings and trailing spaces"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "text"
+                ],
+                "properties": {
+                  "text": {
+                    "type": "string",
+                    "maxLength": 15000
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/text/process": {
+      "post": {
+        "summary": "Refine text and save a revision",
+        "responses": {
+          "200": {
+            "description": "Refine text and save a revision"
+          },
+          "503": {
+            "description": "Missing provider configuration"
+          },
+          "502": {
+            "description": "Provider failure"
+          },
+          "504": {
+            "description": "Provider timeout"
+          },
+          "422": {
+            "description": "Invalid input or changed protected tokens"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "text",
+                  "mode",
+                  "intensity"
+                ],
+                "properties": {
+                  "text": {
+                    "type": "string",
+                    "maxLength": 15000
+                  },
+                  "document_id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "mode": {
+                    "type": "string"
+                  },
+                  "intensity": {
+                    "type": "string",
+                    "enum": [
+                      "Light",
+                      "Balanced",
+                      "Advanced"
+                    ]
+                  },
+                  "style": {
+                    "type": "string",
+                    "maxLength": 300,
+                    "description": "Required for Custom mode"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/feedback": {
+      "post": {
+        "summary": "Rate a generated revision",
+        "responses": {
+          "204": {
+            "description": "Rate a generated revision"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "revision_id",
+                  "helpful"
+                ],
+                "properties": {
+                  "revision_id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "helpful": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/training": {
+      "get": {
+        "summary": "List personal training samples, jobs and the active candidate",
+        "responses": {
+          "200": {
+            "description": "List personal training samples, jobs and the active candidate"
+          }
+        }
+      }
+    },
+    "/training/runs": {
+      "post": {
+        "summary": "Queue collection or CPU training",
+        "responses": {
+          "200": {
+            "description": "Queue collection or CPU training"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "action"
+                ],
+                "properties": {
+                  "action": {
+                    "type": "string",
+                    "enum": [
+                      "collect",
+                      "train"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/training/samples": {
+      "post": {
+        "summary": "Add pending pairs for review",
+        "responses": {
+          "200": {
+            "description": "Add pending pairs for review"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "permission",
+                  "rows"
+                ],
+                "properties": {
+                  "permission": {
+                    "type": "boolean",
+                    "enum": [
+                      true
+                    ]
+                  },
+                  "rows": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 50,
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "source": {
+                          "type": "string"
+                        },
+                        "original": {
+                          "type": "string"
+                        },
+                        "preferred": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "source",
+                        "original",
+                        "preferred"
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "format": "binary"
+                  },
+                  "permission": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "permission",
+                  "file"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/training/samples/{id}": {
+      "patch": {
+        "summary": "Approve with permission, preferred text and split, or reject",
+        "responses": {
+          "200": {
+            "description": "Approve with permission, preferred text and split, or reject"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "status"
+                ],
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "approved",
+                      "rejected"
+                    ]
+                  },
+                  "permission": {
+                    "type": "boolean"
+                  },
+                  "split": {
+                    "type": "string",
+                    "enum": [
+                      "train",
+                      "validation",
+                      "test"
+                    ]
+                  },
+                  "preferred": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/training/active": {
+      "post": {
+        "summary": "Select a ready personal candidate or send null to restore the default",
+        "responses": {
+          "200": {
+            "description": "Select a ready personal candidate or send null to restore the default"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "id"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "format": "uuid",
+                    "nullable": true
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

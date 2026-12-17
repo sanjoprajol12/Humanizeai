@@ -1,0 +1,30 @@
+{
+  "name": "frontend",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node ensure-local-db.mjs && vite",
+    "test": "vitest run src",
+    "build": "vue-tsc --noEmit && vite build",
+    "e2e": "playwright test e2e"
+  },
+  "dependencies": {
+    "vue": "3.5.47",
+    "vuetify": "3.13.8",
+    "lucide-vue-next": "1.0.0",
+    "pinia": "4.1.0",
+    "axios": "1.22.0",
+    "vue-router": "4.6.5"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "vite": "7.3.8",
+    "vue-tsc": "3.3.4",
+    "@vitejs/plugin-vue": "6.0.7",
+    "tailwindcss": "4.3.5",
+    "@tailwindcss/vite": "4.3.5",
+    "@playwright/test": "1.66.0",
+    "prettier": "3.10.3",
+    "vitest": "4.1.12"
+  }
+}
