@@ -8,3 +8,4 @@ training/.venv/
 training/private/
 training/runs/
 __pycache__/
+/docs/research/
