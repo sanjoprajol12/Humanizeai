@@ -1,6 +1,3 @@
-<<<<<<< HEAD
-# Humanizeai
-=======
 # HumanWrite AI
 
 This local Laravel 13 and Vue 3 workspace was reconstructed from the visible development conversation. It has a fresh private PostgreSQL database and a new application key. No prior accounts, documents or personal adapters are included.
@@ -59,4 +56,3 @@ Training opens a private studio. Auto Train collects up to four passages from a 
 Run php artisan test from backend, pnpm test and pnpm build from frontend, node --test passage.test.mjs from ai-service and .venv/bin/python -m unittest from training. Browser tests use the development servers and create test accounts, so use an isolated test database. Set CHROME_PATH for local Chromium, TEST_LOCAL_MODEL=1 for CPU inference, TEST_ADAPTER=1 for synthetic training and TEST_ARTICLES=1 for online article collection. Run pnpm e2e --workers=1.
 
 [API contracts](docs/api/openapi.json) use same-origin session cookies. Fetch /sanctum/csrf-cookie and send the decoded XSRF-TOKEN cookie as X-XSRF-TOKEN for writes.
->>>>>>> master
