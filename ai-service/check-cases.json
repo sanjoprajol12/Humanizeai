@@ -19,5 +19,8 @@
   {"source": "The trees cool the street.", "text": "The trees cool the street, as Smith found.", "ok": false},
   {"source": "The details remain unverified.", "text": "The details are confirmed.", "ok": false},
   {"source": "It is a midscale brand.", "text": "It is a -range brand.", "ok": false},
-  {"source": "The brand is in Accor’s division.", "text": "The brand is in Accors division.", "ok": false}
+  {"source": "The brand is in Accor’s division.", "text": "The brand is in Accors division.", "ok": false},
+  {"source": "After few days I can cross alone.", "text": "After a few days I could cross alone.", "ok": true},
+  {"source": "After few days I can cross alone.", "text": "After a few days I may cross alone.", "ok": false},
+  {"source": "He can swim. Rain is coming.", "text": "He can swim. Rain could be coming.", "ok": false}
 ]

@@ -4,6 +4,7 @@ namespace App\Modules\Writing;
 
 use App\Modules\AI\Provider;
 use App\Modules\AI\RefinementRequest;
+use App\Modules\AI\RefinementResult;
 
 class WritingService
 {
@@ -15,11 +16,11 @@ class WritingService
     }
 
     /** Returns a corrected copy for the reader to compare. Nothing is saved. */
-    public function check(string $text, ?string $model = null): string
+    public function check(string $text, ?string $model = null): RefinementResult
     {
         $this->guard->checkInput($text);
 
-        return $this->provider->refine(new RefinementRequest($text, 'Natural', 'Light', $model))->suggestedText();
+        return $this->provider->refine(new RefinementRequest($text, 'Natural', 'Light', $model));
     }
 
     public function process(array $input): object

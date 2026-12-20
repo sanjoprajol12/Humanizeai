@@ -49,7 +49,7 @@ For the optional smaller model use Qwen/Qwen2.5-0.5B-Instruct-GGUF file qwen2.5-
 
 Save drafts before navigating away. Each save adds a revision. Deleting a document removes its versions and feedback. Choose any installed local model in the workspace. Your choice is remembered in the browser. Check my writing lists corrections to accept or ignore one at a time and saves nothing by itself. Light is the default and only corrects mistakes. Balanced edits for flow and Advanced rewrites for structure.
 
-Refining works one paragraph at a time, with the neighbouring text as context. Each rewrite is checked for changed numbers, names, quotations, references, negations and words such as may or must. A failed check is retried with the reason, up to three times. If it still fails, your paragraph stays and What changed shows the reason and the AI version, which you can still choose. The checks count words, so they cannot see every change of meaning. Always review the output.
+Refining works one paragraph at a time. Each rewrite is checked for changed numbers, names, quotations, references, negations and words such as may or must. A failed check is retried with the reason, up to three times. If it still fails, your paragraph stays and What changed shows the reason and the AI version, which you can still choose. The checks count words, so they cannot see every change of meaning. Always review the output.
 
 A refinement stops after LOCAL_SECONDS (100 by default) and reports the paragraphs it did not reach, so refine long documents a few paragraphs at a time. LOCAL_GPU=vulkan uses a graphics card. On a laptop with two, set GGML_VK_VISIBLE_DEVICES to the number of the faster one. The texts and temperatures of the three levels are in ai-service/levels.json.
 

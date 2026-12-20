@@ -1,13 +1,10 @@
 // Runs the real model over passages.json: node evaluation/run.mjs results.json [--ids a,b] [--levels Light,Advanced]
+// Saves after every passage. Run the same command again to continue a stopped run.
 // The passages were written for this test. Never add them to training data.
 import { spawnSync } from "node:child_process";
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { parseArgs } from "node:util";
-import {
-  problems,
-  sentences,
-  similarity,
-} from "../ai-service/checks.mjs";
+import { problems, sentences, similarity } from "../ai-service/checks.mjs";
 const { values, positionals } = parseArgs({
   allowPositionals: true,
   options: {
@@ -21,18 +18,20 @@ const { values, positionals } = parseArgs({
     gpu: { type: "string" },
   },
 });
-if (!positionals[0]) throw Error("Give a file name for the results");
+if (!positionals.length) throw Error("Give a file name for the results");
 const levels = JSON.parse(
   readFileSync(new URL("../ai-service/levels.json", import.meta.url), "utf8"),
 );
 const passages = JSON.parse(
   readFileSync(new URL("./passages.json", import.meta.url), "utf8"),
 ).filter((p) => !values.ids || values.ids.split(",").includes(p.id));
-const rows = [];
+const [file] = positionals;
+const rows = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : [];
 for (const level of Object.keys(levels).filter((name) =>
   values.levels.split(",").includes(name),
 ))
   for (const { id, category, style, text: source } of passages) {
+    if (rows.some((row) => row.id === id && row.level === level)) continue;
     const start = performance.now();
     const run = spawnSync(process.execPath, [values.script, values.model], {
       encoding: "utf8",
@@ -69,9 +68,11 @@ for (const level of Object.keys(levels).filter((name) =>
             text,
           }),
     });
-    process.stderr.write(`${rows.length}/${passages.length * values.levels.split(",").length}\r`);
+    writeFileSync(file, JSON.stringify(rows, null, 2) + "\n");
+    process.stderr.write(
+      `${rows.length}/${passages.length * values.levels.split(",").length}\r`,
+    );
   }
-writeFileSync(positionals[0], JSON.stringify(rows, null, 2) + "\n");
 const mean = (list) => list.reduce((a, b) => a + b, 0) / (list.length || 1);
 const percent = (list, test) =>
   Math.round(100 * mean(list.map((row) => +test(row)))) + "%";
@@ -86,7 +87,8 @@ for (const level of values.levels.split(","))
       table[level + (good ? " · already good" : "")] = {
         passages: all.length,
         failed: all.length - done.length,
-        "words kept": Math.round(100 * mean(done.map((r) => r.similarity))) + "%",
+        "words kept":
+          Math.round(100 * mean(done.map((r) => r.similarity))) + "%",
         unchanged: percent(done, (r) => r.identical),
         "sentence count changed": percent(
           done,

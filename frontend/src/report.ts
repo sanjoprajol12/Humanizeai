@@ -67,7 +67,10 @@ export function summary(report: ParagraphReport[]): string {
     report.filter((p) => p.status === status).length;
   return [
     [count("rewritten"), "rewritten"],
-    [count("kept"), "kept as you wrote it because the AI version failed a check"],
+    [
+      count("kept"),
+      "kept as you wrote it because the AI version failed a check",
+    ],
     [count("unchanged"), "already clear"],
   ]
     .filter(([n]) => n)

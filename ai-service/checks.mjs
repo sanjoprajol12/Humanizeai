@@ -65,6 +65,9 @@ const missingNames = (list, text) =>
       ),
   );
 
+const gained = (source, text, pattern) =>
+  (text.match(pattern) ?? []).length - (source.match(pattern) ?? []).length;
+
 /** Reasons the rewrite must not replace the source. Empty when it is safe to use. */
 export function problems(source, text) {
   const found = [];
@@ -81,9 +84,14 @@ export function problems(source, text) {
   if (invented.length)
     add("names", `Names that were not in your text: ${invented.join(", ")}.`);
   for (const [code, label, pattern] of COUNTED) {
-    const change =
-      (text.match(pattern) ?? []).length - (source.match(pattern) ?? []).length;
-    if (change)
+    const change = gained(source, text, pattern);
+    // "I can" becoming "I could" is a tense correction, not a new doubt.
+    const tense =
+      code === "possibility" &&
+      change > 0 &&
+      change <= gained(source, text, /\bcould\b/giu) &&
+      change <= -gained(source, text, /\bcan\b/giu);
+    if (change && !tense)
       add(
         code,
         `A word such as ${label} was ${change > 0 ? "added" : "removed"}, which could change the claim.`,

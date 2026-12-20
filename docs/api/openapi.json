@@ -215,7 +215,23 @@
         "summary": "Return a corrected copy without saving it",
         "responses": {
           "200": {
-            "description": "Return a corrected copy without saving it"
+            "description": "Return a corrected copy without saving it",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "text": {
+                      "type": "string"
+                    },
+                    "unchecked": {
+                      "type": "integer",
+                      "description": "Paragraphs that were not checked, for example because time ran out"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "requestBody": {

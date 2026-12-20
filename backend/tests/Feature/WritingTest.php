@@ -121,7 +121,7 @@ class WritingTest extends TestCase
         $this->postJson('/api/v1/text/check', ['text' => 'She say hello.'])->assertUnauthorized();
         $this->actingAs(User::factory()->create());
         Http::fake(['api.openai.com/*' => Http::response($this->response('She says hello.'))]);
-        $this->postJson('/api/v1/text/check', ['text' => 'She say hello.'])->assertOk()->assertExactJson(['text' => 'She says hello.']);
+        $this->postJson('/api/v1/text/check', ['text' => 'She say hello.'])->assertOk()->assertExactJson(['text' => 'She says hello.', 'unchecked' => 0]);
         $this->postJson('/api/v1/text/check', ['text' => ''])->assertInvalid(['text']);
         $this->assertDatabaseCount('documents', 0);
     }
@@ -210,7 +210,18 @@ class WritingTest extends TestCase
         $this->assertNotEmpty($data['report'][1]['reasons']);
         $this->getJson("/api/v1/documents/{$data['document_id']}/revisions")->assertJsonPath('data.0.report', $data['report']);
         // Check my writing shows every correction, because the author accepts each one.
-        $this->postJson('/api/v1/text/check', ['text' => $source])->assertOk()->assertJsonPath('text', "Title\n\nSales rose 20%.\n\nIt will rain.\n\nCosts went down.");
+        $this->postJson('/api/v1/text/check', ['text' => $source])->assertOk()->assertJsonPath('text', "Title\n\nSales rose 20%.\n\nIt will rain.\n\nCosts went down.")->assertJsonPath('unchecked', 0);
+    }
+
+    public function test_check_says_when_paragraphs_were_not_reached(): void
+    {
+        config(['writing.provider' => 'local']);
+        if (! LocalModel::installed()) {
+            $this->markTestSkipped('Install local model to exercise local processing.');
+        }
+        $this->actingAs(User::factory()->create());
+        Process::fake(['*' => Process::result($this->localAnswer(['text' => self::INPUT['text'], 'status' => 'kept', 'attempts' => 0, 'reasons' => ['No time']]))]);
+        $this->postJson('/api/v1/text/check', ['text' => self::INPUT['text']])->assertOk()->assertExactJson(['text' => self::INPUT['text'], 'unchecked' => 1]);
     }
 
     public function test_guard_applies_the_same_rules_as_the_local_pipeline(): void

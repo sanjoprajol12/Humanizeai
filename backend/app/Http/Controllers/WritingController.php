@@ -42,7 +42,10 @@ class WritingController extends Controller
 
     public function check(WritingRequest $request): array
     {
-        return ['text' => $this->writing->check($request->validated('text'), $request->validated('model'))];
+        $result = $this->writing->check($request->validated('text'), $request->validated('model'));
+
+        // The author accepts each change, so rewrites that failed a check are offered too.
+        return ['text' => $result->suggestedText(), 'unchecked' => $result->unanswered()];
     }
 
     public function normalize(WritingRequest $request): array

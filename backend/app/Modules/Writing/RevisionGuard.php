@@ -78,7 +78,12 @@ final class RevisionGuard
         }
         // Words within a pattern are interchangeable, so a faithful "may" to "might" still passes.
         foreach (['not, never or no' => '/\b(?:not|cannot|never|no)\b|n[’\']t\b/iu', 'may, might or could' => '/\b(?:may|might|could)\b/iu', 'must' => '/\bmust\b/iu', 'should' => '/\bshould\b/iu'] as $label => $pattern) {
-            if ($change = preg_match_all($pattern, $text) - preg_match_all($pattern, $source)) {
+            $change = $this->gained($source, $text, $pattern);
+            // "I can" becoming "I could" is a tense correction, not a new doubt.
+            $tense = $label === 'may, might or could' && $change > 0
+                && $change <= $this->gained($source, $text, '/\bcould\b/iu')
+                && $change <= -$this->gained($source, $text, '/\bcan\b/iu');
+            if ($change && ! $tense) {
                 $found[] = "A word such as $label was ".($change > 0 ? 'added' : 'removed').', which could change the claim.';
             }
         }
@@ -90,6 +95,11 @@ final class RevisionGuard
         }
 
         return $found;
+    }
+
+    private function gained(string $source, string $text, string $pattern): int
+    {
+        return preg_match_all($pattern, $text) - preg_match_all($pattern, $source);
     }
 
     /** @return list<string> links, references, quotations, quarters and numbers */

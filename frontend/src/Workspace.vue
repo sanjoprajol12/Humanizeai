@@ -144,7 +144,9 @@ function check() {
       model: chosen(),
     });
     parts.value = suggest(source.value, data.text);
-    if (!suggestions.value.length)
+    if (data.unchecked)
+      notice.value = `${data.unchecked} of the paragraphs could not be checked. Check a shorter part of the text.`;
+    else if (!suggestions.value.length)
       notice.value = "No mistakes found. The model can miss some.";
   });
 }

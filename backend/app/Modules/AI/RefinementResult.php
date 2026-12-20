@@ -34,6 +34,12 @@ final readonly class RefinementResult
         return $this->join(fn (ParagraphReport $p): string => $p->suggestion ?? $p->text);
     }
 
+    /** Paragraphs the provider gave no version of, for example because time ran out. */
+    public function unanswered(): int
+    {
+        return count(array_filter($this->paragraphs, fn (ParagraphReport $p): bool => $p->status === 'kept' && $p->suggestion === null));
+    }
+
     /** @param callable(ParagraphReport): ParagraphReport $change */
     public function map(callable $change): self
     {

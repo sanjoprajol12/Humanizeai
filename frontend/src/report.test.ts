@@ -57,7 +57,11 @@ test("switches the right one of two equal paragraphs", () => {
 });
 
 test("a paragraph without an AI version cannot be switched", () => {
-  const [item] = review("Text.\n\n", [paragraph("kept", "Text.", "Text.")], none);
+  const [item] = review(
+    "Text.\n\n",
+    [paragraph("kept", "Text.", "Text.")],
+    none,
+  );
   expect([item.ai, item.switched]).toEqual([null, null]);
 });
 

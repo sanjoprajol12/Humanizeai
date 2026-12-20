@@ -5,7 +5,6 @@ const GLUED_HEADING =
   /^(Introduction|Conclusion|Background|Executive Summary)(?=[A-Z][a-z])/;
 const LIST_MARK = /^\s*(?:[-*•]|\d+[.)])\s+|^\s+/u;
 const SENTENCE_END = /[.!?。।…:;]["”'’)\]]*$/u;
-const CONTEXT_CHARACTERS = 400;
 const NEARLY_SAME = 0.95;
 
 /** Splits text into paragraphs, keeping every separator so it can be put back together. */
@@ -103,10 +102,15 @@ function warnings(source, text) {
         `Sentences were joined around “${marker}”. Check that it still applies to the same claim.`,
       );
   }
+  const shorter = 1 - words(text).length / words(source).length;
+  if (shorter > 0.2)
+    found.push(
+      `This version is ${Math.round(shorter * 100)}% shorter. Check that no detail is missing.`,
+    );
   return [...new Set(found)];
 }
 
-async function rewrite(block, context, level, options) {
+async function rewrite(block, level, options) {
   const { generate, attempts, style, remaining } = options;
   let best = null,
     last = null,
@@ -119,7 +123,7 @@ async function rewrite(block, context, level, options) {
       break;
     }
     const answer = await generate(
-      buildPrompt({ text: block.body, ...context, style, level, feedback }),
+      buildPrompt({ text: block.body, style, level, feedback }),
       {
         // Repeating at temperature 0 would give the same answer.
         temperature: level.temperature + (tries ? 0.2 : 0),
@@ -166,13 +170,14 @@ async function rewrite(block, context, level, options) {
 
 /**
  * Rewrites a document one paragraph at a time and reports what happened to each.
+ * Neighbouring paragraphs are not shown to the model: the 3B model copied their sentences into the answer.
  * Nothing is replaced silently: a failed paragraph keeps the author's text, the reason and the last attempt.
  */
 export async function refinePassage(source, options) {
   const { countTokens, paragraphTokens, level } = options;
   const blocks = split(source, countTokens, paragraphTokens);
   const report = [];
-  for (const [i, block] of blocks.entries()) {
+  for (const block of blocks) {
     const original = { source: block.mark + block.body };
     const { separator } = block;
     if (!block.body.trim() || (blocks.length > 1 && isHeading(block.body))) {
@@ -188,13 +193,7 @@ export async function refinePassage(source, options) {
       });
       continue;
     }
-    const context = level.rewrite
-      ? {
-          before: report[i - 1]?.text.slice(-CONTEXT_CHARACTERS),
-          after: blocks[i + 1]?.body.slice(0, CONTEXT_CHARACTERS),
-        }
-      : {};
-    const result = await rewrite(block, context, level, options);
+    const result = await rewrite(block, level, options);
     report.push({
       ...original,
       ...result,

@@ -69,7 +69,7 @@ test("a good small edit survives when the retry fails", async () => {
   assert.equal(text, small);
   assert.equal(report[0].status, "rewritten");
 });
-test("layout, headings and list marks survive, and neighbours are given as context", async () => {
+test("layout, headings and list marks survive, and each paragraph is edited alone", async () => {
   const source =
     "The Old Mill\nThe mill was built in 1842 by the family.\n\n- The wheel turns again now in summer.\n\nKind regards,\nDaniel";
   const { text, prompts, report } = await refine(source, (_, { source }) =>
@@ -80,8 +80,7 @@ test("layout, headings and list marks survive, and neighbours are given as conte
     source.replace("now", "today").replace("was built", "went up"),
   );
   assert.equal(report[0].status, "heading");
-  assert.match(prompts[0].prompt, /Text before: The Old Mill/);
-  assert.match(prompts[0].prompt, /Text after: The wheel turns/);
+  assert.doesNotMatch(prompts[1].prompt, /the family/);
 });
 test("long paragraphs are split between sentences and rejoined exactly", () => {
   const source =
@@ -145,4 +144,14 @@ test("light corrections are not retried and may not become a rewrite", async () 
     { level },
   );
   assert.equal(other.report[0].status, "kept");
+});
+test("a much shorter rewrite warns that details may be missing", async () => {
+  const source =
+    "We cooked rice and lentils for our friends on a cold evening in the old house.";
+  const { report } = await refine(
+    source,
+    () => "We cooked rice for friends on a cold evening.",
+  );
+  assert.equal(report[0].status, "rewritten");
+  assert.match(report[0].warnings[0], /shorter/);
 });

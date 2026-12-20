@@ -146,6 +146,11 @@ test("checking changes the text only where accepted", async ({ page }) => {
   await expect(page.getByText("Suggestions (1)")).toBeVisible();
   await original.fill("Something else.");
   await expect(page.getByText(/^Suggestions/)).toHaveCount(0);
+  await page.route("**/api/v1/text/check", (route) =>
+    route.fulfill({ json: { text: "Something else.", unchecked: 2 } }),
+  );
+  await click(page, "Check my writing");
+  await expect(page.getByText(/^2 of the paragraphs could not/)).toBeVisible();
 });
 test("the chosen model is sent and remembered", async ({ page }) => {
   await page.route("**/api/v1/auth/me", async (route) => {
