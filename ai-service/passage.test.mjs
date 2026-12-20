@@ -155,3 +155,12 @@ test("a much shorter rewrite warns that details may be missing", async () => {
   assert.equal(report[0].status, "rewritten");
   assert.match(report[0].warnings[0], /shorter/);
 });
+test("a much longer rewrite warns that something may be invented", async () => {
+  const source = "We can repair the old machine or we can buy a new one.";
+  const { report } = await refine(
+    source,
+    () => "We can repair the old machine or buy a new one, which is more reliable.",
+  );
+  assert.equal(report[0].status, "rewritten");
+  assert.match(report[0].warnings[0], /longer/);
+});

@@ -107,6 +107,10 @@ function warnings(source, text) {
     found.push(
       `This version is ${Math.round(shorter * 100)}% shorter. Check that no detail is missing.`,
     );
+  if (shorter < -0.2)
+    found.push(
+      `This version is ${Math.round(-shorter * 100)}% longer. Check that nothing was invented.`,
+    );
   return [...new Set(found)];
 }
 
