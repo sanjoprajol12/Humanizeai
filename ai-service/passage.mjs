@@ -80,7 +80,7 @@ function shapeProblem(source, text, level) {
 }
 
 // Rules count words, so they cannot see a "should" that moved to a different claim.
-function warnings(source, text) {
+export function warnings(source, text) {
   const before = sentences(source).map((s) => new Set(words(s)));
   const found = [];
   for (const sentence of sentences(text)) {
@@ -107,10 +107,14 @@ function warnings(source, text) {
     found.push(
       `This version is ${Math.round(shorter * 100)}% shorter. Check that no detail is missing.`,
     );
-  if (shorter < -0.2)
-    found.push(
-      `This version is ${Math.round(-shorter * 100)}% longer. Check that nothing was invented.`,
-    );
+  // Compare word beginnings, so "repair" and "repairing" count as the same.
+  const stems = new Set(words(source).map((word) => word.slice(0, 5)));
+  for (const sentence of sentences(text)) {
+    const content = words(sentence).filter((word) => word.length > 4);
+    const known = content.filter((word) => stems.has(word.slice(0, 5)));
+    if (content.length >= 4 && known.length / content.length < 0.25)
+      found.push(`“${sentence}” may be new. Check that it was in your text.`);
+  }
   return [...new Set(found)];
 }
 

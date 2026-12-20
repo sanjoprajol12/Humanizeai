@@ -155,12 +155,15 @@ test("a much shorter rewrite warns that details may be missing", async () => {
   assert.equal(report[0].status, "rewritten");
   assert.match(report[0].warnings[0], /shorter/);
 });
-test("a much longer rewrite warns that something may be invented", async () => {
-  const source = "We can repair the old machine or we can buy a new one.";
+test("a sentence that shares almost no words with the source is pointed out", async () => {
+  const source =
+    "We can repair the machine or we can buy a new machine for $48,000. It might fail again.";
   const { report } = await refine(
     source,
-    () => "We can repair the old machine or buy a new one, which is more reliable.",
+    () =>
+      "We can repair the machine or buy a new one for $48,000. Leasing offers flexibility without upfront costs. It might fail again.",
   );
   assert.equal(report[0].status, "rewritten");
-  assert.match(report[0].warnings[0], /longer/);
+  assert.equal(report[0].warnings.length, 1);
+  assert.match(report[0].warnings[0], /Leasing.*may be new/);
 });
