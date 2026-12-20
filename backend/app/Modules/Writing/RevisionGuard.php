@@ -2,10 +2,14 @@
 
 namespace App\Modules\Writing;
 
+use App\Modules\AI\ParagraphReport;
+use App\Modules\AI\RefinementResult;
 use Illuminate\Validation\ValidationException;
 
 final class RevisionGuard
 {
+    private const SPLICED = '/\p{Ll}(?:Introduction|Conclusion|Executive Summary)(?=\s|\p{Lu})/u';
+
     private function reject(string $message): never
     {
         throw ValidationException::withMessages(['text' => $message]);
@@ -13,60 +17,123 @@ final class RevisionGuard
 
     public function checkInput(string $text): void
     {
-        if (preg_match('/\p{Ll}(?:Introduction|Conclusion|Executive Summary)(?=\s|\p{Lu})/u', $text)) {
+        if (preg_match(self::SPLICED, $text)) {
             $this->reject('A heading appears inside a word. Check for two drafts pasted together and submit one clean version.');
         }
     }
 
-    private function markers(string $text): array
+    /** Keeps the author's paragraph, with the reason and the rejected rewrite, wherever a rule is broken. */
+    public function review(RefinementResult $result): RefinementResult
     {
-        $numeric = preg_replace('/\bQ[1-4]\b/i', '', $text);
-        preg_match_all('/https?:\/\/[^\s]+|\[[^\]\n]+\]|\([^()\n]*\b(?:19|20)\d{2}[a-z]?[^()\n]*\)|[A-Z]*\d+(?:[.,]\d+)*%?/u', $numeric, $matches);
-        $items = $matches[0];
-        preg_match_all('/\b(first|second|third|fourth)\s+quarter\b|\bQ([1-4])\b/iu', $text, $quarters, PREG_SET_ORDER);
-        foreach ($quarters as $match) {
-            $items[] = 'Q'.($match[2] ?? ['first' => 1, 'second' => 2, 'third' => 3, 'fourth' => 4][strtolower($match[1])]);
-        }
-        sort($items, SORT_STRING);
+        return $result->map(function (ParagraphReport $paragraph): ParagraphReport {
+            $problems = $paragraph->status === 'rewritten' ? $this->problems($paragraph->source, $paragraph->text) : [];
 
-        return $items;
+            return $problems ? $paragraph->keepSource($problems) : $paragraph;
+        });
     }
 
+    /** Rejects the whole text at the first problem. */
     public function checkOutput(string $source, string $text): void
     {
-        $this->checkInput($text);
-        $before = preg_replace('/\s+/u', '', $source);
-        $after = preg_replace('/\s+/u', '', $text);
-        if ($before === $after) {
+        if (preg_replace('/\s+/u', '', $source) === preg_replace('/\s+/u', '', $text)) {
             $this->reject('No wording changed. Your draft is unchanged. Try another writing mode.');
         }
+        foreach ($this->problems($source, $text) as $problem) {
+            $this->reject($problem);
+        }
+    }
+
+    /**
+     * The final word on every provider. ai-service/checks.mjs repeats these rules so it can retry,
+     * and check-cases.json tests both.
+     *
+     * @return list<string>
+     */
+    public function problems(string $source, string $text): array
+    {
+        $found = [];
+        if (preg_match(self::SPLICED, $text)) {
+            $found[] = 'A heading appears inside a word.';
+        }
+        $before = preg_replace('/\s+/u', '', $source);
+        $after = preg_replace('/\s+/u', '', $text);
         if (mb_strlen($before) >= 120 && str_contains($after, $before) && mb_strlen($after) > 1.25 * mb_strlen($before)) {
-            $this->reject('The revision repeats the original passage inside a longer text. It was not saved.');
+            $found[] = 'It repeats the original passage inside a longer text.';
         }
         if (preg_match('/\b(?:a|an|the)\s+-[a-z]{2,}\b/i', $text, $fragment) && ! str_contains($source, $fragment[0])) {
-            $this->reject('The revision contains an incomplete word. It was not saved.');
+            $found[] = 'It contains an incomplete word.';
         }
-        if ($this->markers($source) !== $this->markers($text)) {
-            $this->reject('A number, quarter, link or reference changed. The revision was rejected.');
+        $facts = [$this->facts($source), $this->facts($text)];
+        if ($lost = $this->without($facts[0], $facts[1])) {
+            $found[] = 'Missing or changed: '.implode(', ', $lost).'.';
+        }
+        if ($extra = $this->without($facts[1], $facts[0])) {
+            $found[] = 'Added: '.implode(', ', $extra).'.';
+        }
+        if ($gone = $this->missingNames($source, $text)) {
+            $found[] = 'Missing names: '.implode(', ', $gone).'.';
+        }
+        if ($invented = $this->missingNames($text, $source)) {
+            $found[] = 'Names that were not in your text: '.implode(', ', $invented).'.';
         }
         // Words within a pattern are interchangeable, so a faithful "may" to "might" still passes.
-        foreach (['/\b(?:not|cannot|never|no)\b|n[’\']t\b/iu', '/\b(?:may|might|could)\b/iu', '/\bmust\b/iu', '/\bshould\b/iu'] as $pattern) {
-            if (preg_match_all($pattern, $source) !== preg_match_all($pattern, $text)) {
-                $this->reject('A word such as “not”, “may” or “must” was added or removed, which could change the claim. The revision was not saved.');
+        foreach (['not, never or no' => '/\b(?:not|cannot|never|no)\b|n[’\']t\b/iu', 'may, might or could' => '/\b(?:may|might|could)\b/iu', 'must' => '/\bmust\b/iu', 'should' => '/\bshould\b/iu'] as $label => $pattern) {
+            if ($change = preg_match_all($pattern, $text) - preg_match_all($pattern, $source)) {
+                $found[] = "A word such as $label was ".($change > 0 ? 'added' : 'removed').', which could change the claim.';
             }
         }
         foreach (['offered', 'unverified', 'unavailable'] as $word) {
             $pattern = '/\b'.$word.'\b/i';
             if (preg_match_all($pattern, $source) > preg_match_all($pattern, $text)) {
-                $this->reject("The revision dropped “{$word}”, which could change the claim. It was not saved.");
+                $found[] = "“{$word}” was dropped, which could change the claim.";
             }
         }
-        preg_match_all("/\b(\p{Lu}[\p{L}]{2,})[’']s\b/u", $source, $names);
-        foreach ($names[1] as $name) {
-            $pattern = '/\b'.preg_quote($name, '/').'s\b/u';
-            if (preg_match_all($pattern, $text) > preg_match_all($pattern, $source)) {
-                $this->reject("The revision may have lost an apostrophe in {$name}’s. It was not saved.");
-            }
+
+        return $found;
+    }
+
+    /** @return list<string> links, references, quotations, quarters and numbers */
+    private function facts(string $text): array
+    {
+        $found = [];
+        $patterns = [
+            '/https?:\/\/[^\s)\]]+/u' => fn (array $m): string => rtrim($m[0], '.,;:!?'),
+            '/\[[^\]\n]+\]/u' => fn (array $m): string => $m[0],
+            '/\([^()\n]*\b(?:19|20)\d{2}[a-z]?[^()\n]*\)/u' => fn (array $m): string => $m[0],
+            '/["“]([^"“”\n]{2,300})["”]/u' => fn (array $m): string => '“'.rtrim($m[1], '.,;:!?').'”',
+            '/\b(first|second|third|fourth)\s+quarter\b|\bQ([1-4])\b/iu' => fn (array $m): string => 'Q'.($m[2] ?? ['first' => 1, 'second' => 2, 'third' => 3, 'fourth' => 4][strtolower($m[1])]),
+            '/[A-Z]*\d+(?:[.,]\d+)*%?/u' => fn (array $m): string => $m[0],
+        ];
+        foreach ($patterns as $pattern => $value) {
+            $text = preg_replace_callback($pattern, function (array $match) use (&$found, $value): string {
+                $found[] = $value($match);
+
+                return ' ';
+            }, $text);
         }
+
+        return $found;
+    }
+
+    /** @return list<string> items of the first list that the second does not have, counting repeats */
+    private function without(array $list, array $other): array
+    {
+        return array_values(array_filter($list, function (string $item) use (&$other): bool {
+            $at = array_search($item, $other, true);
+            if ($at === false) {
+                return true;
+            }
+            unset($other[$at]);
+
+            return false;
+        }));
+    }
+
+    /** @return list<string> capitalised words inside a sentence of the first text that the second lacks */
+    private function missingNames(string $from, string $in): array
+    {
+        preg_match_all('/(?<=[^.!?:\n]\s)(?!Q[1-4]\b)\p{Lu}[\p{L}\p{N}]+/u', $from, $names);
+
+        return array_values(array_filter(array_unique($names[0]), fn (string $name): bool => ! preg_match('/(?<![\p{L}\p{N}])'.$name.'(?![\p{L}\p{N}])/iu', $in)));
     }
 }

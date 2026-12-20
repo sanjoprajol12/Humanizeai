@@ -16,6 +16,8 @@ import {
 import { api, useSession } from "./session";
 import { stats } from "./stats";
 import { suggest, type Part } from "./suggest";
+import type { ParagraphReport } from "./report";
+import ParagraphReview from "./ParagraphReview.vue";
 import TrainingPanel from "./TrainingPanel.vue";
 const trainingOpen = ref(false);
 const session = useSession();
@@ -30,6 +32,7 @@ type Revision = {
   model?: string;
   mode?: string;
   intensity?: string;
+  report?: ParagraphReport[] | null;
 };
 const docs = ref<Doc[]>([]),
   versions = ref<Revision[]>([]),
@@ -368,6 +371,12 @@ else session.run(() => list());
             </div>
           </section>
         </div>
+        <ParagraphReview
+          v-if="active?.report && output"
+          :key="active.id"
+          v-model="output"
+          :report="active.report"
+        />
         <section v-if="suggestions.length" aria-label="Suggestions">
           <h3>Suggestions ({{ suggestions.length }})</h3>
           <p>Your text changes only where you accept. Save the draft to keep it.</p>

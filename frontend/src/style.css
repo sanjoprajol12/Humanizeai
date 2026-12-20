@@ -313,6 +313,13 @@ header {
   margin: 0;
   overflow-wrap: anywhere;
 }
+.suggestions li > div {
+  flex: 1 1 300px;
+  min-width: 0;
+}
+.suggestions summary {
+  cursor: pointer;
+}
 .suggestions del {
   color: #9b2c2c;
 }

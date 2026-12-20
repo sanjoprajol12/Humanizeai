@@ -1,85 +1,207 @@
-const heading =
+import { problems, sentences, similarity, words } from "./checks.mjs";
+import { buildPrompt } from "./prompts.mjs";
+
+const GLUED_HEADING =
   /^(Introduction|Conclusion|Background|Executive Summary)(?=[A-Z][a-z])/;
-const citations =
-  /(?:\s*(?:\([^()\n]*\b(?:19|20)\d{2}[a-z]?[^()\n]*\)|\[[^\]\n]+\]))+(?=[.!?]?$)/u;
-const segmenter = new Intl.Segmenter("en", { granularity: "sentence" });
-const split = (text) =>
-  Array.from(segmenter.segment(text), (item) => item.segment);
-const qualifications = (text) =>
-  (
-    text
-      .toLowerCase()
-      .match(
-        /\b(?:(?:first|second|third|fourth)\s+quarter|offered|not|never|no|unavailable|unverified|may|might|could|must|should)\b/g,
-      ) ?? []
-  ).join(" ");
-function markers(text) {
-  return JSON.stringify(
-    text.match(
-      /https?:\/\/\S+|\([^()\n]+\)|\[[^\]\n]+\]|\b[a-z]+(?:-[a-z]+)+\b|\b[A-Z]*\d+(?:[.,]\d+)*%?|\b(?:offered|not|never|no|unavailable|unverified|conditional|may|might|could|must|should)\b/gu,
-    ) ?? [],
-  );
-}
-export async function editPassage(source, rewrite) {
-  const parts = source.replace(heading, "$1\n\n").split(/(\n+)/);
+const LIST_MARK = /^\s*(?:[-*•]|\d+[.)])\s+|^\s+/u;
+const SENTENCE_END = /[.!?。।…:;]["”'’)\]]*$/u;
+const CONTEXT_CHARACTERS = 400;
+const NEARLY_SAME = 0.95;
+
+/** Splits text into paragraphs, keeping every separator so it can be put back together. */
+export function split(source, countTokens, limit) {
+  // A line break before a lower-case letter is a wrapped line, not a new paragraph.
+  const parts = source
+    .replace(GLUED_HEADING, "$1\n\n")
+    .split(/(\n\s*\n|\n(?!\p{Ll}))/u);
+  const blocks = [];
   for (let i = 0; i < parts.length; i += 2) {
-    let output = "";
-    for (const segment of split(parts[i])) {
-      const sentence = segment.trim();
-      if (!sentence || sentence.split(/\s+/).length < 4) {
-        output += segment;
-        continue;
-      }
-      const citation = sentence.match(citations)?.[0] ?? "";
-      const body = sentence.replace(citations, "");
-      let candidate = (await rewrite(body))?.trim();
-      if (body.includes("travellers"))
-        candidate = candidate?.replace(/\btravelers\b/g, "travellers");
-      const names =
-        body
-          .replace(/^(?:The|This|That|It|As|In|A|An|We|For|To)\b/, "")
-          .match(/\b[A-Z][a-zA-Z]{2,}\b/g) ?? [];
-      if (
-        !candidate ||
-        candidate.includes("\n") ||
-        candidate.length < body.length * 0.55 ||
-        candidate.length > body.length * 1.5 ||
-        markers(body) !== markers(candidate) ||
-        qualifications(body) !== qualifications(candidate) ||
-        names.some((name) => !candidate.includes(name)) ||
-        (citation && !/[.!?]$/.test(candidate))
-      ) {
-        output += segment;
-        continue;
-      }
-      const revised = citation
-        ? candidate.slice(0, -1) + citation + candidate.at(-1)
-        : candidate;
-      output += segment.replace(sentence, () => revised);
+    const separator = parts[i + 1] ?? "";
+    const mark = parts[i].match(LIST_MARK)?.[0] ?? "";
+    const body = parts[i].slice(mark.length);
+    if (countTokens(body) <= limit) {
+      blocks.push({ mark, body, separator });
+      continue;
     }
-    parts[i] = output;
+    // Too long for one pass: group whole sentences.
+    const groups = [""];
+    for (const { segment } of new Intl.Segmenter("en", {
+      granularity: "sentence",
+    }).segment(body)) {
+      if (groups.at(-1) && countTokens(groups.at(-1) + segment) > limit)
+        groups.push("");
+      groups[groups.length - 1] += segment;
+    }
+    groups.forEach((group, n) => {
+      const text = group.trimEnd();
+      blocks.push({
+        mark: n ? "" : mark,
+        body: text,
+        separator:
+          n < groups.length - 1 ? group.slice(text.length) || " " : separator,
+      });
+    });
   }
-  return parts.join("");
+  return blocks;
 }
-export function preserveQualifications(source, revised) {
-  const original = split(source.replace(heading, "$1\n\n"));
-  if (source.includes("travellers"))
-    revised = revised.replace(/\btravelers\b/g, "travellers");
-  const edits = split(revised);
-  if (original.length !== edits.length)
-    return qualifications(source) === qualifications(revised)
-      ? revised
-      : source;
-  return edits
-    .map((sentence, i) => {
-      const before = original[i];
-      if (
-        /\b(?:a|an|the)\s+-[a-z]{2,}\b/i.test(sentence) ||
-        qualifications(before) !== qualifications(sentence) ||
-        before.match(citations)?.[0] !== sentence.match(citations)?.[0]
-      )
-        return before;
-      return sentence;
-    })
-    .join("");
+
+// A short line without a full stop is a heading, greeting or signature.
+const isHeading = (body) =>
+  !SENTENCE_END.test(body) && words(body).length <= 12;
+
+function clean(candidate, source) {
+  let text = candidate?.trim() ?? "";
+  // A model sometimes wraps the whole answer in quotation marks.
+  if (/^["“][^"“”]*["”]$/u.test(text) && !/^["“]/u.test(source))
+    text = text.slice(1, -1).trim();
+  const lines = text.split(/\s*\n+\s*/u);
+  return lines.every((line) => SENTENCE_END.test(line))
+    ? lines.join(" ")
+    : text;
+}
+
+function shapeProblem(source, text, level) {
+  if (!text) return "The model gave no complete answer.";
+  if (text.includes("\n")) return "It added headings or lists.";
+  if (
+    /^(?:here(?: is|'s|’s)|sure|certainly|passage to edit|text (?:before|after))\b/iu.test(
+      text,
+    ) &&
+    !source.toLowerCase().startsWith(text.slice(0, 4).toLowerCase())
+  )
+    return "It added a comment instead of only the passage.";
+  const ratio = words(text).length / Math.max(1, words(source).length);
+  if (words(source).length >= 8 && (ratio < 0.5 || ratio > 1.5))
+    return ratio < 1
+      ? "It left out too much of the passage."
+      : "It added too much to the passage.";
+  if (!level.rewrite && similarity(source, text) < 0.6)
+    return "It rewrote the passage instead of only correcting mistakes.";
+  return null;
+}
+
+// Rules count words, so they cannot see a "should" that moved to a different claim.
+function warnings(source, text) {
+  const before = sentences(source).map((s) => new Set(words(s)));
+  const found = [];
+  for (const sentence of sentences(text)) {
+    const marker = sentence.match(
+      /\b(?:not|never|cannot|may|might|could|should|must)\b|\w+n['’]t\b/iu,
+    )?.[0];
+    if (!marker) continue;
+    const content = words(sentence).filter((word) => word.length > 4);
+    const origins = before.filter(
+      (original) =>
+        content.filter(
+          (word) =>
+            original.has(word) &&
+            before.filter((other) => other.has(word)).length === 1,
+        ).length >= 2,
+    );
+    if (origins.length > 1)
+      found.push(
+        `Sentences were joined around “${marker}”. Check that it still applies to the same claim.`,
+      );
+  }
+  return [...new Set(found)];
+}
+
+async function rewrite(block, context, level, options) {
+  const { generate, attempts, style, remaining } = options;
+  let best = null,
+    last = null,
+    reasons = [],
+    feedback = null,
+    tries = 0;
+  while (tries < attempts) {
+    if (remaining() <= 0) {
+      if (!best) reasons = ["There was not enough time for this paragraph."];
+      break;
+    }
+    const answer = await generate(
+      buildPrompt({ text: block.body, ...context, style, level, feedback }),
+      {
+        // Repeating at temperature 0 would give the same answer.
+        temperature: level.temperature + (tries ? 0.2 : 0),
+        seed: 42 + tries,
+        source: block.body,
+      },
+    );
+    tries++;
+    const text = clean(answer, block.body);
+    const shape = shapeProblem(block.body, text, level);
+    reasons = shape
+      ? [shape]
+      : problems(block.body, text).map(({ message }) => message);
+    if (reasons.length) {
+      if (text) last = text;
+      if (best) break;
+      feedback = reasons.join(" ");
+      continue;
+    }
+    const same = similarity(block.body, text);
+    if (!best || same < similarity(block.body, best)) best = text;
+    if (!level.rewrite || same < NEARLY_SAME || tries > 1) break;
+    feedback =
+      "It was almost identical to the passage. If sentences can be joined, split or reordered to read better, do that. Do not just swap words.";
+  }
+  if (best)
+    return {
+      status: best === block.body ? "unchanged" : "rewritten",
+      text: best,
+      attempts: tries,
+      reasons: [],
+      warnings: warnings(block.body, best),
+      suggestion: null,
+    };
+  return {
+    status: "kept",
+    text: block.body,
+    attempts: tries,
+    reasons,
+    warnings: [],
+    suggestion: last,
+  };
+}
+
+/**
+ * Rewrites a document one paragraph at a time and reports what happened to each.
+ * Nothing is replaced silently: a failed paragraph keeps the author's text, the reason and the last attempt.
+ */
+export async function refinePassage(source, options) {
+  const { countTokens, paragraphTokens, level } = options;
+  const blocks = split(source, countTokens, paragraphTokens);
+  const report = [];
+  for (const [i, block] of blocks.entries()) {
+    const original = { source: block.mark + block.body };
+    const { separator } = block;
+    if (!block.body.trim() || (blocks.length > 1 && isHeading(block.body))) {
+      report.push({
+        ...original,
+        text: original.source,
+        separator,
+        status: "heading",
+        attempts: 0,
+        reasons: [],
+        warnings: [],
+        suggestion: null,
+      });
+      continue;
+    }
+    const context = level.rewrite
+      ? {
+          before: report[i - 1]?.text.slice(-CONTEXT_CHARACTERS),
+          after: blocks[i + 1]?.body.slice(0, CONTEXT_CHARACTERS),
+        }
+      : {};
+    const result = await rewrite(block, context, level, options);
+    report.push({
+      ...original,
+      ...result,
+      text: block.mark + result.text,
+      suggestion: result.suggestion && block.mark + result.suggestion,
+      separator,
+    });
+  }
+  return report;
 }

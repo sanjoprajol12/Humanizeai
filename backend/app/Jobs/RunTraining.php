@@ -73,7 +73,7 @@ class RunTraining implements ShouldQueue
                 $this->status('running', 'Writing AI draft • '.Str::limit($source, 120)." • $count of $limit pairs");
                 try {
                     // Someone may be using the writer. Wait instead of losing the passage.
-                    $draft = retry(3, fn () => $model->refine($article, 'Write this passage again as an AI assistant would. Use different wording and sentence structure in every sentence. Keep the meaning, names, numbers, dates and references.'), 5000,
+                    $draft = retry(3, fn () => $model->draft($article, 'Write this passage again as an AI assistant would. Use different wording and sentence structure in every sentence. Keep the meaning, names, numbers, dates and references.'), 5000,
                         fn (Throwable $e): bool => $e instanceof HttpException && $e->getStatusCode() === 429);
                     app(PairValidator::class)->check([(object) ['source' => $source, 'original' => $draft->text, 'preferred' => $article]]);
                 } catch (HttpException|ValidationException) {

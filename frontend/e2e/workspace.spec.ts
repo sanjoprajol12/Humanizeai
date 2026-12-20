@@ -65,6 +65,62 @@ test("saving a draft keeps edits to the refined text", async ({ page }) => {
   await expect(original).toHaveValue("My edit");
   await expect(refined).toHaveValue("");
 });
+test("the paragraph report switches versions one paragraph at a time", async ({
+  page,
+}) => {
+  const paragraph = { separator: "", attempts: 1, reasons: [], warnings: [] };
+  const report = [
+    {
+      ...paragraph,
+      source: "Old one.",
+      text: "New one.",
+      separator: "\n\n",
+      status: "rewritten",
+      suggestion: null,
+    },
+    {
+      ...paragraph,
+      source: "It may rain.",
+      text: "It may rain.",
+      status: "kept",
+      reasons: ["A word such as may was removed."],
+      suggestion: "It will rain.",
+    },
+  ];
+  const text = "Old one.\n\nIt may rain.";
+  const output = "New one.\n\nIt may rain.";
+  await page.route("**/api/v1/text/process", async (route) => {
+    const response = await route.fetch({
+      url: route.request().url().replace("text/process", "documents"),
+      postData: JSON.stringify({ text, output }),
+    });
+    const { data } = await response.json();
+    await route.fulfill({ response, json: { data: { ...data, report } } });
+  });
+  await page.route("**/api/v1/auth/me", async (route) => {
+    const response = await route.fetch();
+    const json = { ...(await response.json()), configured: true };
+    await route.fulfill({ response, json });
+  });
+  await page.reload();
+  await page.getByLabel("Original", { exact: true }).fill(text);
+  await click(page, "Refine writing");
+  const refined = page.getByLabel("Refined", { exact: true });
+  await expect(refined).toHaveValue(output);
+  await expect(page.getByText("A word such as may was removed.")).toBeVisible();
+  await click(page, "Use my text for paragraph 1");
+  await expect(refined).toHaveValue(text);
+  await click(page, "Use AI version for paragraph 2");
+  await expect(refined).toHaveValue("Old one.\n\nIt will rain.");
+  await page.setViewportSize({ width: 390, height: 844 });
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+  ).toBeLessThanOrEqual(390);
+  await page.screenshot({ path: "test-results/report.png", fullPage: true });
+  await click(page, "Save draft");
+  await expect(page.getByText("Draft saved")).toBeVisible();
+  await expect(refined).toHaveValue("Old one.\n\nIt will rain.");
+});
 test("checking changes the text only where accepted", async ({ page }) => {
   await page.route("**/api/v1/text/check", (route) =>
     route.fulfill({ json: { text: "She always says hello. They were late." } }),

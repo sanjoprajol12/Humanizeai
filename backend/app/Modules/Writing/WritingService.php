@@ -3,6 +3,7 @@
 namespace App\Modules\Writing;
 
 use App\Modules\AI\Provider;
+use App\Modules\AI\RefinementRequest;
 
 class WritingService
 {
@@ -18,7 +19,7 @@ class WritingService
     {
         $this->guard->checkInput($text);
 
-        return $this->provider->refine($text, 'Writing style: Natural. '.config('writing.intensities.Light'), $model)->text;
+        return $this->provider->refine(new RefinementRequest($text, 'Natural', 'Light', $model))->suggestedText();
     }
 
     public function process(array $input): object
@@ -28,13 +29,15 @@ class WritingService
             $this->documents->owned($id);
         }
         $mode = $input['mode'];
-        $intensity = $input['intensity'];
-        $style = $mode === 'Custom' ? $input['style'] : $mode;
         $source = $this->normalize($input['text']);
         $this->guard->checkInput($source);
-        $result = $this->provider->refine($source, 'Writing style: '.$style.'. '.config('writing.intensities')[$intensity], $input['model'] ?? null);
-        $this->guard->checkOutput($source, $result->text);
+        $result = $this->guard->review($this->provider->refine(
+            new RefinementRequest($source, $mode === 'Custom' ? $input['style'] : $mode, $input['intensity'], $input['model'] ?? null)
+        ));
 
-        return $this->documents->save(['document_id' => $id, 'original' => $input['text'], 'output' => $result->text, 'mode' => $mode, 'intensity' => $intensity, 'model' => $result->model, 'tokens' => $result->tokens]);
+        return $this->documents->save([
+            'document_id' => $id, 'original' => $input['text'], 'output' => $result->text(), 'mode' => $mode, 'intensity' => $input['intensity'],
+            'model' => $result->model, 'tokens' => $result->tokens, 'report' => $result->paragraphs,
+        ]);
     }
 }
