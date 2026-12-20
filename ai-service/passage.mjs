@@ -119,7 +119,10 @@ async function rewrite(block, level, options) {
     tries = 0;
   while (tries < attempts) {
     if (remaining() <= 0) {
-      if (!best) reasons = ["There was not enough time for this paragraph."];
+      if (!best)
+        reasons.push(
+          `There was not enough time ${tries ? "to try again" : "for this paragraph"}.`,
+        );
       break;
     }
     const answer = await generate(

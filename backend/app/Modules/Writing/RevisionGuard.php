@@ -144,6 +144,12 @@ final class RevisionGuard
     {
         preg_match_all('/(?<=[^.!?:\n]\s)(?!Q[1-4]\b)\p{Lu}[\p{L}\p{N}]+/u', $from, $names);
 
-        return array_values(array_filter(array_unique($names[0]), fn (string $name): bool => ! preg_match('/(?<![\p{L}\p{N}])'.$name.'(?![\p{L}\p{N}])/iu', $in)));
+        return array_values(array_filter(array_unique($names[0]), function (string $name) use ($in): bool {
+            // "Asia" and "Asian", or "Nepal" and "Nepali", are forms of the same name.
+            $forms = '(?:n|an|ian|i|ese)';
+            $base = preg_replace("/(?<=\p{L}{4})$forms$/u", '', $name);
+
+            return ! preg_match("/(?<![\p{L}\p{N}])(?:$name|$base)$forms?(?![\p{L}\p{N}])/iu", $in);
+        }));
     }
 }

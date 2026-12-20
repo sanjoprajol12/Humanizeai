@@ -57,13 +57,16 @@ const without = (list, other) => {
     return at < 0;
   });
 };
+// "Asia" and "Asian", or "Nepal" and "Nepali", are forms of the same name.
+const FORMS = "(?:n|an|ian|i|ese)";
 const missingNames = (list, text) =>
-  list.filter(
-    (name) =>
-      !new RegExp(`(?<![\\p{L}\\p{N}])${name}(?![\\p{L}\\p{N}])`, "iu").test(
-        text,
-      ),
-  );
+  list.filter((name) => {
+    const base = name.replace(new RegExp(`(?<=\\p{L}{4})${FORMS}$`, "u"), "");
+    return !new RegExp(
+      `(?<![\\p{L}\\p{N}])(?:${name}|${base})${FORMS}?(?![\\p{L}\\p{N}])`,
+      "iu",
+    ).test(text);
+  });
 
 const gained = (source, text, pattern) =>
   (text.match(pattern) ?? []).length - (source.match(pattern) ?? []).length;

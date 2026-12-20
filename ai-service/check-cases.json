@@ -22,5 +22,11 @@
   {"source": "The brand is in Accor’s division.", "text": "The brand is in Accors division.", "ok": false},
   {"source": "After few days I can cross alone.", "text": "After a few days I could cross alone.", "ok": true},
   {"source": "After few days I can cross alone.", "text": "After a few days I may cross alone.", "ok": false},
-  {"source": "He can swim. Rain is coming.", "text": "He can swim. Rain could be coming.", "ok": false}
+  {"source": "He can swim. Rain is coming.", "text": "He can swim. Rain could be coming.", "ok": false},
+  {"source": "It lies in the South Asian region.", "text": "It lies in South Asia.", "ok": true},
+  {"source": "It is in South Asia.", "text": "It is in the South Asian region.", "ok": true},
+  {"source": "Many people in Nepal agree.", "text": "Many Nepali people agree.", "ok": true},
+  {"source": "We met in Austria.", "text": "We met in Australia.", "ok": false},
+  {"source": "We met in Iran.", "text": "We met in Iraq.", "ok": false},
+  {"source": "We called Martin.", "text": "We called Marta.", "ok": false}
 ]
