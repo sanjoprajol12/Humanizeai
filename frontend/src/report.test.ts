@@ -26,12 +26,15 @@ const none = new Set<number>();
 
 test("switches one paragraph and back without touching the others", () => {
   const [first, second] = review(output, report, none);
-  expect([first.label, second.label]).toEqual(["Rewritten", "Your text kept"]);
+  expect([first.using, second.using]).toEqual([
+    "Using the AI version",
+    "Using your text",
+  ]);
   const once = output.replace("New one.", "Old one.");
   expect(first.switched).toBe(once);
   const both = once.replace("may rain", "will rain");
   const after = review(once, report, new Set([1]));
-  expect(after[0].label).toBe("Your text kept");
+  expect(after[0].using).toBe("Using your text");
   expect(after[1].switched).toBe(both);
   const back = review(both, report, new Set([1, 2]));
   expect(back[0].switched).toBe(output.replace("may rain", "will rain"));
@@ -69,4 +72,28 @@ test("summary counts what happened", () => {
   expect(summary(report)).toBe(
     "1 rewritten · 1 kept as you wrote it because the AI version failed a check · 1 already clear",
   );
+});
+
+test("switching version never changes what the report says happened", () => {
+  const kept = {
+    ...paragraph("kept", "It may rain.", "It may rain.", "It will rain."),
+    reasons: ["A word such as may was removed."],
+  };
+  const list = [paragraph("rewritten", "Old one.", "New one."), kept];
+  const labels = ["Rewritten", "AI version not used automatically"];
+  const before = review("New one.\n\nIt may rain.\n\n", list, none);
+  const after = review("Old one.\n\nIt will rain.\n\n", list, new Set([0, 1]));
+  expect(before.map((i) => i.label)).toEqual(labels);
+  expect(after.map((i) => i.label)).toEqual(labels);
+  expect(after.map((i) => i.using)).toEqual([
+    "Using your text",
+    "Using the AI version",
+  ]);
+  expect(after[1].reasons).toEqual(kept.reasons);
+});
+
+test("a paragraph that was not reached is not called a failed check", () => {
+  const list = [paragraph("kept", "Text.", "Text.")];
+  expect(review("Text.", list, none)[0].label).toBe("No AI version");
+  expect(summary(list)).toBe("1 left as you wrote it without an AI version");
 });

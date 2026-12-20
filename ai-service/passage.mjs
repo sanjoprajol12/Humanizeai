@@ -121,16 +121,16 @@ export function warnings(source, text) {
 async function rewrite(block, level, options) {
   const { generate, attempts, style, remaining } = options;
   let best = null,
-    last = null,
-    reasons = [],
+    // The rejected rewrite and the reasons belong together, or the report would mislead.
+    rejected = null,
+    stopped = [],
     feedback = null,
     tries = 0;
   while (tries < attempts) {
     if (remaining() <= 0) {
-      if (!best)
-        reasons.push(
-          `There was not enough time ${tries ? "to try again" : "for this paragraph"}.`,
-        );
+      stopped = [
+        `There was not enough time ${tries ? "to try again" : "for this paragraph"}.`,
+      ];
       break;
     }
     const answer = await generate(
@@ -143,13 +143,15 @@ async function rewrite(block, level, options) {
       },
     );
     tries++;
+    // Cut off by the time limit, which says nothing about the rewrite.
+    if (answer === null && remaining() <= 0) continue;
     const text = clean(answer, block.body);
     const shape = shapeProblem(block.body, text, level);
-    reasons = shape
+    const reasons = shape
       ? [shape]
       : problems(block.body, text).map(({ message }) => message);
     if (reasons.length) {
-      if (text) last = text;
+      if (text || !rejected) rejected = { text: text || null, reasons };
       if (best) break;
       feedback = reasons.join(" ");
       continue;
@@ -173,9 +175,9 @@ async function rewrite(block, level, options) {
     status: "kept",
     text: block.body,
     attempts: tries,
-    reasons,
+    reasons: [...(rejected?.reasons ?? []), ...stopped],
     warnings: [],
-    suggestion: last,
+    suggestion: rejected?.text ?? null,
   };
 }
 

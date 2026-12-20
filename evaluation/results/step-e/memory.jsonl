@@ -1,0 +1,8 @@
+{"model":"granite-4.2-3b-Q4_K_M.gguf","before":61,"sizes":{"1024":2319,"3072":2481,"8192":2887}}
+{"model":"Ministral-3-3B-Instruct-2512-Q4_K_M.gguf","before":61,"sizes":{"1024":2448,"3072":2658,"8192":3183}}
+{"model":"Qwen3-1.7B-Q4_K_M.gguf","before":61,"sizes":{"1024":1500,"3072":1726,"8192":2292}}
+{"model":"Qwen3-4B-Instruct-2507-Q4_K_M.gguf","before":61,"sizes":{"1024":2861,"3072":3151,"8192":"failed: A context size of 8192 is too large for the available VRAM"}}
+{"model":"Qwen3.5-2B-Q4_K_M.gguf","before":61,"sizes":{"1024":1770,"3072":1795,"8192":1860}}
+{"model":"Qwen3.5-4B-Q4_K_M.gguf","before":61,"sizes":{"1024":3217,"3072":3282,"8192":"failed: A context size of 8192 is too large for the available VRAM"}}
+{"model":"qwen.gguf","before":61,"sizes":{"1024":713,"3072":739,"8192":805}}
+{"model":"qwen2.5-3b-instruct-q4_k_m.gguf","before":61,"sizes":{"1024":2209,"3072":2283,"8192":2468}}

@@ -4,7 +4,9 @@ node_modules/
 dist/
 test-results/
 ai-service/models/
+evaluation/models/
 training/.venv/
+training/.venv-gpu/
 training/private/
 training/runs/
 __pycache__/

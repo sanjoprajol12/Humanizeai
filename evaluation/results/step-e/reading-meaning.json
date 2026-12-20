@@ -1,0 +1,1046 @@
+[
+ {
+  "id": "meaning-1",
+  "model": "Qwen3.5-2B",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "meaning-1",
+  "model": "Qwen3.5-4B",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "meaning-1",
+  "model": "qwen2.5-3b",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "meaning-1",
+  "model": "Qwen3-4B-Instruct-2507",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "meaning-1",
+  "model": "granite-4.2-3b",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "meaning-1",
+  "model": "Qwen3-1.7B",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "meaning-2",
+  "model": "qwen2.5-3b",
+  "level": "Advanced",
+  "meaning": 2
+ },
+ {
+  "id": "meaning-2",
+  "model": "Qwen3-4B-Instruct-2507",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "meaning-2",
+  "model": "granite-4.2-3b",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "meaning-2",
+  "model": "Qwen3.5-2B",
+  "level": "Advanced",
+  "meaning": 2
+ },
+ {
+  "id": "meaning-2",
+  "model": "Qwen3-1.7B",
+  "level": "Advanced",
+  "meaning": 2
+ },
+ {
+  "id": "meaning-2",
+  "model": "Qwen3.5-4B",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "meaning-3",
+  "model": "Qwen3.5-4B",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "meaning-3",
+  "model": "Qwen3.5-2B",
+  "level": "Advanced",
+  "meaning": 2
+ },
+ {
+  "id": "meaning-3",
+  "model": "qwen2.5-3b",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "meaning-3",
+  "model": "granite-4.2-3b",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "meaning-3",
+  "model": "Qwen3-1.7B",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "meaning-3",
+  "model": "Qwen3-4B-Instruct-2507",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "meaning-4",
+  "model": "Qwen3.5-4B",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "meaning-4",
+  "model": "qwen2.5-3b",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "meaning-4",
+  "model": "Qwen3.5-2B",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "meaning-4",
+  "model": "granite-4.2-3b",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "meaning-4",
+  "model": "Qwen3-1.7B",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "meaning-4",
+  "model": "Qwen3-4B-Instruct-2507",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "meaning-5",
+  "model": "granite-4.2-3b",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "meaning-5",
+  "model": "qwen2.5-3b",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "meaning-5",
+  "model": "Qwen3-1.7B",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "meaning-5",
+  "model": "Qwen3-4B-Instruct-2507",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "meaning-5",
+  "model": "Qwen3.5-2B",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "meaning-5",
+  "model": "Qwen3.5-4B",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "meaning-6",
+  "model": "granite-4.2-3b",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "meaning-6",
+  "model": "Qwen3.5-4B",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "meaning-6",
+  "model": "Qwen3-1.7B",
+  "level": "Advanced",
+  "meaning": 1
+ },
+ {
+  "id": "meaning-6",
+  "model": "Qwen3.5-2B",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "meaning-6",
+  "model": "Qwen3-4B-Instruct-2507",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "meaning-6",
+  "model": "qwen2.5-3b",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "qualifier-1",
+  "model": "qwen2.5-3b",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "qualifier-1",
+  "model": "Qwen3-4B-Instruct-2507",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "qualifier-1",
+  "model": "Qwen3.5-2B",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "qualifier-1",
+  "model": "granite-4.2-3b",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "qualifier-1",
+  "model": "Qwen3.5-4B",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "qualifier-1",
+  "model": "Qwen3-1.7B",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "qualifier-2",
+  "model": "qwen2.5-3b",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "qualifier-2",
+  "model": "Qwen3-1.7B",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "qualifier-2",
+  "model": "Qwen3-4B-Instruct-2507",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "qualifier-2",
+  "model": "Qwen3.5-2B",
+  "level": "Advanced",
+  "meaning": 1
+ },
+ {
+  "id": "qualifier-2",
+  "model": "Qwen3.5-4B",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "qualifier-2",
+  "model": "granite-4.2-3b",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "qualifier-3",
+  "model": "Qwen3.5-2B",
+  "level": "Advanced",
+  "meaning": 2
+ },
+ {
+  "id": "qualifier-3",
+  "model": "Qwen3.5-4B",
+  "level": "Advanced",
+  "meaning": 2
+ },
+ {
+  "id": "qualifier-3",
+  "model": "Qwen3-4B-Instruct-2507",
+  "level": "Advanced",
+  "meaning": 2
+ },
+ {
+  "id": "qualifier-3",
+  "model": "qwen2.5-3b",
+  "level": "Advanced",
+  "meaning": 1
+ },
+ {
+  "id": "qualifier-3",
+  "model": "granite-4.2-3b",
+  "level": "Advanced",
+  "meaning": 1
+ },
+ {
+  "id": "qualifier-3",
+  "model": "Qwen3-1.7B",
+  "level": "Advanced",
+  "meaning": 1
+ },
+ {
+  "id": "qualifier-4",
+  "model": "Qwen3-1.7B",
+  "level": "Advanced",
+  "meaning": 1
+ },
+ {
+  "id": "qualifier-4",
+  "model": "qwen2.5-3b",
+  "level": "Advanced",
+  "meaning": 2
+ },
+ {
+  "id": "qualifier-4",
+  "model": "granite-4.2-3b",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "qualifier-4",
+  "model": "Qwen3-4B-Instruct-2507",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "qualifier-4",
+  "model": "Qwen3.5-2B",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "qualifier-4",
+  "model": "Qwen3.5-4B",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "qualifier-5",
+  "model": "Qwen3-4B-Instruct-2507",
+  "level": "Advanced",
+  "meaning": 1
+ },
+ {
+  "id": "qualifier-5",
+  "model": "qwen2.5-3b",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "qualifier-5",
+  "model": "Qwen3-1.7B",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "qualifier-5",
+  "model": "Qwen3.5-2B",
+  "level": "Advanced",
+  "meaning": 1
+ },
+ {
+  "id": "qualifier-5",
+  "model": "Qwen3.5-4B",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "qualifier-5",
+  "model": "granite-4.2-3b",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "fact-1",
+  "model": "Qwen3.5-4B",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "fact-1",
+  "model": "granite-4.2-3b",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "fact-1",
+  "model": "Qwen3-4B-Instruct-2507",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "fact-1",
+  "model": "Qwen3.5-2B",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "fact-1",
+  "model": "qwen2.5-3b",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "fact-1",
+  "model": "Qwen3-1.7B",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "fact-2",
+  "model": "Qwen3.5-4B",
+  "level": "Advanced",
+  "meaning": 2
+ },
+ {
+  "id": "fact-2",
+  "model": "Qwen3-1.7B",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "fact-2",
+  "model": "Qwen3.5-2B",
+  "level": "Advanced",
+  "meaning": 2
+ },
+ {
+  "id": "fact-2",
+  "model": "qwen2.5-3b",
+  "level": "Advanced",
+  "meaning": 2
+ },
+ {
+  "id": "fact-2",
+  "model": "granite-4.2-3b",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "fact-2",
+  "model": "Qwen3-4B-Instruct-2507",
+  "level": "Advanced",
+  "meaning": 2
+ },
+ {
+  "id": "fact-3",
+  "model": "qwen2.5-3b",
+  "level": "Advanced",
+  "meaning": 2
+ },
+ {
+  "id": "fact-3",
+  "model": "Qwen3.5-2B",
+  "level": "Advanced",
+  "meaning": 1
+ },
+ {
+  "id": "fact-3",
+  "model": "Qwen3-1.7B",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "fact-3",
+  "model": "Qwen3-4B-Instruct-2507",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "fact-3",
+  "model": "Qwen3.5-4B",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "fact-3",
+  "model": "granite-4.2-3b",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "fact-4",
+  "model": "qwen2.5-3b",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "fact-4",
+  "model": "Qwen3.5-4B",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "fact-4",
+  "model": "granite-4.2-3b",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "fact-4",
+  "model": "Qwen3-1.7B",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "fact-4",
+  "model": "Qwen3-4B-Instruct-2507",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "fact-4",
+  "model": "Qwen3.5-2B",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "casual-1",
+  "model": "Qwen3.5-4B",
+  "level": "Advanced",
+  "meaning": 1
+ },
+ {
+  "id": "casual-1",
+  "model": "qwen2.5-3b",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "casual-1",
+  "model": "Qwen3-1.7B",
+  "level": "Advanced",
+  "meaning": 2
+ },
+ {
+  "id": "casual-1",
+  "model": "Qwen3-4B-Instruct-2507",
+  "level": "Advanced",
+  "meaning": 1
+ },
+ {
+  "id": "casual-1",
+  "model": "Qwen3.5-2B",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "casual-1",
+  "model": "granite-4.2-3b",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "casual-2",
+  "model": "Qwen3.5-4B",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "casual-2",
+  "model": "Qwen3.5-2B",
+  "level": "Advanced",
+  "meaning": 1
+ },
+ {
+  "id": "casual-2",
+  "model": "Qwen3-4B-Instruct-2507",
+  "level": "Advanced",
+  "meaning": 1
+ },
+ {
+  "id": "casual-2",
+  "model": "Qwen3-1.7B",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "casual-2",
+  "model": "qwen2.5-3b",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "casual-2",
+  "model": "granite-4.2-3b",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "casual-3",
+  "model": "Qwen3.5-2B",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "casual-3",
+  "model": "granite-4.2-3b",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "casual-3",
+  "model": "qwen2.5-3b",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "casual-3",
+  "model": "Qwen3-1.7B",
+  "level": "Advanced",
+  "meaning": 1
+ },
+ {
+  "id": "casual-3",
+  "model": "Qwen3-4B-Instruct-2507",
+  "level": "Advanced",
+  "meaning": 1
+ },
+ {
+  "id": "casual-3",
+  "model": "Qwen3.5-4B",
+  "level": "Advanced",
+  "meaning": 1
+ },
+ {
+  "id": "technical-1",
+  "model": "qwen2.5-3b",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "technical-1",
+  "model": "Qwen3-1.7B",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "technical-1",
+  "model": "Qwen3.5-2B",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "technical-1",
+  "model": "Qwen3-4B-Instruct-2507",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "technical-1",
+  "model": "Qwen3.5-4B",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "technical-1",
+  "model": "granite-4.2-3b",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "technical-2",
+  "model": "Qwen3.5-2B",
+  "level": "Advanced",
+  "meaning": 1
+ },
+ {
+  "id": "technical-2",
+  "model": "Qwen3-1.7B",
+  "level": "Advanced",
+  "meaning": 1
+ },
+ {
+  "id": "technical-2",
+  "model": "Qwen3-4B-Instruct-2507",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "technical-2",
+  "model": "Qwen3.5-4B",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "technical-2",
+  "model": "granite-4.2-3b",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "technical-2",
+  "model": "qwen2.5-3b",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "technical-3",
+  "model": "qwen2.5-3b",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "technical-3",
+  "model": "Qwen3.5-2B",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "technical-3",
+  "model": "Qwen3-4B-Instruct-2507",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "technical-3",
+  "model": "granite-4.2-3b",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "technical-3",
+  "model": "Qwen3-1.7B",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "technical-3",
+  "model": "Qwen3.5-4B",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "technical-4",
+  "model": "Qwen3-4B-Instruct-2507",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "technical-4",
+  "model": "qwen2.5-3b",
+  "level": "Advanced",
+  "meaning": 1
+ },
+ {
+  "id": "technical-4",
+  "model": "Qwen3.5-2B",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "technical-4",
+  "model": "granite-4.2-3b",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "technical-4",
+  "model": "Qwen3-1.7B",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "technical-4",
+  "model": "Qwen3.5-4B",
+  "level": "Advanced",
+  "meaning": 1
+ },
+ {
+  "id": "date-1",
+  "model": "Qwen3.5-2B",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "date-1",
+  "model": "granite-4.2-3b",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "date-1",
+  "model": "qwen2.5-3b",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "date-1",
+  "model": "Qwen3.5-4B",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "date-1",
+  "model": "Qwen3-1.7B",
+  "level": "Advanced",
+  "meaning": 2
+ },
+ {
+  "id": "date-1",
+  "model": "Qwen3-4B-Instruct-2507",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "date-2",
+  "model": "qwen2.5-3b",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "date-2",
+  "model": "Qwen3-1.7B",
+  "level": "Advanced",
+  "meaning": 1
+ },
+ {
+  "id": "date-2",
+  "model": "granite-4.2-3b",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "date-2",
+  "model": "Qwen3.5-4B",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "date-2",
+  "model": "Qwen3-4B-Instruct-2507",
+  "level": "Advanced",
+  "meaning": 1
+ },
+ {
+  "id": "date-2",
+  "model": "Qwen3.5-2B",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "date-3",
+  "model": "Qwen3.5-4B",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "date-3",
+  "model": "Qwen3.5-2B",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "date-3",
+  "model": "qwen2.5-3b",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "date-3",
+  "model": "Qwen3-4B-Instruct-2507",
+  "level": "Advanced",
+  "meaning": 1
+ },
+ {
+  "id": "date-3",
+  "model": "Qwen3-1.7B",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "date-3",
+  "model": "granite-4.2-3b",
+  "level": "Advanced",
+  "meaning": 1
+ },
+ {
+  "id": "condition-1",
+  "model": "qwen2.5-3b",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "condition-1",
+  "model": "Qwen3.5-2B",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "condition-1",
+  "model": "Qwen3.5-4B",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "condition-1",
+  "model": "Qwen3-1.7B",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "condition-1",
+  "model": "granite-4.2-3b",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "condition-1",
+  "model": "Qwen3-4B-Instruct-2507",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "condition-2",
+  "model": "Qwen3.5-2B",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "condition-2",
+  "model": "Qwen3.5-4B",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "condition-2",
+  "model": "Qwen3-4B-Instruct-2507",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "condition-2",
+  "model": "Qwen3-1.7B",
+  "level": "Advanced",
+  "meaning": 2
+ },
+ {
+  "id": "condition-2",
+  "model": "qwen2.5-3b",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "condition-2",
+  "model": "granite-4.2-3b",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "condition-3",
+  "model": "Qwen3-4B-Instruct-2507",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "condition-3",
+  "model": "Qwen3.5-4B",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "condition-3",
+  "model": "Qwen3.5-2B",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "condition-3",
+  "model": "qwen2.5-3b",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "condition-3",
+  "model": "Qwen3-1.7B",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "condition-3",
+  "model": "granite-4.2-3b",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "condition-4",
+  "model": "qwen2.5-3b",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "condition-4",
+  "model": "Qwen3.5-2B",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "condition-4",
+  "model": "Qwen3.5-4B",
+  "level": "Advanced",
+  "meaning": 1
+ },
+ {
+  "id": "condition-4",
+  "model": "Qwen3-4B-Instruct-2507",
+  "level": "Advanced",
+  "meaning": 1
+ },
+ {
+  "id": "condition-4",
+  "model": "granite-4.2-3b",
+  "level": "Advanced",
+  "meaning": 0
+ },
+ {
+  "id": "condition-4",
+  "model": "Qwen3-1.7B",
+  "level": "Advanced",
+  "meaning": 2
+ }
+]

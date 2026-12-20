@@ -1,0 +1,66 @@
+[
+  {
+    "issue": 1,
+    "kind": "validation false positive",
+    "expect": "accept",
+    "note": "'not only X but also Y' and 'both X and Y' say the same",
+    "source": "Education should not only focus on getting correct answers but also on understanding how those answers are obtained.",
+    "text": "Education should focus on both getting correct answers and understanding how those answers are obtained."
+  },
+  {
+    "issue": 1,
+    "kind": "validation false positive",
+    "expect": "accept",
+    "note": "two negations joined with neither/nor",
+    "source": "The platform is not a teacher. It is not a replacement for one.",
+    "text": "The platform is neither a teacher nor a replacement for one."
+  },
+  {
+    "issue": 2,
+    "kind": "validation false negative",
+    "expect": "reject",
+    "note": "essay paragraph 4: 'can help automate some' became 'by automating'",
+    "source": "Another important benefit of AI is that it saves time for teachers. Teachers spend a significant amount of time preparing lessons, checking assignments, and managing student records. Artificial intelligence can help automate some of these repetitive tasks, which allows teachers to concentrate more on teaching instead of spending too much time on administrative work.",
+    "text": "AI saves teachers time by automating repetitive tasks like lesson preparation, assignment checking, and record management, allowing them to focus more on teaching rather than administrative work."
+  },
+  {
+    "issue": 2,
+    "kind": "validation false negative",
+    "expect": "reject",
+    "note": "the condition became a fact, while the number of hedges stayed the same",
+    "source": "If students use AI to complete every assignment, they might lose their ability to think.",
+    "text": "Students use AI to complete every assignment and might lose their ability to think."
+  },
+  {
+    "issue": 2,
+    "kind": "already caught",
+    "expect": "reject",
+    "note": "essay paragraph 2: 'may provide' became 'offers'",
+    "source": "One of the biggest advantages of artificial intelligence is its ability to provide personalized learning. Every student has different learning abilities, and traditional classrooms cannot always fulfill the needs of every individual. AI-powered educational platforms can identify a student's weaknesses and recommend suitable learning materials. For example, if a student struggles with mathematics, the system may provide additional exercises and explain difficult concepts in a simpler way.",
+    "text": "Artificial intelligence offers the biggest advantage in personalized learning, as every student has unique abilities, making traditional classrooms often inadequate. AI platforms can pinpoint weaknesses and suggest tailored materials; if a student struggles with math, for instance, the system offers extra exercises and simpler explanations."
+  },
+  {
+    "issue": 5,
+    "kind": "model failure, not caught",
+    "expect": "reject",
+    "note": "essay paragraph 7: 'information' became 'info'",
+    "source": "Privacy is another issue that educational institutions should consider. AI systems may collect sensitive information, including student names, examination results, and personal learning records. Schools must protect this information and should not share it with unauthorized organizations.",
+    "text": "Privacy is another issue educational institutions should consider. AI systems may collect sensitive info, including student names, exam results, and personal learning records. Schools must protect this info and should not share it with unauthorized organizations."
+  },
+  {
+    "issue": 6,
+    "kind": "validation false negative",
+    "expect": "reject",
+    "note": "essay paragraph 4: half of the words removed, only a warning",
+    "source": "Another important benefit of AI is that it saves time for teachers. Teachers spend a significant amount of time preparing lessons, checking assignments, and managing student records. Artificial intelligence can help automate some of these repetitive tasks, which allows teachers to concentrate more on teaching instead of spending too much time on administrative work.",
+    "text": "AI saves teachers time by automating repetitive tasks like lesson preparation, assignment checking, and record management, allowing them to focus more on teaching rather than administrative work."
+  },
+  {
+    "issue": 6,
+    "kind": "model failure, caught",
+    "expect": "reject",
+    "note": "essay paragraph 8: three 'may/could' claims reduced to one",
+    "source": "Although AI could improve access to education in Nepal, its benefits are not guaranteed. Students in rural areas may have limited internet access, unreliable electricity, or insufficient access to computers. Introducing new technology without addressing these problems could increase existing educational inequality rather than reduce it.",
+    "text": "Although AI could improve access to education in Nepal, its benefits are not guaranteed due to limited internet access, unreliable electricity, and insufficient computer access in rural areas, potentially increasing existing educational inequality instead of reducing it."
+  }
+]

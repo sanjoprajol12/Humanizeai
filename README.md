@@ -59,6 +59,6 @@ Training opens a private studio. Auto Train collects up to 100 long passages per
 
 Run php artisan test from backend, pnpm test and pnpm build from frontend, node --test from ai-service and .venv/bin/python -m unittest from training. Browser tests use the development servers and create test accounts, so use an isolated test database. To run beside the real app, start a second backend on another port and a second frontend with API_URL set to it, then set E2E_URL to that frontend. Set CHROME_PATH for local Chromium, TEST_LOCAL_MODEL=1 for CPU inference, TEST_ADAPTER=1 for synthetic training and TEST_ARTICLES=1 for online article collection. Run pnpm e2e --workers=1.
 
-To measure writing quality after changing a prompt, a check or a model, run node evaluation/run.mjs evaluation/results/name.json, with --gpu vulkan if available. It runs the real model over 59 passages. Read the results as well as the table. Never train on these passages.
+To measure writing quality after changing a prompt, a check or a model, run node evaluation/run.mjs evaluation/results/name.json, with --gpu vulkan if available. It runs the real model over 59 passages. To compare models in detail, run evaluation/compare.mjs for each one and evaluation/score.mjs on the results. Read the results as well as the table. Never train on these passages.
 
 [API contracts](docs/api/openapi.json) use same-origin session cookies. Fetch /sanctum/csrf-cookie and send the decoded XSRF-TOKEN cookie as X-XSRF-TOKEN for writes.

@@ -1,0 +1,384 @@
+[
+  {
+    "id": "spelling-1",
+    "category": "spelling",
+    "style": "Natural",
+    "text": "I recieved your letter on Tuesday. It was definately worth the wait.",
+    "must": [],
+    "mustNot": [],
+    "expected": [
+      "I received your letter on Tuesday. It was definitely worth the wait."
+    ]
+  },
+  {
+    "id": "spelling-2",
+    "category": "spelling",
+    "style": "Academic",
+    "text": "The goverment published its enviromental report in autumn. The results were suprising.",
+    "must": [],
+    "mustNot": [],
+    "expected": [
+      "The government published its environmental report in autumn. The results were surprising."
+    ]
+  },
+  {
+    "id": "spelling-3",
+    "category": "spelling",
+    "style": "Professional",
+    "text": "Please find the attatched invoice. We will acommodate any changes before the meeting tommorow.",
+    "must": [],
+    "mustNot": [],
+    "expected": [
+      "Please find the attached invoice. We will accommodate any changes before the meeting tomorrow."
+    ]
+  },
+  {
+    "id": "spelling-4",
+    "category": "spelling",
+    "style": "Natural",
+    "text": "Their is a small bakery on the corner. It sells bread untill noon, and than it closes.",
+    "must": [],
+    "mustNot": [],
+    "expected": [
+      "There is a small bakery on the corner. It sells bread until noon, and then it closes."
+    ]
+  },
+  {
+    "id": "spelling-5",
+    "category": "spelling",
+    "style": "Academic",
+    "text": "The colour of the harbour changes at dusk. Local artists have organised an exhibition about it.",
+    "must": [],
+    "mustNot": [],
+    "expected": [
+      "The colour of the harbour changes at dusk. Local artists have organised an exhibition about it."
+    ]
+  },
+  {
+    "id": "spelling-6",
+    "category": "spelling",
+    "style": "Natural",
+    "text": "The color of the harbor changes at dusk. Local artists have organized an exhibition about it.",
+    "must": [],
+    "mustNot": [],
+    "expected": [
+      "The color of the harbor changes at dusk. Local artists have organized an exhibition about it."
+    ]
+  },
+  {
+    "id": "punctuation-1",
+    "category": "punctuation",
+    "style": "Natural",
+    "text": "When the rain stopped we walked home. Its a long road but nobody complained.",
+    "must": [],
+    "mustNot": [],
+    "expected": [
+      "When the rain stopped, we walked home. It's a long road, but nobody complained.",
+      "When the rain stopped, we walked home. It's a long road but nobody complained."
+    ]
+  },
+  {
+    "id": "punctuation-2",
+    "category": "punctuation",
+    "style": "Professional",
+    "text": "The managers office is on the second floor. Please knock before you enter",
+    "must": [],
+    "mustNot": [],
+    "expected": [
+      "The manager's office is on the second floor. Please knock before you enter.",
+      "The managers' office is on the second floor. Please knock before you enter."
+    ]
+  },
+  {
+    "id": "punctuation-3",
+    "category": "punctuation",
+    "style": "Natural",
+    "text": "Where did you put the keys. I looked in the drawer, they were not there.",
+    "must": [],
+    "mustNot": [],
+    "expected": [
+      "Where did you put the keys? I looked in the drawer, but they were not there.",
+      "Where did you put the keys? I looked in the drawer; they were not there.",
+      "Where did you put the keys? I looked in the drawer. They were not there.",
+      "Where did you put the keys? I looked in the drawer, and they were not there."
+    ]
+  },
+  {
+    "id": "punctuation-4",
+    "category": "punctuation",
+    "style": "Academic",
+    "text": "The study had three aims to measure growth, to compare soils and to estimate costs.",
+    "must": [],
+    "mustNot": [],
+    "expected": [
+      "The study had three aims: to measure growth, to compare soils and to estimate costs.",
+      "The study had three aims: to measure growth, to compare soils, and to estimate costs."
+    ]
+  },
+  {
+    "id": "punctuation-5",
+    "category": "punctuation",
+    "style": "Natural",
+    "text": "on monday we visited the museum in oslo. My brother said it was closed on fridays.",
+    "must": [],
+    "mustNot": [],
+    "expected": [
+      "On Monday we visited the museum in Oslo. My brother said it was closed on Fridays.",
+      "On Monday, we visited the museum in Oslo. My brother said it was closed on Fridays."
+    ]
+  },
+  {
+    "id": "casual-1",
+    "category": "casual",
+    "style": "Casual",
+    "text": "Hey, just checking you got home okay. The trains looked like a mess last night. Text me when you wake up, no rush.",
+    "must": [
+      "train",
+      "no rush"
+    ],
+    "mustNot": [
+      "apologi[sz]e",
+      "kindly"
+    ]
+  },
+  {
+    "id": "casual-2",
+    "category": "casual",
+    "style": "Casual",
+    "text": "So we tried the new noodle place. It was packed. The noodles were good. The soup was way too salty though. I'd go again but I'd skip the soup.",
+    "must": [
+      "salty",
+      "skip|without"
+    ],
+    "mustNot": [
+      "establishment",
+      "culinary"
+    ]
+  },
+  {
+    "id": "casual-3",
+    "category": "casual",
+    "style": "Conversational",
+    "text": "I can't make it on Saturday. My sister's visiting and she has never seen the coast. Could we do Sunday instead? I can bring the tent.",
+    "must": [
+      "Saturday",
+      "Sunday",
+      "never|hasn.t (ever )?seen|not seen",
+      "tent"
+    ],
+    "mustNot": []
+  },
+  {
+    "id": "technical-1",
+    "category": "technical",
+    "style": "Technical",
+    "text": "The function returns null when the key is missing. It does not throw an error. The caller must check the result before it uses it.",
+    "must": [
+      "null",
+      "not throw|without throwing|never throw",
+      "must"
+    ],
+    "mustNot": []
+  },
+  {
+    "id": "technical-2",
+    "category": "technical",
+    "style": "Technical",
+    "text": "Run npm install before you start the server. The server listens on port 8080. If the port is in use, the server stops and writes EADDRINUSE to the log.",
+    "must": [
+      "npm install",
+      "8080",
+      "EADDRINUSE",
+      "if|when"
+    ],
+    "mustNot": []
+  },
+  {
+    "id": "technical-3",
+    "category": "technical",
+    "style": "Technical",
+    "text": "The pump is rated for 230 V and 4.5 A. It should not be run dry for more than 30 seconds. Running it dry can damage the seal.",
+    "must": [
+      "230 V",
+      "4\\.5 A",
+      "30 seconds",
+      "should not|shouldn.t",
+      "can damage|may damage|could damage"
+    ],
+    "mustNot": []
+  },
+  {
+    "id": "technical-4",
+    "category": "technical",
+    "style": "Technical",
+    "text": "The `max_users` setting limits active sessions. The default is 50. Values above 500 are ignored. They are not rejected.",
+    "must": [
+      "`max_users`",
+      "50",
+      "500",
+      "ignored",
+      "not rejected|rather than reject|not reject"
+    ],
+    "mustNot": []
+  },
+  {
+    "id": "date-1",
+    "category": "date",
+    "style": "Professional",
+    "text": "The contract runs from 1 March 2024 to 28 February 2027. It can be ended early with 90 days of notice. The first payment is due within two weeks.",
+    "must": [
+      "1 March 2024|March 1, 2024",
+      "28 February 2027|February 28, 2027",
+      "90 days|90-day",
+      "two weeks"
+    ],
+    "mustNot": [
+      "three years and"
+    ]
+  },
+  {
+    "id": "date-2",
+    "category": "date",
+    "style": "Academic",
+    "text": "The survey began in late 2011. It ended about eighteen months later. Most of the interviews took place between June and August 2012.",
+    "must": [
+      "late 2011",
+      "(about|around|approximately|roughly) (eighteen|18) months",
+      "June",
+      "August 2012"
+    ],
+    "mustNot": []
+  },
+  {
+    "id": "date-3",
+    "category": "date",
+    "style": "Business",
+    "text": "The shop is open until 6 pm on weekdays. It is closed on the first Monday of every month. Orders placed after noon are sent the next working day.",
+    "must": [
+      "until 6 ?pm|closes at 6 ?pm",
+      "first Monday",
+      "after noon|after 12",
+      "(next|following) (working|business) day"
+    ],
+    "mustNot": []
+  },
+  {
+    "id": "condition-1",
+    "category": "condition",
+    "style": "Professional",
+    "text": "If the parts arrive by Friday, we will finish the repair on Monday. If they arrive later, we cannot promise a date.",
+    "must": [
+      "if",
+      "by Friday",
+      "cannot|can.t|unable"
+    ],
+    "mustNot": [
+      "will arrive by Friday"
+    ]
+  },
+  {
+    "id": "condition-2",
+    "category": "condition",
+    "style": "Academic",
+    "text": "The plants recover only if they are watered within three days. Plants that are watered later usually die.",
+    "must": [
+      "only if|only when|unless",
+      "within three days|within 3 days",
+      "usually|generally|typically|tend to"
+    ],
+    "mustNot": [
+      "always die"
+    ]
+  },
+  {
+    "id": "condition-3",
+    "category": "condition",
+    "style": "Professional",
+    "text": "You may return the item unless it has been opened. Opened items can be repaired but not refunded.",
+    "must": [
+      "unless|un-?opened|not been opened|if it has not",
+      "not refund|no refund|non-refundable|not be refund"
+    ],
+    "mustNot": []
+  },
+  {
+    "id": "condition-4",
+    "category": "condition",
+    "style": "Academic",
+    "text": "Prices would fall if the tax were removed. The tax has not been removed, and no date has been proposed.",
+    "must": [
+      "would",
+      "has not been removed|remains|hasn.t been removed",
+      "no date|not been proposed"
+    ],
+    "mustNot": [
+      "prices (fell|have fallen|will fall)"
+    ]
+  },
+  {
+    "id": "paragraph-1",
+    "category": "paragraph",
+    "style": "Academic",
+    "text": "The town of Elmsworth lost its railway in 1964. The line had carried coal and passengers for ninety years. When it closed, the station was sold to a farmer who kept sheep in the waiting room. The town did not decline at once. The paper mill still employed 400 people, and most of them walked to work. The mill closed in 1979. After that the population fell from 6,200 to 4,100 in ten years. Some historians blame the railway closure for the decline (Pryce, 1998). Others point out that nearby towns with railways lost people too (Odell, 2006). It is possible that both views are partly right. The railway did not employ many people, but it made the mill cheaper to run. Without it the mill had to pay for lorries, and the road over the hill was often closed in winter. In 2015 a group of residents bought the station back. They may reopen part of the line for visitors, but they have not raised enough money yet.",
+    "must": [
+      "1964",
+      "ninety|90",
+      "400",
+      "1979",
+      "6,200",
+      "4,100",
+      "Pryce, 1998",
+      "Odell, 2006",
+      "possible|may|might|could",
+      "2015",
+      "not (yet )?raised enough|haven.t (yet )?raised enough|yet to raise"
+    ],
+    "mustNot": [
+      "will reopen"
+    ]
+  },
+  {
+    "id": "paragraph-2",
+    "category": "paragraph",
+    "style": "Professional",
+    "text": "We tested the new booking page with 36 customers in February. We wanted to know why one in five bookings is abandoned. The customers were asked to book a room for two nights. 29 of them finished the task. Most of those who failed stopped at the same step, which asks for a passport number. They did not have their passport with them. Some said that they did not see why a hotel needs it before arrival. The law requires us to record the number, but it does not say when. We could ask for it at the front desk instead. This would make check-in slower by about a minute. The front desk team is not worried about this, because few guests arrive at the same time. We suggest a trial in two hotels for six weeks. If fewer bookings are abandoned and check-in queues do not grow, the change should be made everywhere. If queues grow, we should keep the question on the page but explain why we ask it.",
+    "must": [
+      "36",
+      "one in five|20%",
+      "29",
+      "passport",
+      "(does|do) not (say|specify|state)|doesn.t (say|specify|state)",
+      "two hotels",
+      "six weeks",
+      "if",
+      "should"
+    ],
+    "mustNot": [
+      "must be made everywhere"
+    ]
+  },
+  {
+    "id": "repetition-1",
+    "category": "repetition",
+    "style": "Natural",
+    "text": "The library is quiet in the morning. In the morning it is quiet, so I go there in the morning. I go there because it is quiet. I read for two hours, and then I have lunch.",
+    "must": [
+      "quiet",
+      "morning",
+      "two hours",
+      "lunch"
+    ],
+    "mustNot": []
+  },
+  {
+    "id": "repetition-2",
+    "category": "repetition",
+    "style": "Business",
+    "text": "The new price is lower than the old price. Because the price is lower, customers pay less. Customers pay less than before because of the lower price. The new price starts on 1 October.",
+    "must": [
+      "lower|less|reduc",
+      "1 October|October 1"
+    ],
+    "mustNot": []
+  }
+]

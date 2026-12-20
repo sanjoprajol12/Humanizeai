@@ -11,7 +11,10 @@ export type ParagraphReport = {
 };
 export type ReviewItem = {
   index: number;
+  /** What happened to the rewrite. It does not change when the author switches version. */
   label: string;
+  /** Which version is in the text now. */
+  using: string;
   reasons: string[];
   warnings: string[];
   yours: string;
@@ -20,6 +23,13 @@ export type ReviewItem = {
   switched: string | null;
   action: string;
 };
+
+const outcome = (p: ParagraphReport) =>
+  p.status === "rewritten"
+    ? "Rewritten"
+    : p.suggestion === null
+      ? "No AI version"
+      : "AI version not used automatically";
 
 const other = (p: ParagraphReport) =>
   p.status === "kept" ? p.suggestion : p.source;
@@ -41,7 +51,8 @@ export function review(
     const usesAi = (p.status === "rewritten") !== swap;
     return {
       index,
-      label: usesAi ? "Rewritten" : "Your text kept",
+      label: outcome(p),
+      using: usesAi ? "Using the AI version" : "Using your text",
       reasons: p.reasons,
       warnings: p.warnings,
       yours: p.source,
@@ -63,15 +74,19 @@ function find(output: string, text: string, expected: number): number {
 }
 
 export function summary(report: ParagraphReport[]): string {
-  const count = (status: ParagraphReport["status"]) =>
-    report.filter((p) => p.status === status).length;
+  const count = (test: (p: ParagraphReport) => boolean) =>
+    report.filter(test).length;
   return [
-    [count("rewritten"), "rewritten"],
+    [count((p) => p.status === "rewritten"), "rewritten"],
     [
-      count("kept"),
+      count((p) => p.status === "kept" && p.suggestion !== null),
       "kept as you wrote it because the AI version failed a check",
     ],
-    [count("unchanged"), "already clear"],
+    [
+      count((p) => p.status === "kept" && p.suggestion === null),
+      "left as you wrote it without an AI version",
+    ],
+    [count((p) => p.status === "unchanged"), "already clear"],
   ]
     .filter(([n]) => n)
     .map(([n, what]) => `${n} ${what}`)

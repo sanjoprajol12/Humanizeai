@@ -20,7 +20,8 @@ function change(index: number, text: string) {
     <ul class="suggestions">
       <li v-for="(item, n) in items" :key="item.index">
         <div>
-          <b>{{ n + 1 }}. {{ item.label }}</b>
+          <b>{{ n + 1 }}. {{ item.label }}</b> · {{ item.using }}
+          <p v-if="item.reasons.length"><b>Why:</b></p>
           <p v-for="reason in item.reasons" :key="reason">{{ reason }}</p>
           <p v-for="warning in item.warnings" :key="warning">
             <b>Check:</b> {{ warning }}

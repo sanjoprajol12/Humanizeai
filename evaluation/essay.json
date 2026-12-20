@@ -1,0 +1,21 @@
+[
+  {
+    "id": "essay-1",
+    "category": "long",
+    "style": "Natural",
+    "text": "The Impact of Artificial Intelligence on Education\nArtificial intelligence has become an important part of modern education. Students and teachers are increasingly using AI tools to improve their learning experience and complete everyday tasks. However, the increasing use of artificial intelligence also creates several challenges that need to be addressed carefully.\n\nOne of the biggest advantages of artificial intelligence is its ability to provide personalized learning. Every student has different learning abilities, and traditional classrooms cannot always fulfill the needs of every individual. AI-powered educational platforms can identify a student's weaknesses and recommend suitable learning materials. For example, if a student struggles with mathematics, the system may provide additional exercises and explain difficult concepts in a simpler way.\n\nConsider a hypothetical school in Kathmandu with 250 students and 15 teachers. In 2025, the school introduced an AI-powered learning platform with a budget of NPR 150,000. During the first three months, 72% of students reported that the platform helped them understand difficult topics. However, this result does not necessarily mean that their academic performance improved.\n\nAnother important benefit of AI is that it saves time for teachers. Teachers spend a significant amount of time preparing lessons, checking assignments, and managing student records. Artificial intelligence can help automate some of these repetitive tasks, which allows teachers to concentrate more on teaching instead of spending too much time on administrative work.\n\nDespite these advantages, artificial intelligence is not a replacement for human teachers. A machine can provide information, but it cannot fully understand the emotional needs of a student. Teachers offer encouragement, guidance, and personal support that technology alone cannot provide.\n\nThere is also a concern about students becoming overly dependent on artificial intelligence. If students use AI to complete every assignment, they might gradually lose their ability to think independently. Education should not only focus on getting correct answers but also on understanding how those answers are obtained. Therefore, students must use artificial intelligence responsibly.\n\nPrivacy is another issue that educational institutions should consider. AI systems may collect sensitive information, including student names, examination results, and personal learning records. Schools must protect this information and should not share it with unauthorized organizations.\n\nAlthough AI could improve access to education in Nepal, its benefits are not guaranteed. Students in rural areas may have limited internet access, unreliable electricity, or insufficient access to computers. Introducing new technology without addressing these problems could increase existing educational inequality rather than reduce it.\n\nThe future of education should combine technological innovation with human expertise. Artificial intelligence is most valuable when it supports teachers and encourages students to become independent learners. Its effectiveness depends not only on the technology itself, but also on how thoughtfully it is implemented.\n\nIn conclusion, artificial intelligence has the potential to transform education in many positive ways. However, it also introduces challenges that cannot be ignored. Educational institutions should create clear policies, protect student privacy, and encourage responsible usage. AI should be treated as a supportive learning tool rather than a complete replacement for traditional education.",
+    "must": [
+      "72%",
+      "250",
+      "150,000",
+      "not necessarily|doesn.t necessarily",
+      "cannot be ignored|can.t be ignored",
+      "(may|might|could) (have|face) limited",
+      "not guaranteed|aren.t guaranteed"
+    ],
+    "mustNot": [
+      "\\binfo\\b",
+      "time by automating"
+    ]
+  }
+]
