@@ -32,12 +32,17 @@ class WritingController extends Controller
 
     public function store(WritingRequest $request): RevisionResource
     {
-        return new RevisionResource($this->documents->save(['original' => $request->validated('text'), 'document_id' => $request->validated('document_id')]));
+        return new RevisionResource($this->documents->save(['original' => $request->validated('text'), 'output' => $request->validated('output'), 'document_id' => $request->validated('document_id')]));
     }
 
     public function process(WritingRequest $request): RevisionResource
     {
         return new RevisionResource($this->writing->process($request->validated()));
+    }
+
+    public function check(WritingRequest $request): array
+    {
+        return ['text' => $this->writing->check($request->validated('text'), $request->validated('model'))];
     }
 
     public function normalize(WritingRequest $request): array

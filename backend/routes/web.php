@@ -19,10 +19,11 @@ Route::prefix('api/v1')->group(function () {
             Route::get('documents/{id}/revisions', 'history')->whereUuid('id');
             Route::delete('documents/{id}', 'delete')->whereUuid('id');
             Route::post('text/process', 'process')->middleware('throttle:10,1');
+            Route::post('text/check', 'check')->middleware('throttle:10,1,check');
             Route::post('text/normalize', 'normalize');
             Route::post('feedback', 'feedback');
         });
-        Route::middleware('throttle:90,1,studio')->prefix('training')->controller(TrainingController::class)->group(function () {
+        Route::middleware('throttle:600,1,studio')->prefix('training')->controller(TrainingController::class)->group(function () {
             Route::get('/', 'index');
             Route::post('runs', 'start')->middleware('throttle:6,1,train-jobs');
             Route::post('samples', 'add')->middleware('throttle:12,1,train-import');

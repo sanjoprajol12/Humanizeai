@@ -30,7 +30,7 @@ return [
     */
 
     'connections' => [
-        'training' => ['driver' => 'database', 'table' => 'jobs', 'queue' => 'training', 'retry_after' => 1900, 'after_commit' => false],
+        'training' => ['driver' => 'database', 'table' => 'jobs', 'queue' => 'training', 'retry_after' => 11000, 'after_commit' => false],
 
         'sync' => [
             'driver' => 'sync',

@@ -8,5 +8,5 @@ return [
     'key' => env('OPENAI_API_KEY'),
     'model' => env('OPENAI_MODEL', 'gpt-4.1-mini'),
     'modes' => ['Natural', 'Academic', 'Professional', 'Formal', 'Casual', 'Conversational', 'Technical', 'Business', 'Creative', 'Simplified', 'Custom'],
-    'intensities' => ['Light' => 'Correct grammar with minimal changes.', 'Balanced' => 'Improve flow and clarity while maintaining the original voice.', 'Advanced' => 'Restructure paragraphs for coherence.'],
+    'intensities' => ['Light' => "Correct only spelling, grammar and punctuation mistakes. Keep the writer's own words, sentence order and tone. Return correct sentences unchanged.", 'Balanced' => 'Improve flow and clarity while maintaining the original voice.', 'Advanced' => 'Restructure paragraphs for coherence.'],
 ];

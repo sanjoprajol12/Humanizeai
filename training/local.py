@@ -30,10 +30,15 @@ def main():
     torch.manual_seed(42)
     tokenizer = AutoTokenizer.from_pretrained(base, local_files_only=True)
     if action == 'train':
-        try:
-            rows = {k:[encode(tokenizer, pair, 512) for pair in v] for k,v in splits.items()}
-        except ValueError as error:
-            report(error=str(error))
+        rows, skipped = {k: [] for k in splits}, 0
+        for k, pairs in splits.items():
+            for pair in pairs:
+                try:
+                    rows[k].append(encode(tokenizer, pair, 1536))
+                except ValueError:
+                    skipped += 1
+        if not all(rows.values()):
+            report(error='Every example in one set is too long. Add shorter examples.')
             return
     model = AutoModelForCausalLM.from_pretrained(base, local_files_only=True,
                                                  dtype=torch.float32, use_safetensors=True)
@@ -43,6 +48,7 @@ def main():
                       progress=lambda step,total:report(step=step,total=total),
                       layers=list(range(count-4,count)))
         metrics['dataset'] = hashlib.sha256((run/'pairs.csv').read_bytes()).hexdigest()
+        metrics['skipped'] = skipped
         metrics['base'] = 'Qwen2.5-0.5B-Instruct'
         (run/'metrics.json').write_text(json.dumps(metrics,allow_nan=False))
         report(metrics=metrics)

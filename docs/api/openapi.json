@@ -126,6 +126,11 @@
                     "type": "string",
                     "maxLength": 15000
                   },
+                  "output": {
+                    "type": "string",
+                    "maxLength": 30000,
+                    "description": "Refined text to keep with the draft"
+                  },
                   "document_id": {
                     "type": "string",
                     "format": "uuid"
@@ -203,6 +208,39 @@
             }
           }
         ]
+      }
+    },
+    "/text/check": {
+      "post": {
+        "summary": "Return a corrected copy without saving it",
+        "responses": {
+          "200": {
+            "description": "Return a corrected copy without saving it"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "text"
+                ],
+                "properties": {
+                  "model": {
+                    "type": "string",
+                    "description": "Local model id from auth/me. Uses the active personal model or the default when omitted"
+                  },
+                  "text": {
+                    "type": "string",
+                    "maxLength": 15000
+                  }
+                }
+              }
+            }
+          }
+        }
       }
     },
     "/text/normalize": {
@@ -285,6 +323,10 @@
                       "Advanced"
                     ]
                   },
+                  "model": {
+                    "type": "string",
+                    "description": "Local model id from auth/me. Uses the active personal model or the default when omitted"
+                  },
                   "style": {
                     "type": "string",
                     "maxLength": 300,
@@ -342,7 +384,7 @@
     },
     "/training/runs": {
       "post": {
-        "summary": "Queue collection or CPU training",
+        "summary": "Queue pre-2019 library or document collection, or CPU training",
         "responses": {
           "200": {
             "description": "Queue collection or CPU training"
@@ -351,7 +393,7 @@
         "requestBody": {
           "required": true,
           "content": {
-            "application/json": {
+            "multipart/form-data": {
               "schema": {
                 "type": "object",
                 "required": [
@@ -361,9 +403,24 @@
                   "action": {
                     "type": "string",
                     "enum": [
-                      "collect",
+                      "library",
+                      "document",
                       "train"
                     ]
+                  },
+                  "topic": {
+                    "type": "string",
+                    "maxLength": 100,
+                    "description": "Optional for library. Random pages when empty"
+                  },
+                  "file": {
+                    "type": "string",
+                    "format": "binary",
+                    "description": "Required for document. PDF or TXT up to 20 MB"
+                  },
+                  "permission": {
+                    "type": "boolean",
+                    "description": "Must be true for document"
                   }
                 }
               }

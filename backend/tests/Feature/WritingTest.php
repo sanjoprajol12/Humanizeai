@@ -4,9 +4,13 @@ namespace Tests\Feature;
 
 use App\Models\User;
 use App\Modules\AI\LocalModel;
+use App\Modules\Training\TrainingRepository;
+use App\Modules\Writing\RevisionGuard;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Process;
+use Illuminate\Support\Str;
+use Illuminate\Validation\ValidationException;
 use Tests\TestCase;
 
 class WritingTest extends TestCase
@@ -81,6 +85,46 @@ class WritingTest extends TestCase
         $this->postJson('/api/v1/documents', ['text' => '  '])->assertInvalid(['text']);
     }
 
+    public function test_drafts_keep_edited_refined_text(): void
+    {
+        $this->actingAs(User::factory()->create());
+        $id = $this->postJson('/api/v1/documents', ['text' => 'First', 'output' => " My edit \n"])->assertOk()->json('data.document_id');
+        $this->getJson("/api/v1/documents/$id/revisions")->assertJsonPath('data.0.output', " My edit \n");
+        $this->postJson('/api/v1/documents', ['text' => 'First', 'output' => ''])->assertOk()->assertJsonPath('data.output', null);
+    }
+
+    public function test_guard_rejects_changed_negation_and_certainty_but_allows_equivalents(): void
+    {
+        $guard = new RevisionGuard;
+        $guard->checkOutput('It is not safe and may fail.', 'It isn’t safe and might fail.');
+        $guard->checkOutput('Guests cannot enter.', "Guests can't come in.");
+        foreach ([
+            ['The drug is not safe.', 'The drug is safe.'],
+            ["The drug isn't safe.", 'The drug is safe.'],
+            ['The drug is safe.', 'The drug is not safe.'],
+            ['Results may improve.', 'Results will improve.'],
+            ['Staff must attend.', 'Staff should attend.'],
+        ] as [$source, $text]) {
+            try {
+                $guard->checkOutput($source, $text);
+            } catch (ValidationException) {
+                continue;
+            }
+            $this->fail("Accepted: $source => $text");
+        }
+        $this->addToAssertionCount(1);
+    }
+
+    public function test_check_returns_corrections_without_saving(): void
+    {
+        $this->postJson('/api/v1/text/check', ['text' => 'She say hello.'])->assertUnauthorized();
+        $this->actingAs(User::factory()->create());
+        Http::fake(['api.openai.com/*' => Http::response($this->response('She says hello.'))]);
+        $this->postJson('/api/v1/text/check', ['text' => 'She say hello.'])->assertOk()->assertExactJson(['text' => 'She says hello.']);
+        $this->postJson('/api/v1/text/check', ['text' => ''])->assertInvalid(['text']);
+        $this->assertDatabaseCount('documents', 0);
+    }
+
     public function test_custom_style_requires_instructions_and_protects_citations_and_links(): void
     {
         $this->actingAs(User::factory()->create());
@@ -104,6 +148,31 @@ class WritingTest extends TestCase
         $this->postJson('/api/v1/text/process', self::INPUT)->assertUnprocessable();
         $this->postJson('/api/v1/text/process', self::INPUT)->assertStatus(503);
         Http::assertNothingSent();
+    }
+
+    public function test_chosen_local_model_is_used_and_unavailable_ones_are_rejected(): void
+    {
+        if (array_diff(['3b', '0.5b'], LocalModel::available())) {
+            $this->markTestSkipped('Install both local models to exercise the choice.');
+        }
+        config(['writing.provider' => 'local']);
+        $this->actingAs($user = User::factory()->create());
+        $personal = ['id' => 'personal', 'name' => 'Qwen 0.5B · personal LoRA'];
+        $this->getJson('/api/v1/auth/me')->assertJsonPath('model', '3b')->assertJsonCount(2, 'models')->assertJsonMissing($personal);
+        $this->postJson('/api/v1/text/process', self::INPUT + ['model' => 'missing'])->assertInvalid('model');
+        $this->postJson('/api/v1/text/process', self::INPUT + ['model' => 'personal'])->assertConflict();
+
+        $run = (string) Str::uuid();
+        app(TrainingRepository::class)->runs($user->id)->insert(['id' => $run, 'user_id' => $user->id, 'action' => 'train', 'status' => 'ready', 'message' => '', 'active' => true]);
+        $this->getJson('/api/v1/auth/me')->assertJsonPath('model', 'personal')->assertJsonFragment($personal);
+        Process::fake(['*' => Process::result('{"text":"Sales increased 10% [1]."}')]);
+        $this->postJson('/api/v1/text/process', self::INPUT + ['model' => '0.5b'])->assertOk()->assertJsonPath('data.model', LocalModel::name('0.5b'));
+        Process::assertRan(fn ($process): bool => end($process->command) === '0.5b');
+        foreach ([['model' => 'personal'], []] as $choice) {
+            $this->postJson('/api/v1/text/process', self::INPUT + $choice)->assertOk()->assertJsonPath('data.model', "Qwen-0.5B-LoRA/$run");
+        }
+        $this->postJson('/api/v1/text/check', ['text' => 'She say hello.', 'model' => '0.5b'])->assertOk();
+        Process::assertRanTimes(fn ($process): bool => end($process->command) === '0.5b', 2);
     }
 
     public function test_unchanged_text_and_altered_author_year_citations_are_not_saved(): void

@@ -11,6 +11,8 @@ type Session = {
   configured: boolean;
   local: boolean;
   localModel: string | null;
+  models: { id: string; name: string }[];
+  model: string;
 };
 export const useSession = defineStore("session", {
   state: () => ({ current: null as Session | null, busy: false, error: "" }),

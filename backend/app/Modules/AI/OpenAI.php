@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Http;
 
 final class OpenAI implements Provider
 {
-    public function refine(string $source, string $instructions): Generation
+    public function refine(string $source, string $instructions, ?string $model = null): Generation
     {
         abort_unless(config('writing.key'), 503, 'AI is not configured. You can still save drafts.');
         try {

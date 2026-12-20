@@ -31,11 +31,13 @@ def fit(model, train, validation, output, *, test=None, progress=None, layers=No
     config = LoraConfig(task_type='CAUSAL_LM', r=4, lora_alpha=8, lora_dropout=0.05,
                         target_modules=['q_proj','v_proj'], layers_to_transform=layers)
     model = get_peft_model(model, config)
-    optimizer = torch.optim.AdamW((p for p in model.parameters() if p.requires_grad), lr=0.0001)
+    optimizer = torch.optim.AdamW((p for p in model.parameters() if p.requires_grad), lr=0.001)
 
     def loss(pair):
         ids, labels = [torch.tensor([v], device=model.device) for v in pair]
-        return model(input_ids=ids, labels=labels, use_cache=False).loss
+        # Score only the answer. Prompt logits are masked anyway and cost a lot of memory on long text.
+        keep = int((labels != -100).sum()) + 1
+        return model(input_ids=ids, labels=labels[:, -keep:], logits_to_keep=keep, use_cache=False).loss
 
     @torch.no_grad()
     def evaluate(rows):

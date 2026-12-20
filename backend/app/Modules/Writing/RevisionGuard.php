@@ -49,6 +49,12 @@ final class RevisionGuard
         if ($this->markers($source) !== $this->markers($text)) {
             $this->reject('A number, quarter, link or reference changed. The revision was rejected.');
         }
+        // Words within a pattern are interchangeable, so a faithful "may" to "might" still passes.
+        foreach (['/\b(?:not|cannot|never|no)\b|n[’\']t\b/iu', '/\b(?:may|might|could)\b/iu', '/\bmust\b/iu', '/\bshould\b/iu'] as $pattern) {
+            if (preg_match_all($pattern, $source) !== preg_match_all($pattern, $text)) {
+                $this->reject('A word such as “not”, “may” or “must” was added or removed, which could change the claim. The revision was not saved.');
+            }
+        }
         foreach (['offered', 'unverified', 'unavailable'] as $word) {
             $pattern = '/\b'.$word.'\b/i';
             if (preg_match_all($pattern, $source) > preg_match_all($pattern, $text)) {
