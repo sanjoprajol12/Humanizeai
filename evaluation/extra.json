@@ -1,0 +1,319 @@
+[
+  {
+    "id": "meaning-1",
+    "category": "meaning",
+    "style": "Academic",
+    "text": "The valley shows significant variations in elevation and rainfall. These variations decide which crops are grown in each village.",
+    "must": [
+      "variation|var(y|ies)|differ"
+    ],
+    "mustNot": []
+  },
+  {
+    "id": "meaning-2",
+    "category": "meaning",
+    "style": "Business",
+    "text": "The cables must be replaced before 2026. The bridge was safe when it was inspected.",
+    "must": [
+      "before 2026",
+      "was safe|found (it |the bridge )?(to be )?safe|deemed safe|safe (when|at the time)"
+    ],
+    "mustNot": [
+      "by 2026"
+    ]
+  },
+  {
+    "id": "meaning-3",
+    "category": "meaning",
+    "style": "Natural",
+    "text": "Some shop owners did not like the rule because paper bags cost more. Customers did not complain.",
+    "must": [
+      "paper bags[^.]*(cost|expens|pric)|(cost|expens|pric)[^.]*paper bags"
+    ],
+    "mustNot": [
+      "prefer"
+    ]
+  },
+  {
+    "id": "meaning-4",
+    "category": "meaning",
+    "style": "Academic",
+    "text": "Sales of umbrellas rose in June. Rain also increased in June. The report does not say that one caused the other.",
+    "must": [
+      "(does|did) not (say|state|claim|suggest|indicate|establish)|doesn.t (say|state|claim|suggest|indicate|establish)"
+    ],
+    "mustNot": [
+      "because of (the )?(increased )?rain",
+      "due to (the )?(increased )?rain"
+    ]
+  },
+  {
+    "id": "meaning-5",
+    "category": "meaning",
+    "style": "Natural",
+    "text": "Maya lent the car to Ravi. Ravi returned it to her brother on Sunday.",
+    "must": [
+      "(lent|loaned)[^.]*Ravi|Ravi[^.]*(borrow|lent|loaned)",
+      "brother"
+    ],
+    "mustNot": [
+      "returned (it|the car) to (her|Maya)(?! brother)"
+    ]
+  },
+  {
+    "id": "meaning-6",
+    "category": "meaning",
+    "style": "Academic",
+    "text": "Fewer than half of the patients finished the course. Most of those who finished it reported less pain.",
+    "must": [
+      "(fewer|less) than half",
+      "most"
+    ],
+    "mustNot": [
+      "most (of the )?patients (finished|completed|reported)"
+    ]
+  },
+  {
+    "id": "qualifier-1",
+    "category": "qualifier",
+    "style": "Academic",
+    "text": "The drug may reduce fever in adults. It has not been tested in children. Doctors should not give it to children.",
+    "must": [
+      "may|might|could",
+      "(not|never) been tested|untested",
+      "should(n.t| not)"
+    ],
+    "mustNot": []
+  },
+  {
+    "id": "qualifier-2",
+    "category": "qualifier",
+    "style": "Business",
+    "text": "The new system will probably save time. It might not save money. We cannot be sure until March.",
+    "must": [
+      "probably|likely",
+      "might not|may not",
+      "cannot|can.t"
+    ],
+    "mustNot": [
+      "will save money"
+    ]
+  },
+  {
+    "id": "qualifier-3",
+    "category": "qualifier",
+    "style": "Academic",
+    "text": "The results suggest a link between sleep and memory. They do not prove it. The sample was small.",
+    "must": [
+      "suggest|indicate|point to",
+      "(do|does|did) not prove|don.t prove|without prov|not prov"
+    ],
+    "mustNot": []
+  },
+  {
+    "id": "qualifier-4",
+    "category": "qualifier",
+    "style": "Natural",
+    "text": "Visitors can take photographs in the garden. They must not use flash inside the house. Children under 6 should be with an adult.",
+    "must": [
+      "must not|must never",
+      "should"
+    ],
+    "mustNot": [
+      "must be with"
+    ]
+  },
+  {
+    "id": "qualifier-5",
+    "category": "qualifier",
+    "style": "Academic",
+    "text": "Nearly all of the seeds grew in warm soil. Only a few of them grew in cold soil. It is unclear why.",
+    "must": [
+      "nearly all|almost all",
+      "only a few|few",
+      "unclear|not clear|unknown"
+    ],
+    "mustNot": []
+  },
+  {
+    "id": "fact-1",
+    "category": "fact",
+    "style": "Academic",
+    "text": "The survey was done by Adeyemi and Clarke (2018). It covered 1,204 farms in 17 districts. It found that 62.5% of the farms used rainwater [3].",
+    "must": [
+      "1,204",
+      "17",
+      "62\\.5%",
+      "Adeyemi",
+      "Clarke",
+      "\\[3\\]"
+    ],
+    "mustNot": []
+  },
+  {
+    "id": "fact-2",
+    "category": "fact",
+    "style": "Business",
+    "text": "Order 4471 was sent on 14 August 2023. It was sent to Lagos. The customer, Mrs Ito, paid $2,350 on 2 September 2023.",
+    "must": [
+      "4471",
+      "14 August|August 14",
+      "2 September|September 2",
+      "2,350",
+      "Ito",
+      "Lagos"
+    ],
+    "mustNot": []
+  },
+  {
+    "id": "fact-3",
+    "category": "fact",
+    "style": "Academic",
+    "text": "\"The river is not a border,\" wrote Salgado (1987, p. 44). Her first book was printed in Lima. Her second book was printed in Quito.",
+    "must": [
+      "river is not a border",
+      "1987, p\\. 44",
+      "first[^.]*Lima|Lima[^.]*first",
+      "second[^.]*Quito|Quito[^.]*second"
+    ],
+    "mustNot": []
+  },
+  {
+    "id": "fact-4",
+    "category": "fact",
+    "style": "Technical",
+    "text": "Version 2.4 was released in May. Version 2.5 was released in July. The error appeared in version 2.5 and not in version 2.4.",
+    "must": [
+      "2\\.5",
+      "2\\.4",
+      "not|unlike|absent"
+    ],
+    "mustNot": []
+  },
+  {
+    "id": "keep-1",
+    "category": "keep",
+    "style": "Natural",
+    "text": "The ferry leaves at seven. If you miss it, there is another at nine, but it stops at every island and takes most of the day.",
+    "must": [],
+    "mustNot": []
+  },
+  {
+    "id": "keep-2",
+    "category": "keep",
+    "style": "Academic",
+    "text": "Correlation is cheap. To show that a policy caused a change, we need to know what would have happened without it, and that is rarely something we can observe.",
+    "must": [],
+    "mustNot": []
+  },
+  {
+    "id": "keep-3",
+    "category": "keep",
+    "style": "Professional",
+    "text": "Thank you for your patience while we looked into this. The charge was our mistake, and we refunded it this morning. You should see it in your account by Thursday.",
+    "must": [],
+    "mustNot": []
+  },
+  {
+    "id": "keep-4",
+    "category": "keep",
+    "style": "Creative",
+    "text": "My grandfather kept three clocks, none of which agreed. When I asked him which one was right, he said that it depended on whom he was avoiding.",
+    "must": [],
+    "mustNot": []
+  },
+  {
+    "id": "keep-5",
+    "category": "keep",
+    "style": "Technical",
+    "text": "The cache stores each result for ten minutes. If the same question arrives within that time, the server answers from memory and the database is never touched.",
+    "must": [],
+    "mustNot": []
+  },
+  {
+    "id": "keep-6",
+    "category": "keep",
+    "style": "Academic",
+    "text": "Critics often read the novel as a satire of provincial life. That reading explains the first half well, but it has little to say about the long, quiet chapters that follow the fire.",
+    "must": [],
+    "mustNot": []
+  },
+  {
+    "id": "formal-1",
+    "category": "formal",
+    "style": "Academic",
+    "text": "This essay will talk about water pricing. Water pricing is a topic that is important. Many cities charge the same price to everyone. This means that poor families pay a bigger part of their income. Some economists propose a price that rises with use (Barlow, 2015).",
+    "must": [
+      "Barlow, 2015",
+      "income"
+    ],
+    "mustNot": []
+  },
+  {
+    "id": "formal-2",
+    "category": "formal",
+    "style": "Professional",
+    "text": "I am writing this email in order to inform you that the delivery has been delayed. The reason for the delay is that the supplier had a fire. We expect that the delivery will arrive on 9 May. We are sorry for any problems that this has caused.",
+    "must": [
+      "9 May|May 9",
+      "fire",
+      "expect"
+    ],
+    "mustNot": []
+  },
+  {
+    "id": "formal-3",
+    "category": "formal",
+    "style": "Professional",
+    "text": "The project was started in March. The project has a budget of $80,000. So far $52,000 has been spent. There is a risk that the budget will not be enough. This is because the price of steel went up.",
+    "must": [
+      "80,000",
+      "52,000",
+      "steel",
+      "risk|may not|might not"
+    ],
+    "mustNot": []
+  },
+  {
+    "id": "formal-4",
+    "category": "formal",
+    "style": "Academic",
+    "text": "The method has two limitations. The first limitation is that it depends on self-reported data. The second limitation is that it was used in only one hospital. For this reason the findings cannot be generalised.",
+    "must": [
+      "self-report",
+      "one hospital|single hospital",
+      "cannot|can.t|not be general"
+    ],
+    "mustNot": []
+  },
+  {
+    "id": "long-9",
+    "category": "long",
+    "style": "Academic",
+    "text": "Community seed banks store seeds that farmers have used for many years. They are usually small. They are run by volunteers. The first one in the district of Kavre opened in 2009. It had 14 members and it kept 23 kinds of rice.\n\nThe seed bank lends seeds at planting time. Farmers return the same amount after the harvest, and they add a little more. This system works well in a normal year. In a dry year it does not work well, because some farmers have nothing to return.\n\nResearchers have studied the bank twice. Gurung (2013) found that members planted more kinds of rice than their neighbours did. Holt (2019) found the same thing. But Holt also warned that the members may have been more interested in old seeds before they joined.\n\nThe bank has an uncertain future. The volunteers are getting old. Young people are moving to the city. The district office has offered a room, but it has not offered money.\n\nSome people say that a national gene bank makes local banks unnecessary. This is not correct. A national bank keeps seeds frozen and safe. A local bank keeps them growing, and the plants can change with the climate. Both are needed.",
+    "must": [
+      "14",
+      "23",
+      "Gurung \\(2013\\)",
+      "Holt \\(2019\\)",
+      "may have been|might have been",
+      "not offered|no money|without (any )?(money|fund)|but (no|not)"
+    ],
+    "mustNot": []
+  },
+  {
+    "id": "long-10",
+    "category": "long",
+    "style": "Professional",
+    "text": "We reviewed the customer service team in October. The review was requested by the board. We spoke to 11 members of staff and we read 240 customer emails.\n\nCustomers wait too long. The average wait for an answer was 31 hours. The target is 12 hours. The wait was longest on Mondays. This is because emails that arrive at the weekend are not read until Monday.\n\nThe team is not the problem. The team answers each email carefully, and 88% of customers said they were satisfied with the answer. The problem is that every email goes into one list. Urgent emails are not marked.\n\nWe recommend two changes. The first change is to sort emails by urgency when they arrive. The second change is to have one person work on Saturday. The second change would cost about $9,000 a year. The first change would cost nothing.\n\nWe do not recommend hiring more staff now. It might be necessary later. We should look at the waiting time again in April before we decide.",
+    "must": [
+      "31 hours",
+      "12 hours",
+      "88%",
+      "9,000",
+      "April",
+      "(do|did) not recommend|don.t recommend"
+    ],
+    "mustNot": []
+  }
+]

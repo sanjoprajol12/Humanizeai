@@ -1,0 +1,17 @@
+{
+  "Light": {
+    "instruction": "Correct only spelling, grammar and punctuation mistakes. Keep the writer's own words, sentence order and tone. Return correct sentences unchanged.",
+    "rewrite": false,
+    "temperature": 0
+  },
+  "Balanced": {
+    "instruction": "Edit the passage so that it flows. Join choppy sentences that belong together, split overloaded ones, remove repetition and wordy phrases, and make the links between ideas clear. Prefer restructuring to swapping words for synonyms. Leave wording that already works.",
+    "rewrite": true,
+    "temperature": 0.2
+  },
+  "Advanced": {
+    "instruction": "Rewrite the passage so that it reads as one clear line of thought. Work out its main point and how its ideas depend on each other, then reorder, combine and split sentences to show that. Use plain, direct verbs. Do not follow the original sentence by sentence, and do not just swap words for synonyms.",
+    "rewrite": true,
+    "temperature": 0.4
+  }
+}

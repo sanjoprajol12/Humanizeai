@@ -32,7 +32,12 @@ class SessionController extends Controller
         $adapter = app(TrainingRepository::class)->active($request->user()->id);
         $local = config('writing.provider') !== 'openai';
 
-        return ['user' => $request->user()->only('name', 'email'), 'modes' => config('writing.modes'), 'intensities' => array_keys(config('writing.intensities')), 'local' => $local, 'localModel' => $local ? ($adapter ? 'Qwen 0.5B · personal LoRA' : LocalModel::name()) : null, 'configured' => $local ? LocalModel::installed() : filled(config('writing.key'))];
+        $models = $local ? array_map(fn (string $id): array => ['id' => $id, 'name' => LocalModel::name($id)], LocalModel::available()) : [];
+        if ($local && $adapter) {
+            $models[] = ['id' => LocalModel::PERSONAL, 'name' => 'Qwen 0.5B · personal LoRA'];
+        }
+
+        return ['models' => $models, 'model' => $adapter ? LocalModel::PERSONAL : config('writing.local_model'), 'user' => $request->user()->only('name', 'email'), 'modes' => config('writing.modes'), 'intensities' => config('writing.intensities'), 'local' => $local, 'localModel' => $local ? ($adapter ? 'Qwen 0.5B · personal LoRA' : LocalModel::name()) : null, 'configured' => $local ? LocalModel::installed() : filled(config('writing.key'))];
     }
 
     public function logout(Request $request): Response

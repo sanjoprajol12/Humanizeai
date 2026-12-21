@@ -4,5 +4,5 @@ namespace App\Modules\AI;
 
 interface Provider
 {
-    public function refine(string $source, string $instructions): Generation;
+    public function refine(RefinementRequest $request): RefinementResult;
 }

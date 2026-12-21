@@ -1,0 +1,106 @@
+{
+  "learner-1": [
+    "Last year,? I go",
+    "very crowd\\b",
+    "uncle hold\\b",
+    "like I am a child",
+    "After few days",
+    "I can cross"
+  ],
+  "learner-2": [
+    "must to wear",
+    "wear uniform\\b",
+    "they thinks",
+    "I am agree",
+    "everybody wear\\b"
+  ],
+  "learner-3": [
+    "teacher name is",
+    "She teach\\b",
+    "I was hate",
+    "She explain\\b",
+    "three time\\b",
+    "never get angry",
+    "thinking to become",
+    "a engineer"
+  ],
+  "learner-4": [
+    "internet have",
+    "many advantage\\b",
+    "can finding",
+    "with friend who",
+    "it also have",
+    "people spends",
+    "they not sleep"
+  ],
+  "learner-5": [
+    "was arrive",
+    "I wait two",
+    "say me",
+    "gived",
+    "bag come after"
+  ],
+  "learner-6": [
+    "english",
+    "want work",
+    "in hotel",
+    "Everyday I",
+    "listen the radio",
+    "friend say\\b",
+    "should to"
+  ],
+  "learner-7": [
+    "village grows",
+    "\\bpotato\\b",
+    "was come late",
+    "young peoples",
+    "leaving to the",
+    "nobody stay\\b",
+    "am worry"
+  ],
+  "learner-8": [
+    "more better",
+    "cutted",
+    "for understand",
+    "recommend to read[^.]*watching"
+  ],
+  "spelling-1": [
+    "recieved",
+    "definately"
+  ],
+  "spelling-2": [
+    "goverment",
+    "enviromental",
+    "suprising"
+  ],
+  "spelling-3": [
+    "attatched",
+    "acommodate",
+    "tommorow"
+  ],
+  "spelling-4": [
+    "Their is",
+    "untill",
+    "\\bthan it"
+  ],
+  "punctuation-1": [
+    "stopped we",
+    "Its a"
+  ],
+  "punctuation-2": [
+    "managers office",
+    "enter$"
+  ],
+  "punctuation-3": [
+    "keys\\.",
+    "drawer, they"
+  ],
+  "punctuation-4": [
+    "aims to"
+  ],
+  "punctuation-5": [
+    "on monday",
+    "oslo",
+    "fridays"
+  ]
+}

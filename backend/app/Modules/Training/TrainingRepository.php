@@ -4,6 +4,7 @@ namespace App\Modules\Training;
 
 use App\Jobs\RunTraining;
 use Illuminate\Database\Query\Builder;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
@@ -29,10 +30,21 @@ class TrainingRepository
         $this->samples($user)->insert(['id' => Str::uuid()->toString(), 'user_id' => $user, 'source' => $source, 'original' => $original, 'preferred' => $preferred, 'reference' => $preferred, 'generator' => $generator, 'created_at' => now(), 'updated_at' => now()]);
     }
 
-    public function queue(int $user, string $action): string
+    /** Long jobs report progress often, so a silent one means the worker was stopped. */
+    public function expire(int $user): void
     {
-        return DB::transaction(function () use ($user, $action) {
+        $dead = $this->runs($user)->where('status', 'running')->where('updated_at', '<', now()->subMinutes(20));
+        if ((clone $dead)->where('action', 'train')->exists()) {
+            Cache::lock('writing-local-model')->forceRelease();
+        }
+        $dead->update(['status' => 'failed', 'message' => 'The worker stopped before this finished. Collected pairs are kept. Start again.']);
+    }
+
+    public function queue(int $user, string $action, ?string $source = null, array $passages = []): string
+    {
+        return DB::transaction(function () use ($user, $action, $source, $passages) {
             DB::table('users')->where('id', $user)->lockForUpdate()->first();
+            $this->expire($user);
             abort_if($this->runs($user)->whereIn('status', ['queued', 'running'])->exists(), 409, 'A job is already in progress.');
             if ($action === 'train') {
                 $rows = $this->samples($user)->where('status', 'approved');
@@ -41,7 +53,7 @@ class TrainingRepository
             }
             $id = Str::uuid()->toString();
             $this->runs($user)->insert(['id' => $id, 'user_id' => $user, 'action' => $action, 'status' => 'queued', 'message' => 'Waiting for the training worker', 'created_at' => now(), 'updated_at' => now()]);
-            RunTraining::dispatch($user, $id)->onConnection('training')->onQueue('training');
+            RunTraining::dispatch($user, $id, $source, $passages)->onConnection('training')->onQueue('training');
 
             return $id;
         });

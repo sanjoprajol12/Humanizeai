@@ -126,6 +126,11 @@
                     "type": "string",
                     "maxLength": 15000
                   },
+                  "output": {
+                    "type": "string",
+                    "maxLength": 30000,
+                    "description": "Refined text to keep with the draft"
+                  },
                   "document_id": {
                     "type": "string",
                     "format": "uuid"
@@ -205,6 +210,55 @@
         ]
       }
     },
+    "/text/check": {
+      "post": {
+        "summary": "Return a corrected copy without saving it",
+        "responses": {
+          "200": {
+            "description": "Return a corrected copy without saving it",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "text": {
+                      "type": "string"
+                    },
+                    "unchecked": {
+                      "type": "integer",
+                      "description": "Paragraphs that were not checked, for example because time ran out"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "text"
+                ],
+                "properties": {
+                  "model": {
+                    "type": "string",
+                    "description": "Local model id from auth/me. Uses the active personal model or the default when omitted"
+                  },
+                  "text": {
+                    "type": "string",
+                    "maxLength": 15000
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/text/normalize": {
       "post": {
         "summary": "Normalize line endings and trailing spaces",
@@ -239,7 +293,49 @@
         "summary": "Refine text and save a revision",
         "responses": {
           "200": {
-            "description": "Refine text and save a revision"
+            "description": "The saved revision. A paragraph whose rewrite fails a safety check keeps the author's text, and report gives the reason and the rejected rewrite",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "document_id": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "version": {
+                          "type": "integer"
+                        },
+                        "original": {
+                          "type": "string"
+                        },
+                        "output": {
+                          "type": "string"
+                        },
+                        "model": {
+                          "type": "string"
+                        },
+                        "report": {
+                          "type": "array",
+                          "nullable": true,
+                          "description": "Null for drafts and older revisions",
+                          "items": {
+                            "$ref": "#/components/schemas/ParagraphReport"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
           },
           "503": {
             "description": "Missing provider configuration"
@@ -251,7 +347,7 @@
             "description": "Provider timeout"
           },
           "422": {
-            "description": "Invalid input or changed protected tokens"
+            "description": "Invalid input"
           }
         },
         "requestBody": {
@@ -284,6 +380,10 @@
                       "Balanced",
                       "Advanced"
                     ]
+                  },
+                  "model": {
+                    "type": "string",
+                    "description": "Local model id from auth/me. Uses the active personal model or the default when omitted"
                   },
                   "style": {
                     "type": "string",
@@ -342,7 +442,7 @@
     },
     "/training/runs": {
       "post": {
-        "summary": "Queue collection or CPU training",
+        "summary": "Queue pre-2019 library or document collection, or CPU training",
         "responses": {
           "200": {
             "description": "Queue collection or CPU training"
@@ -351,7 +451,7 @@
         "requestBody": {
           "required": true,
           "content": {
-            "application/json": {
+            "multipart/form-data": {
               "schema": {
                 "type": "object",
                 "required": [
@@ -361,9 +461,24 @@
                   "action": {
                     "type": "string",
                     "enum": [
-                      "collect",
+                      "library",
+                      "document",
                       "train"
                     ]
+                  },
+                  "topic": {
+                    "type": "string",
+                    "maxLength": 100,
+                    "description": "Optional for library. Random pages when empty"
+                  },
+                  "file": {
+                    "type": "string",
+                    "format": "binary",
+                    "description": "Required for document. PDF or TXT up to 20 MB"
+                  },
+                  "permission": {
+                    "type": "boolean",
+                    "description": "Must be true for document"
                   }
                 }
               }
@@ -529,6 +644,59 @@
                 }
               }
             }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ParagraphReport": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "description": "The author's paragraph"
+          },
+          "text": {
+            "type": "string",
+            "description": "The paragraph used in output"
+          },
+          "separator": {
+            "type": "string",
+            "description": "Line breaks after the paragraph. Joining text and separator of every item gives output"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "rewritten",
+              "unchanged",
+              "kept",
+              "heading"
+            ],
+            "description": "kept means every rewrite failed a check, so the author's text stays"
+          },
+          "attempts": {
+            "type": "integer"
+          },
+          "reasons": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Why the author's text was kept"
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "What to check in an accepted rewrite"
+          },
+          "suggestion": {
+            "type": "string",
+            "nullable": true,
+            "description": "The rewrite that was not used"
           }
         }
       }

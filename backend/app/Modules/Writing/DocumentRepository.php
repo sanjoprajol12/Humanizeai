@@ -50,7 +50,7 @@ class DocumentRepository
             }
             $version = DB::table('document_revisions')->where('document_id', $doc)->max('version') + 1;
             $row = array_merge($data, ['document_id' => $doc, 'id' => (string) Str::uuid(), 'version' => $version, 'created_at' => $now, 'updated_at' => $now]);
-            DB::table('document_revisions')->insert($row);
+            DB::table('document_revisions')->insert(isset($row['report']) ? ['report' => json_encode($row['report'], JSON_THROW_ON_ERROR)] + $row : $row);
 
             return (object) $row;
         });

@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Jobs\RunTraining;
+use App\Modules\Training\ArticleSource;
 use App\Modules\Training\PairValidator;
 use App\Modules\Training\TrainingRepository;
 use Illuminate\Http\Request;
@@ -15,14 +17,30 @@ class TrainingController extends Controller
     {
         $user = $r->user()->id;
 
+        $this->repo->expire($user);
+
         return ['samples' => $this->repo->samples($user)->latest()->get(), 'runs' => $this->repo->runs($user)->latest()->limit(20)->get(), 'active' => $this->repo->active($user)];
     }
 
-    public function start(Request $r): array
+    public function start(Request $r, ArticleSource $articles): array
     {
-        $action = $r->validate(['action' => 'required|in:collect,train'])['action'];
+        $data = $r->validate([
+            'action' => 'required|in:library,document,train',
+            'topic' => 'nullable|string|max:100',
+            'file' => 'required_if:action,document|file|max:20480|extensions:pdf,txt',
+            'permission' => 'exclude_unless:action,document|accepted',
+        ], ['file.uploaded' => 'The file is too large for this server. See the upload limit in the installation guide.']);
+        $user = $r->user()->id;
+        if ($data['action'] !== 'document') {
+            return ['id' => $this->repo->queue($user, $data['action'], $data['topic'] ?? null)];
+        }
+        $passages = array_values(array_diff($articles->document($data['file']), $this->repo->samples($user)->pluck('reference')->all()));
+        $total = count($passages);
+        abort_unless($total, 422, 'No new readable passages found. A scanned PDF needs text recognition (OCR) first.');
+        $size = min($total, RunTraining::BATCH);
+        $spread = array_map(fn (int $i): string => $passages[intdiv($i * $total, $size)], range(0, $size - 1));
 
-        return ['id' => $this->repo->queue($r->user()->id, $action)];
+        return ['id' => $this->repo->queue($user, 'document', mb_substr(mb_scrub($data['file']->getClientOriginalName()), 0, 250), $spread)];
     }
 
     public function add(Request $r): array

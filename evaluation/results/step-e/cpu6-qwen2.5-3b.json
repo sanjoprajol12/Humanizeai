@@ -1,0 +1,432 @@
+{
+  "model": "qwen2.5-3b-instruct-q4_k_m.gguf",
+  "gpu": "cpu",
+  "rows": [
+    {
+      "id": "academic-1",
+      "category": "academic",
+      "level": "Balanced",
+      "seconds": 8.1,
+      "similarity": 0.919,
+      "rawSimilarity": 0.919,
+      "sentences": [
+        4,
+        3,
+        3
+      ],
+      "rawMeaning": [],
+      "meaning": [],
+      "raw": "The study examined sleep patterns among nurses and found that night shifts reduced average sleep by 1.4 hours (Osei, 2021). This reduction was not observed in nurses who had worked nights for more than five years. It is possible that experienced nurses adapt, although the sample size may be too small to confirm this.",
+      "text": "The study examined sleep patterns among nurses and found that night shifts reduced average sleep by 1.4 hours (Osei, 2021). This reduction was not observed in nurses who had worked nights for more than five years. It is possible that experienced nurses adapt, although the sample size may be too small to confirm this.",
+      "answers": [
+        {
+          "source": "The study examined sleep patterns among nurses. The study found that night shifts reduced sleep by 1.4 hours on average (Osei, 2021). This reduction was not observed in nurses who had worked nights for more than five years. It is possible that experienced nurses adapt, although the sample could be too small to confirm this.",
+          "text": "The study examined sleep patterns among nurses and found that night shifts reduced average sleep by 1.4 hours (Osei, 2021). This reduction was not observed in nurses who had worked nights for more than five years. It is possible that experienced nurses adapt, although the sample size may be too small to confirm this.",
+          "first": true,
+          "tokens": 68,
+          "promptTokens": 195,
+          "seconds": 8.11,
+          "problems": []
+        }
+      ],
+      "paragraphs": [
+        {
+          "source": "The study examined sleep patterns among nurses. The study found that night shifts reduced sleep by 1.4 hours on average (Osei, 2021). This reduction was not observed in nurses who had worked nights for more than five years. It is possible that experienced nurses adapt, although the sample could be too small to confirm this.",
+          "status": "rewritten",
+          "text": "The study examined sleep patterns among nurses and found that night shifts reduced average sleep by 1.4 hours (Osei, 2021). This reduction was not observed in nurses who had worked nights for more than five years. It is possible that experienced nurses adapt, although the sample size may be too small to confirm this.",
+          "attempts": 1,
+          "reasons": [],
+          "warnings": [],
+          "suggestion": null,
+          "separator": ""
+        }
+      ]
+    },
+    {
+      "id": "business-2",
+      "category": "business",
+      "level": "Balanced",
+      "seconds": 4.2,
+      "similarity": 0.907,
+      "rawSimilarity": 0.907,
+      "sentences": [
+        4,
+        2,
+        2
+      ],
+      "rawMeaning": [],
+      "meaning": [],
+      "raw": "The meeting, held on Tuesday, was attended by staff from Sales and Finance. At the meeting, it was decided that the budget for travel would be reduced by 15%, and that managers must approve every trip before it is booked.",
+      "text": "The meeting, held on Tuesday, was attended by staff from Sales and Finance. At the meeting, it was decided that the budget for travel would be reduced by 15%, and that managers must approve every trip before it is booked.",
+      "answers": [
+        {
+          "source": "The meeting was held on Tuesday. The meeting was attended by staff from Sales and Finance. At the meeting it was decided that the budget for travel would be reduced by 15%. It was also decided that managers must approve every trip before it is booked.",
+          "text": "The meeting, held on Tuesday, was attended by staff from Sales and Finance. At the meeting, it was decided that the budget for travel would be reduced by 15%, and that managers must approve every trip before it is booked.",
+          "first": true,
+          "tokens": 48,
+          "promptTokens": 177,
+          "seconds": 4.18,
+          "problems": []
+        }
+      ],
+      "paragraphs": [
+        {
+          "source": "The meeting was held on Tuesday. The meeting was attended by staff from Sales and Finance. At the meeting it was decided that the budget for travel would be reduced by 15%. It was also decided that managers must approve every trip before it is booked.",
+          "status": "rewritten",
+          "text": "The meeting, held on Tuesday, was attended by staff from Sales and Finance. At the meeting, it was decided that the budget for travel would be reduced by 15%, and that managers must approve every trip before it is booked.",
+          "attempts": 1,
+          "reasons": [],
+          "warnings": [
+            "Sentences were joined around “must”. Check that it still applies to the same claim."
+          ],
+          "suggestion": null,
+          "separator": ""
+        }
+      ]
+    },
+    {
+      "id": "personal-3",
+      "category": "personal",
+      "level": "Balanced",
+      "seconds": 5,
+      "similarity": 0.851,
+      "rawSimilarity": 0.851,
+      "sentences": [
+        6,
+        3,
+        3
+      ],
+      "rawMeaning": [],
+      "meaning": [],
+      "raw": "The first time I cooked for my friends, I burned the rice and was embarrassed. My friends were kind, though, and ate both the lentils and the burned rice. After that, I practised every weekend, and now I can cook rice without looking at the clock.",
+      "text": "The first time I cooked for my friends, I burned the rice and was embarrassed. My friends were kind, though, and ate both the lentils and the burned rice. After that, I practised every weekend, and now I can cook rice without looking at the clock.",
+      "answers": [
+        {
+          "source": "The first time I cooked for my friends I burned the rice. I was embarrassed. My friends were kind about it. They ate the lentils and they ate the burned rice too. After that I practised every weekend. I can now cook rice without looking at the clock.",
+          "text": "The first time I cooked for my friends, I burned the rice and was embarrassed. My friends were kind, though, and ate both the lentils and the burned rice. After that, I practised every weekend, and now I can cook rice without looking at the clock.",
+          "first": true,
+          "tokens": 56,
+          "promptTokens": 181,
+          "seconds": 4.97,
+          "problems": []
+        }
+      ],
+      "paragraphs": [
+        {
+          "source": "The first time I cooked for my friends I burned the rice. I was embarrassed. My friends were kind about it. They ate the lentils and they ate the burned rice too. After that I practised every weekend. I can now cook rice without looking at the clock.",
+          "status": "rewritten",
+          "text": "The first time I cooked for my friends, I burned the rice and was embarrassed. My friends were kind, though, and ate both the lentils and the burned rice. After that, I practised every weekend, and now I can cook rice without looking at the clock.",
+          "attempts": 1,
+          "reasons": [],
+          "warnings": [],
+          "suggestion": null,
+          "separator": ""
+        }
+      ]
+    },
+    {
+      "id": "cited-1",
+      "category": "cited",
+      "level": "Balanced",
+      "seconds": 13.5,
+      "similarity": 0.966,
+      "rawSimilarity": 0.966,
+      "sentences": [
+        4,
+        2,
+        2
+      ],
+      "rawMeaning": [],
+      "meaning": [],
+      "raw": "The vaccine reduced hospital admissions by 63% in adults over 70 (Lindqvist, 2022), but did not reduce admissions in adults under 40 (Lindqvist, 2022). Protection may decline after six months [4], and the authors advise that boosters should be considered for older adults [4, 5].",
+      "text": "The vaccine reduced hospital admissions by 63% in adults over 70 (Lindqvist, 2022), but did not reduce admissions in adults under 40 (Lindqvist, 2022). Protection may decline after six months [4], and the authors advise that boosters should be considered for older adults [4, 5].",
+      "answers": [
+        {
+          "source": "The vaccine reduced hospital admissions by 63% in adults over 70 (Lindqvist, 2022). It did not reduce admissions in adults under 40 (Lindqvist, 2022). Protection may decline after six months [4]. The authors advise that boosters should be considered for older adults [4, 5].",
+          "text": "The vaccine reduced hospital admissions by 63% in adults over 70 (Lindqvist, 2022), but did not reduce admissions in adults under 40 (Lindqvist, 2022). Protection may decline after six months [4], and the authors advise that boosters should be considered for older adults [4, 5].",
+          "first": true,
+          "tokens": 79,
+          "promptTokens": 203,
+          "seconds": 6.64,
+          "problems": []
+        },
+        {
+          "source": "The vaccine reduced hospital admissions by 63% in adults over 70 (Lindqvist, 2022). It did not reduce admissions in adults under 40 (Lindqvist, 2022). Protection may decline after six months [4]. The authors advise that boosters should be considered for older adults [4, 5].",
+          "text": "The vaccine reduced hospital admissions by 63% in adults over 70 (Lindqvist, 2022), but did not reduce admissions in adults under 40 (Lindqvist, 2022). Protection may decline after six months [4], and the authors advise that boosters should be considered for older adults [4, 5].",
+          "first": false,
+          "tokens": 79,
+          "promptTokens": 243,
+          "seconds": 6.83,
+          "problems": []
+        }
+      ],
+      "paragraphs": [
+        {
+          "source": "The vaccine reduced hospital admissions by 63% in adults over 70 (Lindqvist, 2022). It did not reduce admissions in adults under 40 (Lindqvist, 2022). Protection may decline after six months [4]. The authors advise that boosters should be considered for older adults [4, 5].",
+          "status": "rewritten",
+          "text": "The vaccine reduced hospital admissions by 63% in adults over 70 (Lindqvist, 2022), but did not reduce admissions in adults under 40 (Lindqvist, 2022). Protection may decline after six months [4], and the authors advise that boosters should be considered for older adults [4, 5].",
+          "attempts": 2,
+          "reasons": [],
+          "warnings": [
+            "Sentences were joined around “not”. Check that it still applies to the same claim.",
+            "Sentences were joined around “may”. Check that it still applies to the same claim."
+          ],
+          "suggestion": null,
+          "separator": ""
+        }
+      ]
+    },
+    {
+      "id": "good-1",
+      "category": "good",
+      "level": "Balanced",
+      "seconds": 3.8,
+      "similarity": 0.892,
+      "rawSimilarity": 0.892,
+      "sentences": [
+        3,
+        3,
+        3
+      ],
+      "rawMeaning": [],
+      "meaning": [],
+      "raw": "The kitchen smelled of cardamom and wet wool. Outside, the rain had settled, so nobody hurried. My aunt poured the tea and pushed the sugar towards me, asking without looking up whether I was happy.",
+      "text": "The kitchen smelled of cardamom and wet wool. Outside, the rain had settled, so nobody hurried. My aunt poured the tea and pushed the sugar towards me, asking without looking up whether I was happy.",
+      "answers": [
+        {
+          "source": "The kitchen smelled of cardamom and wet wool. Outside, the rain had settled in for the day, so nobody hurried. My aunt poured the tea, pushed the sugar towards me and asked, without looking up, whether I was happy.",
+          "text": "The kitchen smelled of cardamom and wet wool. Outside, the rain had settled, so nobody hurried. My aunt poured the tea and pushed the sugar towards me, asking without looking up whether I was happy.",
+          "first": true,
+          "tokens": 43,
+          "promptTokens": 174,
+          "seconds": 3.76,
+          "problems": []
+        }
+      ],
+      "paragraphs": [
+        {
+          "source": "The kitchen smelled of cardamom and wet wool. Outside, the rain had settled in for the day, so nobody hurried. My aunt poured the tea, pushed the sugar towards me and asked, without looking up, whether I was happy.",
+          "status": "rewritten",
+          "text": "The kitchen smelled of cardamom and wet wool. Outside, the rain had settled, so nobody hurried. My aunt poured the tea and pushed the sugar towards me, asking without looking up whether I was happy.",
+          "attempts": 1,
+          "reasons": [],
+          "warnings": [],
+          "suggestion": null,
+          "separator": ""
+        }
+      ]
+    },
+    {
+      "id": "long-1",
+      "category": "long",
+      "level": "Balanced",
+      "seconds": 21.1,
+      "similarity": 0.9,
+      "rawSimilarity": 0.784,
+      "sentences": [
+        13,
+        5,
+        7
+      ],
+      "rawMeaning": [],
+      "meaning": [],
+      "raw": "Remote learning became common in 2020 because schools were closed, and many teachers had not taught online before, forcing them to quickly learn how to use video calls and shared documents.\n\nThe experience varied among students; those with a quiet room and laptop could continue their work, while those sharing a phone with three siblings couldn’t. A survey by Okafor (2021) found that 34% of rural students attended fewer than half of their lessons.\n\nSchools should learn from this: lending laptops is useful, but it is not enough. Families may also need help with the cost of data, which could come from local government.",
+      "text": "Remote learning became common in 2020 because schools were closed, and many teachers had not taught online before, forcing them to quickly learn how to use video calls and shared documents.\n\nThe experience was not the same for every student. Students who had a quiet room and a laptop could continue their work. Students who shared one phone with three siblings could not. A survey by Okafor (2021) found that 34% of rural students attended fewer than half of their lessons.\n\nSchools should learn from this: lending laptops is useful, but it is not enough. Families may also need help with the cost of data, which could come from local government.",
+      "answers": [
+        {
+          "source": "Remote learning became common in 2020. It became common because schools were closed. Many teachers had not taught online before. Many teachers had to learn quickly. They used video calls and they used shared documents.",
+          "text": "Remote learning became common in 2020 because schools were closed, and many teachers had not taught online before, forcing them to quickly learn how to use video calls and shared documents.",
+          "first": true,
+          "tokens": 38,
+          "promptTokens": 169,
+          "seconds": 3.49,
+          "problems": []
+        },
+        {
+          "source": "The experience was not the same for every student. Students who had a quiet room and a laptop could continue their work. Students who shared one phone with three siblings could not. A survey by Okafor (2021) found that 34% of rural students attended fewer than half of their lessons.",
+          "text": "The experience varied among students; those with a quiet room and laptop could continue their work, while those sharing a phone with three siblings couldn’t. A survey by Okafor (2021) found that 34% of rural students attended fewer than half of their lessons.",
+          "first": true,
+          "tokens": 58,
+          "promptTokens": 189,
+          "seconds": 4.94,
+          "problems": [
+            "A word such as not, never or no was removed, which could change the claim.",
+            "A word such as may, might or could was removed, which could change the claim."
+          ]
+        },
+        {
+          "source": "The experience was not the same for every student. Students who had a quiet room and a laptop could continue their work. Students who shared one phone with three siblings could not. A survey by Okafor (2021) found that 34% of rural students attended fewer than half of their lessons.",
+          "text": "The experience varied among students; those with a quiet room and laptop could continue working, while those sharing a phone with siblings couldn’t. A survey by Okafor (2021) revealed that 34% of rural students attended less than half of their lessons.",
+          "first": false,
+          "tokens": 56,
+          "promptTokens": 235,
+          "seconds": 5.32,
+          "problems": [
+            "A word such as not, never or no was removed, which could change the claim.",
+            "A word such as may, might or could was removed, which could change the claim."
+          ]
+        },
+        {
+          "source": "The experience was not the same for every student. Students who had a quiet room and a laptop could continue their work. Students who shared one phone with three siblings could not. A survey by Okafor (2021) found that 34% of rural students attended fewer than half of their lessons.",
+          "text": "The experience varied among students; those with a quiet room and laptop could continue their work, while those sharing a phone with three siblings couldn’t. A survey by Okafor (2021) indicates that 34% of rural students attended fewer than half of their lessons.",
+          "first": false,
+          "tokens": 58,
+          "promptTokens": 235,
+          "seconds": 4.15,
+          "problems": [
+            "A word such as not, never or no was removed, which could change the claim.",
+            "A word such as may, might or could was removed, which could change the claim."
+          ]
+        },
+        {
+          "source": "Schools should learn from this. Lending laptops is useful, but it is not enough. Families may also need help with the cost of data. Some of this help could come from local government.",
+          "text": "Schools should learn from this: lending laptops is useful, but it is not enough. Families may also need help with the cost of data, which could come from local government.",
+          "first": true,
+          "tokens": 36,
+          "promptTokens": 165,
+          "seconds": 3.22,
+          "problems": []
+        }
+      ],
+      "paragraphs": [
+        {
+          "source": "Remote learning became common in 2020. It became common because schools were closed. Many teachers had not taught online before. Many teachers had to learn quickly. They used video calls and they used shared documents.",
+          "status": "rewritten",
+          "text": "Remote learning became common in 2020 because schools were closed, and many teachers had not taught online before, forcing them to quickly learn how to use video calls and shared documents.",
+          "attempts": 1,
+          "reasons": [],
+          "warnings": [
+            "Sentences were joined around “not”. Check that it still applies to the same claim."
+          ],
+          "suggestion": null,
+          "separator": "\n\n"
+        },
+        {
+          "source": "The experience was not the same for every student. Students who had a quiet room and a laptop could continue their work. Students who shared one phone with three siblings could not. A survey by Okafor (2021) found that 34% of rural students attended fewer than half of their lessons.",
+          "status": "kept",
+          "text": "The experience was not the same for every student. Students who had a quiet room and a laptop could continue their work. Students who shared one phone with three siblings could not. A survey by Okafor (2021) found that 34% of rural students attended fewer than half of their lessons.",
+          "attempts": 3,
+          "reasons": [
+            "A word such as not, never or no was removed, which could change the claim.",
+            "A word such as may, might or could was removed, which could change the claim."
+          ],
+          "warnings": [],
+          "suggestion": "The experience varied among students; those with a quiet room and laptop could continue their work, while those sharing a phone with three siblings couldn’t. A survey by Okafor (2021) indicates that 34% of rural students attended fewer than half of their lessons.",
+          "separator": "\n\n"
+        },
+        {
+          "source": "Schools should learn from this. Lending laptops is useful, but it is not enough. Families may also need help with the cost of data. Some of this help could come from local government.",
+          "status": "rewritten",
+          "text": "Schools should learn from this: lending laptops is useful, but it is not enough. Families may also need help with the cost of data, which could come from local government.",
+          "attempts": 1,
+          "reasons": [],
+          "warnings": [
+            "Sentences were joined around “should”. Check that it still applies to the same claim."
+          ],
+          "suggestion": null,
+          "separator": ""
+        }
+      ]
+    },
+    {
+      "id": "long-3",
+      "category": "long",
+      "level": "Balanced",
+      "seconds": 11.9,
+      "similarity": 0.832,
+      "rawSimilarity": 0.832,
+      "sentences": [
+        13,
+        7,
+        7
+      ],
+      "rawMeaning": [],
+      "meaning": [],
+      "raw": "Nepal, a country in South Asia between India and China, has mountains in the north and plains in the south, called the Terai. Most of the food is grown in the Terai.\n\nTourism is crucial for the economy, as many tourists come to walk in the mountains. In 2019, the country received 1.19 million visitors, but in 2020, the number dropped sharply due to the pandemic. Some villages that relied on trekking lost most of their income.\n\nThe government might reduce permit fees to attract visitors, which could help hotels. However, this wouldn't solve every problem, as bad roads also keep visitors away.",
+      "text": "Nepal, a country in South Asia between India and China, has mountains in the north and plains in the south, called the Terai. Most of the food is grown in the Terai.\n\nTourism is crucial for the economy, as many tourists come to walk in the mountains. In 2019, the country received 1.19 million visitors, but in 2020, the number dropped sharply due to the pandemic. Some villages that relied on trekking lost most of their income.\n\nThe government might reduce permit fees to attract visitors, which could help hotels. However, this wouldn't solve every problem, as bad roads also keep visitors away.",
+      "answers": [
+        {
+          "source": "Nepal is a country in South Asia. It lies between India and China. It has mountains in the north and it has plains in the south. The plains are called the Terai. Most of the food is grown in the Terai.",
+          "text": "Nepal, a country in South Asia between India and China, has mountains in the north and plains in the south, called the Terai. Most of the food is grown in the Terai.",
+          "first": true,
+          "tokens": 41,
+          "promptTokens": 175,
+          "seconds": 3.54,
+          "problems": []
+        },
+        {
+          "source": "Tourism is important for the economy. Many tourists come to walk in the mountains. In 2019 the country received 1.19 million visitors. In 2020 the number fell because of the pandemic. Some villages which depended on trekking lost most of their income.",
+          "text": "Tourism is crucial for the economy, as many tourists come to walk in the mountains. In 2019, the country received 1.19 million visitors, but in 2020, the number dropped sharply due to the pandemic. Some villages that relied on trekking lost most of their income.",
+          "first": true,
+          "tokens": 66,
+          "promptTokens": 186,
+          "seconds": 5.52,
+          "problems": []
+        },
+        {
+          "source": "The government might reduce permit fees to attract visitors. This may help hotels. It would not solve every problem, because bad roads also keep visitors away.",
+          "text": "The government might reduce permit fees to attract visitors, which could help hotels. However, this wouldn't solve every problem, as bad roads also keep visitors away.",
+          "first": true,
+          "tokens": 32,
+          "promptTokens": 155,
+          "seconds": 2.8,
+          "problems": []
+        }
+      ],
+      "paragraphs": [
+        {
+          "source": "Nepal is a country in South Asia. It lies between India and China. It has mountains in the north and it has plains in the south. The plains are called the Terai. Most of the food is grown in the Terai.",
+          "status": "rewritten",
+          "text": "Nepal, a country in South Asia between India and China, has mountains in the north and plains in the south, called the Terai. Most of the food is grown in the Terai.",
+          "attempts": 1,
+          "reasons": [],
+          "warnings": [
+            "This version is 22% shorter. Check that no detail is missing."
+          ],
+          "suggestion": null,
+          "separator": "\n\n"
+        },
+        {
+          "source": "Tourism is important for the economy. Many tourists come to walk in the mountains. In 2019 the country received 1.19 million visitors. In 2020 the number fell because of the pandemic. Some villages which depended on trekking lost most of their income.",
+          "status": "rewritten",
+          "text": "Tourism is crucial for the economy, as many tourists come to walk in the mountains. In 2019, the country received 1.19 million visitors, but in 2020, the number dropped sharply due to the pandemic. Some villages that relied on trekking lost most of their income.",
+          "attempts": 1,
+          "reasons": [],
+          "warnings": [],
+          "suggestion": null,
+          "separator": "\n\n"
+        },
+        {
+          "source": "The government might reduce permit fees to attract visitors. This may help hotels. It would not solve every problem, because bad roads also keep visitors away.",
+          "status": "rewritten",
+          "text": "The government might reduce permit fees to attract visitors, which could help hotels. However, this wouldn't solve every problem, as bad roads also keep visitors away.",
+          "attempts": 1,
+          "reasons": [],
+          "warnings": [],
+          "suggestion": null,
+          "separator": ""
+        }
+      ]
+    }
+  ],
+  "speed": {
+    "loadSeconds": 4.6,
+    "before": {
+      "ram": 86,
+      "ownRam": 39,
+      "gpu": 61
+    },
+    "loaded": {
+      "ram": 2696,
+      "ownRam": 1493,
+      "gpu": 61
+    },
+    "idleCpuPercent": 0.2,
+    "peak": {
+      "ram": 2437,
+      "ownRam": 1456,
+      "gpu": 61
+    },
+    "peakRam": 3333
+  }
+}

@@ -30,6 +30,9 @@ const record = ref({ source: "", original: "", preferred: "" }),
   permission = ref(false),
   manual = ref(false);
 const autoFit = ref(false);
+const topic = ref(""),
+  book = ref<File>(),
+  bookPermission = ref(false);
 const sets = ["train", "validation", "test"];
 const current = computed(() => runs.value[0]);
 const running = computed(() =>
@@ -56,10 +59,23 @@ async function update() {
         (s: Sample) => s.status === "approved" && s.split === k,
       ),
   );
+  // Passages from one document must share a split, or training rejects them.
+  const bySource = new Map<string, string>(
+    data.samples
+      .filter((s: Sample) => s.status === "approved")
+      .map((s: Sample) => [s.source, s.split]),
+  );
   samples.value = data.samples.map((row: Sample) => {
-    if (!row.split)
-      row.split =
-        row.status === "pending" ? (missing.shift() ?? "train") : "train";
+    if (row.status === "pending" && !bySource.has(row.source)) {
+      // Hold back two sources in ten to measure the result.
+      const turn = bySource.size % 10;
+      bySource.set(
+        row.source,
+        missing.shift() ??
+          (turn === 8 ? "validation" : turn === 9 ? "test" : "train"),
+      );
+    }
+    row.split ||= bySource.get(row.source) ?? "train";
     return row;
   });
 }
@@ -71,10 +87,10 @@ onMounted(() => {
   }, 4000);
 });
 onUnmounted(() => clearInterval(timer));
-function start(action: string) {
+function start(action: string, fields = {}) {
   session.run(async () => {
-    await api.post("training/runs", { action });
-    autoFit.value = action === "collect";
+    await api.postForm("training/runs", { action, ...fields });
+    autoFit.value = action !== "train";
     filter.value = "pending";
     await update();
   });
@@ -111,15 +127,45 @@ function decide(s: Sample, status: string) {
       (item: Sample) => item.id === s.id,
     );
     Object.assign(s, updated);
-    if (
-      autoFit.value &&
-      ready.value &&
-      !samples.value.some((row) => row.status === "pending")
-    ) {
-      autoFit.value = false;
-      await api.post("training/runs", { action: "train" });
+    await fitWhenReviewed();
+  });
+}
+async function fitWhenReviewed() {
+  if (
+    autoFit.value &&
+    ready.value &&
+    !samples.value.some((row) => row.status === "pending")
+  ) {
+    autoFit.value = false;
+    await api.post("training/runs", { action: "train" });
+    await update();
+  }
+}
+const collected = computed(() =>
+  samples.value.filter(
+    (s) => s.status === "pending" && s.source.startsWith("https://"),
+  ),
+);
+function approveAll() {
+  if (
+    !confirm(
+      `Approve all ${collected.value.length} collected pairs without reading each one?`,
+    )
+  )
+    return;
+  session.run(async () => {
+    try {
+      for (const s of collected.value)
+        await api.patch("training/samples/" + s.id, {
+          status: "approved",
+          permission: true,
+          preferred: s.preferred,
+          split: s.split,
+        });
+    } finally {
       await update();
     }
+    await fitWhenReviewed();
   });
 }
 function activate(id: string | null) {
@@ -145,13 +191,13 @@ function activate(id: string | null) {
     <section class="launch">
       <div>
         <h3>
-          {{ ready ? "Train your candidate" : "Start with online articles" }}
+          {{ ready ? "Train your candidate" : "Start with human writing" }}
         </h3>
         <p>
           {{
             ready
               ? "Fit a Qwen 0.5B adapter on the CPU. Your current writer stays active until you switch."
-              : "Auto Train collects up to four NOAA passages and creates one local AI draft for each. Review the pairs before training."
+              : "Auto Train collects long passages written before 2019 and creates one local AI draft for each. Review the pairs before training."
           }}
         </p>
         <div class="pills">
@@ -162,13 +208,61 @@ function activate(id: string | null) {
         <v-btn
           color="#185749"
           :disabled="blocked"
-          @click="start(ready ? 'train' : 'collect')"
+          @click="start(ready ? 'train' : 'library')"
           ><Play />{{ ready ? "Auto Train · Fit model" : "Auto Train" }}</v-btn
         >
-        <button v-if="ready" :disabled="blocked" @click="start('collect')">
+        <button v-if="ready" :disabled="blocked" @click="start('library')">
           Collect more pairs
         </button>
       </div>
+    </section>
+    <section class="sample">
+      <h3>Learn from human writing</h3>
+      <p>
+        The local model writes an AI draft of each human passage. Training then
+        learns to turn the draft back into the human version. Use at least three
+        different sources.
+      </p>
+      <form @submit.prevent="start('library', { topic })">
+        <p>
+          Finds up to 100 long passages from Wikipedia articles, Wikinews stories and
+          Wikisource books, using the version of each page from before 2019. This can take over an hour, and you can keep
+          writing meanwhile.
+        </p>
+        <label
+          >Topic (leave empty for random pages)
+          <input
+            v-model="topic"
+            maxlength="100"
+            placeholder="For example, history of tea"
+        /></label>
+        <v-btn type="submit" color="#185749" :disabled="blocked"
+          >Find human writing</v-btn
+        >
+      </form>
+      <form
+        @submit.prevent="
+          start('document', { file: book, permission: bookPermission })
+        "
+      >
+        <label
+          >Book, article or news story (PDF or TXT, up to 20 MB)
+          <input
+            type="file"
+            accept=".pdf,.txt"
+            @change="book = ($event.target as HTMLInputElement).files?.[0]"
+        /></label>
+        <label
+          ><input v-model="bookPermission" type="checkbox" /> I wrote this, have
+          permission to train on it, or it is in the public domain.</label
+        >
+        <v-btn
+          type="submit"
+          color="#185749"
+          :disabled="!book || !bookPermission || blocked"
+          ><Upload />Collect from file</v-btn
+        >
+      </form>
     </section>
     <p v-if="current?.status === 'queued'">
       If this stays queued, check the training worker in the installation guide.
@@ -226,12 +320,19 @@ function activate(id: string | null) {
       ><input type="checkbox" v-model="autoFit" /> Start CPU training after the
       last review if all three sets have approved pairs.</label
     >
+    <v-btn
+      v-if="filter === 'pending' && collected.length"
+      variant="outlined"
+      :disabled="blocked"
+      @click="approveAll"
+      >Approve all collected pairs ({{ collected.length }})</v-btn
+    >
     <div class="sample" v-if="!review.length">
       <BookOpen /> No {{ filter }} pairs.
     </div>
     <section class="sample" v-for="s in review" :key="s.id">
       <a
-        v-if="s.generator"
+        v-if="s.source.startsWith('https://')"
         :href="s.source"
         target="_blank"
         rel="noopener noreferrer"

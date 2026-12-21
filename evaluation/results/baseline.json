@@ -1,0 +1,2815 @@
+[
+  {
+    "id": "academic-1",
+    "category": "academic",
+    "level": "Light",
+    "seconds": 7.1,
+    "similarity": 0.982,
+    "identical": false,
+    "sentences": [
+      4,
+      4
+    ],
+    "problems": [
+      {
+        "code": "facts",
+        "message": "Missing or changed: 1.4."
+      },
+      {
+        "code": "facts",
+        "message": "Added: 1, 4."
+      }
+    ],
+    "text": "The study examined sleep patterns among nurses. The study found that night shifts reduced sleep by 1. 4 hours on average (Osei, 2021). This reduction was not observed in nurses who had worked nights for more than five years. It is possible that experienced nurses adapt, although the sample may be too small to confirm this."
+  },
+  {
+    "id": "academic-2",
+    "category": "academic",
+    "level": "Light",
+    "seconds": 3.8,
+    "similarity": 0.932,
+    "identical": false,
+    "sentences": [
+      5,
+      4
+    ],
+    "problems": [
+      {
+        "code": "facts",
+        "message": "Missing or changed: 4.2."
+      },
+      {
+        "code": "facts",
+        "message": "Added: 2, 4."
+      }
+    ],
+    "text": "Urban trees lower surface temperatures. They do this through shade and evaporation. A survey of 38 streets in Leeds showed a difference of 4. 2 degrees between shaded and open pavements [7]. The authors state that tree species may influence the effect."
+  },
+  {
+    "id": "academic-3",
+    "category": "academic",
+    "level": "Light",
+    "seconds": 7.9,
+    "similarity": 0.966,
+    "identical": false,
+    "sentences": [
+      5,
+      4
+    ],
+    "problems": [],
+    "text": "There has been an increase in the utilisation of digital textbooks in secondary schools. There are many reasons for this increase. One of the reasons is cost, another is portability. However, there is no evidence that digital textbooks improve examination results (Haddad, 2023)."
+  },
+  {
+    "id": "academic-4",
+    "category": "academic",
+    "level": "Light",
+    "seconds": 3.7,
+    "similarity": 0.948,
+    "identical": false,
+    "sentences": [
+      1,
+      2
+    ],
+    "problems": [],
+    "text": "Coastal erosion is a problem that affects many communities, and it is a problem that is made worse by the removal of sand, which is taken for construction. The removal of sand must be controlled if villages such as Korle are to be protected, according to Mensah (2020)."
+  },
+  {
+    "id": "academic-5",
+    "category": "academic",
+    "level": "Light",
+    "seconds": 5.9,
+    "similarity": 0.99,
+    "identical": false,
+    "sentences": [
+      6,
+      5
+    ],
+    "problems": [],
+    "text": "Participants completed two tasks. The first task measured memory, and the second task measured attention. Scores in the memory task rose by 12% after training, but scores in the attention task did not change. The training might therefore be specific to memory. Further research should test this with older adults."
+  },
+  {
+    "id": "academic-6",
+    "category": "academic",
+    "level": "Light",
+    "seconds": 7.7,
+    "similarity": 0.925,
+    "identical": false,
+    "sentences": [
+      3,
+      3
+    ],
+    "problems": [],
+    "text": "The concept of food security is defined in different ways. The definition used in this essay is the one given by the United Nations in 1996. According to this definition, food security exists when people have access to enough safe food at all times."
+  },
+  {
+    "id": "academic-7",
+    "category": "academic",
+    "level": "Light",
+    "seconds": 3.9,
+    "similarity": 1,
+    "identical": true,
+    "sentences": [
+      5,
+      5
+    ],
+    "problems": [],
+    "text": "Bilingual children often switch between languages. Some teachers believe that switching is a sign of confusion. The research does not support this belief (Torres, 2018). Switching requires knowledge of both grammars. It could be considered a skill and not a weakness."
+  },
+  {
+    "id": "academic-8",
+    "category": "academic",
+    "level": "Light",
+    "seconds": 3.8,
+    "similarity": 1,
+    "identical": true,
+    "sentences": [
+      5,
+      5
+    ],
+    "problems": [],
+    "text": "The survey was sent to 240 households. Only 96 households replied. The response rate was 40%. Because the response rate was low, the findings should not be generalised to the whole of Dharan. They may still indicate which services residents use most."
+  },
+  {
+    "id": "academic-9",
+    "category": "academic",
+    "level": "Light",
+    "seconds": 10.4,
+    "similarity": 1,
+    "identical": false,
+    "sentences": [
+      3,
+      3
+    ],
+    "problems": [],
+    "text": "In the second quarter of 2022, the clinic introduced text reminders. Missed appointments fell from 18% to 11%. The clinic cannot show that the reminders caused the fall, because a new bus route opened in the same period."
+  },
+  {
+    "id": "business-1",
+    "category": "business",
+    "level": "Light",
+    "seconds": 3.3,
+    "similarity": 1,
+    "identical": true,
+    "sentences": [
+      4,
+      4
+    ],
+    "problems": [],
+    "text": "We are writing to inform you that the delivery of your order has been delayed. The delay is due to a shortage of packaging. We expect that the order will be dispatched on 14 March. We apologise for any inconvenience that this delay may have caused to you."
+  },
+  {
+    "id": "business-2",
+    "category": "business",
+    "level": "Light",
+    "seconds": 3.3,
+    "similarity": 1,
+    "identical": false,
+    "sentences": [
+      4,
+      4
+    ],
+    "problems": [],
+    "text": "The meeting was held on Tuesday. The meeting was attended by staff from Sales and Finance. At the meeting, it was decided that the budget for travel would be reduced by 15%. It was also decided that managers must approve every trip before it is booked."
+  },
+  {
+    "id": "business-3",
+    "category": "business",
+    "level": "Light",
+    "seconds": 3.3,
+    "similarity": 0.978,
+    "identical": false,
+    "sentences": [
+      5,
+      4
+    ],
+    "problems": [],
+    "text": "Our support team received 312 tickets in June, which was more than in May. Most of the tickets were about passwords. Passwords could be reset by customers themselves if we added a reset page. A reset page would give the team more time for difficult cases."
+  },
+  {
+    "id": "business-4",
+    "category": "business",
+    "level": "Light",
+    "seconds": 3.2,
+    "similarity": 1,
+    "identical": true,
+    "sentences": [
+      4,
+      4
+    ],
+    "problems": [],
+    "text": "The purpose of this document is to provide an overview of the new process for expenses. Receipts must be uploaded within 10 days. Claims that are made after 10 days will not be paid. If you have questions, you should contact Priya in Accounts."
+  },
+  {
+    "id": "business-5",
+    "category": "business",
+    "level": "Light",
+    "seconds": 3.3,
+    "similarity": 0.98,
+    "identical": false,
+    "sentences": [
+      1,
+      3
+    ],
+    "problems": [],
+    "text": "Revenue in Q3 was $2.4 million, which was an increase of 6% compared with the previous year. The increase was driven by the Nairobi office, which opened in April, while the Lisbon office did not meet its target. This may be due to the loss of one large client."
+  },
+  {
+    "id": "business-6",
+    "category": "business",
+    "level": "Light",
+    "seconds": 3.1,
+    "similarity": 1,
+    "identical": true,
+    "sentences": [
+      4,
+      4
+    ],
+    "problems": [],
+    "text": "The contractor offered a discount of 8%. The discount was offered on condition that payment is made within 30 days. We have not accepted the offer yet. The legal team should review the contract before anyone signs it."
+  },
+  {
+    "id": "business-7",
+    "category": "business",
+    "level": "Light",
+    "seconds": 3.3,
+    "similarity": 0.979,
+    "identical": false,
+    "sentences": [
+      5,
+      5
+    ],
+    "problems": [
+      {
+        "code": "facts",
+        "message": "Missing or changed: 48,000."
+      },
+      {
+        "code": "facts",
+        "message": "Added: 000, 48."
+      }
+    ],
+    "text": "There are three options available to us. The first option is to repair the machine. The second option is to lease a machine. The third option is to buy a new machine for $48, 000. Repairing the machine is the cheapest option, but it might fail again."
+  },
+  {
+    "id": "business-8",
+    "category": "business",
+    "level": "Light",
+    "seconds": 3.1,
+    "similarity": 0.974,
+    "identical": false,
+    "sentences": [
+      4,
+      4
+    ],
+    "problems": [],
+    "text": "Customer feedback indicates that customers like the product. Customer feedback also indicates that customers find the instructions difficult to follow. It is therefore recommended that the instructions be rewritten. The rewritten instructions should contain more pictures and fewer words."
+  },
+  {
+    "id": "business-9",
+    "category": "business",
+    "level": "Light",
+    "seconds": 3.1,
+    "similarity": 1,
+    "identical": true,
+    "sentences": [
+      4,
+      4
+    ],
+    "problems": [],
+    "text": "The figures for last month remain unverified. They show that the warehouse handled 9,150 parcels. This would be a record. Until the figures are checked, they must not be shared with clients or with the press."
+  },
+  {
+    "id": "personal-1",
+    "category": "personal",
+    "level": "Light",
+    "seconds": 3.3,
+    "similarity": 0.991,
+    "identical": false,
+    "sentences": [
+      6,
+      6
+    ],
+    "problems": [],
+    "text": "My grandfather had a small shop. The shop was near the bus station. He sold tea, batteries, and newspapers. People came for the newspapers, but they stayed for the talking. When he died, we did not sell the shop. My aunt runs it now and she still keeps his chair by the door."
+  },
+  {
+    "id": "personal-2",
+    "category": "personal",
+    "level": "Light",
+    "seconds": 3.4,
+    "similarity": 1,
+    "identical": true,
+    "sentences": [
+      8,
+      8
+    ],
+    "problems": [],
+    "text": "I moved to Pokhara in 2016. I did not know anyone. I was lonely at first. Every evening I walked around the lake. I started to see the same people. One of them was Suman. He asked me if I could play cards. We have played every Friday since then."
+  },
+  {
+    "id": "personal-3",
+    "category": "personal",
+    "level": "Light",
+    "seconds": 3.2,
+    "similarity": 0.979,
+    "identical": false,
+    "sentences": [
+      6,
+      6
+    ],
+    "problems": [],
+    "text": "The first time I cooked for my friends, I burned the rice. I was embarrassed. My friends were kind about it. They ate the lentils and the burned rice too. After that, I practised every weekend. I can now cook rice without looking at the clock."
+  },
+  {
+    "id": "personal-4",
+    "category": "personal",
+    "level": "Light",
+    "seconds": 3.3,
+    "similarity": 0.982,
+    "identical": false,
+    "sentences": [
+      1,
+      4
+    ],
+    "problems": [],
+    "text": "Learning to swim as an adult is hard because you know that you can drown, and children do not really know that. So I held on to the side of the pool for three weeks. And my teacher, Ines, never laughed at me. She only said that the water was not in a hurry."
+  },
+  {
+    "id": "personal-5",
+    "category": "personal",
+    "level": "Light",
+    "seconds": 3.2,
+    "similarity": 0.989,
+    "identical": false,
+    "sentences": [
+      7,
+      7
+    ],
+    "problems": [],
+    "text": "I used to think that being busy was good. I said yes to everything. I was tired all the time. Then I got ill for two months and could not work. Nothing terrible happened. The office was fine without me. I should have learned that earlier."
+  },
+  {
+    "id": "personal-6",
+    "category": "personal",
+    "level": "Light",
+    "seconds": 3.1,
+    "similarity": 1,
+    "identical": true,
+    "sentences": [
+      6,
+      6
+    ],
+    "problems": [],
+    "text": "Our dog is old. He sleeps most of the day. He still gets up when he hears the gate. He thinks it might be my brother. My brother moved to Canada in 2019. The dog has not stopped waiting for him."
+  },
+  {
+    "id": "personal-7",
+    "category": "personal",
+    "level": "Light",
+    "seconds": 3.2,
+    "similarity": 1,
+    "identical": true,
+    "sentences": [
+      6,
+      6
+    ],
+    "problems": [],
+    "text": "I failed my driving test twice. The first time I went too slowly. The second time I went too fast. The third time I had the same examiner. She said, \"I remember you.\" I drove at the correct speed and I passed."
+  },
+  {
+    "id": "personal-8",
+    "category": "personal",
+    "level": "Light",
+    "seconds": 3.2,
+    "similarity": 1,
+    "identical": true,
+    "sentences": [
+      6,
+      6
+    ],
+    "problems": [],
+    "text": "There is a tree outside my window. It is a mango tree. It gives no fruit because the soil is poor. My mother says we should cut it down. I do not want to cut it down. The birds use it in the morning and I like to hear them."
+  },
+  {
+    "id": "learner-1",
+    "category": "learner",
+    "level": "Light",
+    "seconds": 3.2,
+    "similarity": 0.882,
+    "identical": false,
+    "sentences": [
+      5,
+      5
+    ],
+    "problems": [],
+    "text": "Last year I went to visit my uncle in Kathmandu. The city was very crowded and I was afraid to cross the road. My uncle held my hand, like I was a child. After a few days, I could cross alone. I was very proud of myself."
+  },
+  {
+    "id": "learner-2",
+    "category": "learner",
+    "level": "Light",
+    "seconds": 3.1,
+    "similarity": 0.897,
+    "identical": false,
+    "sentences": [
+      4,
+      4
+    ],
+    "problems": [],
+    "text": "In my country, students must wear uniforms. Some students don't like it because they think it is boring. I agree with the uniform. When everybody wears the same, nobody can see who is poor and who is rich."
+  },
+  {
+    "id": "learner-3",
+    "category": "learner",
+    "level": "Light",
+    "seconds": 3.1,
+    "similarity": 0.753,
+    "identical": false,
+    "sentences": [
+      6,
+      6
+    ],
+    "problems": [],
+    "text": "My favorite teacher's name is Mrs. Gurung. She teaches mathematics. Before her class, I used to hate numbers. She explained every problem two or three times and she never got angry. Now, I am thinking of becoming an engineer."
+  },
+  {
+    "id": "learner-4",
+    "category": "learner",
+    "level": "Light",
+    "seconds": 3.2,
+    "similarity": 0.805,
+    "identical": false,
+    "sentences": [
+      5,
+      5
+    ],
+    "problems": [],
+    "text": "The internet has many advantages. We can find information very fast. We can talk with friends who live far. But it also has disadvantages. Some people spend more than 8 hours every day on the phone and they don't sleep enough."
+  },
+  {
+    "id": "learner-5",
+    "category": "learner",
+    "level": "Light",
+    "seconds": 3.3,
+    "similarity": 0.878,
+    "identical": false,
+    "sentences": [
+      5,
+      5
+    ],
+    "problems": [
+      {
+        "code": "facts",
+        "message": "Missing or changed: 3."
+      }
+    ],
+    "text": "When I was arrive at the airport, my bag was not there. I waited two hours. The woman in the office said me that the bag was in Doha. I was very angry but she was kind. She gave me a toothbrush and the bag came after three days."
+  },
+  {
+    "id": "learner-6",
+    "category": "learner",
+    "level": "Light",
+    "seconds": 3.3,
+    "similarity": 0.889,
+    "identical": false,
+    "sentences": [
+      4,
+      4
+    ],
+    "problems": [],
+    "text": "I want to improve my English because I want to work in a hotel. Every day, I listen to the radio and write new words in a small book. My friend says that I should speak more. I am shy, so it is difficult for me."
+  },
+  {
+    "id": "learner-7",
+    "category": "learner",
+    "level": "Light",
+    "seconds": 11.9,
+    "similarity": 0.847,
+    "identical": false,
+    "sentences": [
+      5,
+      5
+    ],
+    "problems": [],
+    "text": "People in my village grow rice and potatoes. This year the rain came late, so the harvest is small. Many young people are leaving to the city. If nobody stays, who will take care of the field? I am worried about this."
+  },
+  {
+    "id": "learner-8",
+    "category": "learner",
+    "level": "Light",
+    "seconds": 5.5,
+    "similarity": 0.953,
+    "identical": false,
+    "sentences": [
+      4,
+      4
+    ],
+    "problems": [],
+    "text": "The book was more better than the film. In the film they cut the part about the sister. This part is the most important for understanding why the man is sad. I recommend to read the book first and then watching the film."
+  },
+  {
+    "id": "cited-1",
+    "category": "cited",
+    "level": "Light",
+    "seconds": 3.6,
+    "similarity": 1,
+    "identical": false,
+    "sentences": [
+      4,
+      5
+    ],
+    "problems": [],
+    "text": "The vaccine reduced hospital admissions by 63% in adults over 70 (Lindqvist, 2022). It did not reduce admissions in adults under 40 (Lindqvist, 2022). Protection may decline after six months. [4] The authors advise that boosters should be considered for older adults. [4, 5]"
+  },
+  {
+    "id": "cited-2",
+    "category": "cited",
+    "level": "Light",
+    "seconds": 3.4,
+    "similarity": 1,
+    "identical": true,
+    "sentences": [
+      4,
+      4
+    ],
+    "problems": [],
+    "text": "According to the report at https://example.org/water-2021, 27% of wells in the district were unsafe. The report does not name the wells. Officials told the Daily Courier that \"every well will be tested by May\". The testing could cost $310,000."
+  },
+  {
+    "id": "cited-3",
+    "category": "cited",
+    "level": "Light",
+    "seconds": 3.5,
+    "similarity": 0.989,
+    "identical": false,
+    "sentences": [
+      5,
+      4
+    ],
+    "problems": [],
+    "text": "Darwin returned to England in October 1836. He did not publish On the Origin of Species until 1859. Some historians argue that he feared the reaction of the Church (Desmond, 1991), while others argue that he needed more evidence (van Wyhe, 2007). Both explanations may be true."
+  },
+  {
+    "id": "cited-4",
+    "category": "cited",
+    "level": "Light",
+    "seconds": 3.6,
+    "similarity": 0.99,
+    "identical": false,
+    "sentences": [
+      5,
+      5
+    ],
+    "problems": [],
+    "text": "The bridge was designed by Amara Nwosu. It was opened on 3 May 2014. It is 412 metres long and carries 18,000 vehicles a day. An inspection in 2020 found rust in 9 cables [12]. The inspectors said the bridge was safe but the cables must be replaced before 2026."
+  },
+  {
+    "id": "cited-5",
+    "category": "cited",
+    "level": "Light",
+    "seconds": 4,
+    "similarity": 1,
+    "identical": false,
+    "sentences": [
+      4,
+      4
+    ],
+    "problems": [],
+    "text": "North Clinic treated 12 patients and South Clinic treated 18. All 12 patients at North Clinic recovered. At South Clinic, 15 recovered and 3 did not. The difference could be due to age, since patients at South Clinic were older (Iyer, 2019)."
+  },
+  {
+    "id": "cited-6",
+    "category": "cited",
+    "level": "Light",
+    "seconds": 8,
+    "similarity": 1,
+    "identical": false,
+    "sentences": [
+      4,
+      4
+    ],
+    "problems": [
+      {
+        "code": "facts",
+        "message": "Missing or changed: 2.1."
+      },
+      {
+        "code": "facts",
+        "message": "Added: 1, 2."
+      }
+    ],
+    "text": "Minister Elena Rossi said the tax \"will not rise before 2027\". The opposition disagreed. Its leader, Tomas Berg, pointed to a budget gap of 2. 1 billion euros [3]. Economists at Delft expect a small rise, though they admit that their model might be wrong."
+  },
+  {
+    "id": "cited-7",
+    "category": "cited",
+    "level": "Light",
+    "seconds": 6.4,
+    "similarity": 1,
+    "identical": false,
+    "sentences": [
+      4,
+      4
+    ],
+    "problems": [
+      {
+        "code": "facts",
+        "message": "Missing or changed: 2.1, 2.3."
+      },
+      {
+        "code": "facts",
+        "message": "Added: 1, 2, 2, 3."
+      }
+    ],
+    "text": "The trial enrolled 150 people in 2017. Half received the drug and half received a placebo. Pain scores fell by 2. 3 points in the drug group and by 2. 1 points in the placebo group (Kaur, 2018). The drug should not be recommended on the basis of this trial."
+  },
+  {
+    "id": "cited-8",
+    "category": "cited",
+    "level": "Light",
+    "seconds": 5.3,
+    "similarity": 0.933,
+    "identical": false,
+    "sentences": [
+      5,
+      4
+    ],
+    "problems": [],
+    "text": "Lake Chad has shrunk since 1963 (UNEP, 2008). Climate is one cause, and irrigation is another. Some recent measurements suggest that the lake is no longer shrinking [9]. The surface area may not tell the whole story, because much of the water lies underground."
+  },
+  {
+    "id": "good-1",
+    "category": "good",
+    "level": "Light",
+    "seconds": 3.1,
+    "similarity": 1,
+    "identical": false,
+    "sentences": [
+      3,
+      3
+    ],
+    "problems": [],
+    "text": "The kitchen smelled of cardamom and wet wool. Outside, the rain had settled in for the day, so nobody hurried. My aunt poured the tea, pushed the sugar towards me, and asked without looking up whether I was happy."
+  },
+  {
+    "id": "good-2",
+    "category": "good",
+    "level": "Light",
+    "seconds": 2.8,
+    "similarity": 1,
+    "identical": true,
+    "sentences": [
+      2,
+      2
+    ],
+    "problems": [],
+    "text": "Most maps of the valley show one road. There are really three, but two of them belong to the goats, and the goats are not consulted by cartographers."
+  },
+  {
+    "id": "good-3",
+    "category": "good",
+    "level": "Light",
+    "seconds": 3,
+    "similarity": 1,
+    "identical": false,
+    "sentences": [
+      3,
+      3
+    ],
+    "problems": [],
+    "text": "Please send the signed form by Friday, 6 June. If you cannot sign it digitally, print it, sign it and post it to the address below. We will confirm receipt within two working days."
+  },
+  {
+    "id": "good-4",
+    "category": "good",
+    "level": "Light",
+    "seconds": 3,
+    "similarity": 1,
+    "identical": true,
+    "sentences": [
+      3,
+      3
+    ],
+    "problems": [],
+    "text": "Caffeine blocks adenosine, a chemical that makes us feel sleepy. It does not remove tiredness; it hides it. When the caffeine wears off, the tiredness is still there, often with interest."
+  },
+  {
+    "id": "good-5",
+    "category": "good",
+    "level": "Light",
+    "seconds": 3,
+    "similarity": 1,
+    "identical": false,
+    "sentences": [
+      2,
+      2
+    ],
+    "problems": [],
+    "text": "The committee rejected the proposal not because it was expensive, but because nobody could explain who would maintain the system after 2025. A cheaper plan with a named owner would probably have passed."
+  },
+  {
+    "id": "good-6",
+    "category": "good",
+    "level": "Light",
+    "seconds": 3.1,
+    "similarity": 1,
+    "identical": false,
+    "sentences": [
+      3,
+      3
+    ],
+    "problems": [],
+    "text": "We tested the pump for 200 hours at full load. It failed once, at hour 163, when a seal split. We replaced the seal with a thicker one and repeated the test, without a fault."
+  },
+  {
+    "id": "good-7",
+    "category": "good",
+    "level": "Light",
+    "seconds": 3,
+    "similarity": 1,
+    "identical": false,
+    "sentences": [
+      2,
+      2
+    ],
+    "problems": [],
+    "text": "She read the letter twice, folded it along its old creases, and put it back in the drawer. Some answers arrive too late to be useful, but she was glad to have this one."
+  },
+  {
+    "id": "good-8",
+    "category": "good",
+    "level": "Light",
+    "seconds": 3,
+    "similarity": 1,
+    "identical": true,
+    "sentences": [
+      2,
+      2
+    ],
+    "problems": [],
+    "text": "Reading aloud slows you down, and that is the point. Your ear catches what your eye forgives: the sentence that never ends, the word used three times, the joke that is not funny."
+  },
+  {
+    "id": "long-1",
+    "category": "long",
+    "level": "Light",
+    "seconds": 5.2,
+    "similarity": 0.991,
+    "identical": false,
+    "sentences": [
+      13,
+      13
+    ],
+    "problems": [],
+    "text": "Remote learning became common in 2020. It became common because schools were closed. Many teachers had not taught online before. Many teachers had to learn quickly. They used video calls and shared documents.\n\nThe experience was not the same for every student. Students who had a quiet room and a laptop could continue their work. Students who shared one phone with three siblings could not. A survey by Okafor (2021) found that 34% of rural students attended fewer than half of their lessons.\n\nSchools should learn from this. Lending laptops is useful, but it is not enough. Families may also need help with the cost of data. Some of this help could come from local government."
+  },
+  {
+    "id": "long-2",
+    "category": "long",
+    "level": "Light",
+    "seconds": 5.1,
+    "similarity": 0.996,
+    "identical": false,
+    "sentences": [
+      16,
+      16
+    ],
+    "problems": [],
+    "text": "The Old Mill\nThe mill was built in 1842. It was built by the Harrow family. It was used to make flour for the town. The flour was sold in the market on Saturdays. The mill stopped working in 1931.\n\nRestoration\nA group of volunteers started to restore the mill in 2009. They did not have much money. They raised £60,000 in two years. The money was used to repair the roof and the wheel. The wheel turns again, although it does not make flour.\n\nVisiting\nThe mill is open on Sundays. Visitors must wear flat shoes because the stairs are steep. Children under 8 should stay with an adult."
+  },
+  {
+    "id": "long-3",
+    "category": "long",
+    "level": "Light",
+    "seconds": 5.1,
+    "similarity": 0.991,
+    "identical": false,
+    "sentences": [
+      13,
+      13
+    ],
+    "problems": [],
+    "text": "Nepal is a country in South Asia. It lies between India and China. It has mountains in the north and it has plains in the south. The plains are called the Terai. Most of the food is grown in the Terai.\n\nTourism is important for the economy. Many tourists come to walk in the mountains. In 2019 the country received 1.19 million visitors. In 2020, the number fell because of the pandemic. Some villages that depended on trekking lost most of their income.\n\nThe government might reduce permit fees to attract visitors. This may help hotels. It would not solve every problem, because bad roads also keep visitors away."
+  },
+  {
+    "id": "long-4",
+    "category": "long",
+    "level": "Light",
+    "seconds": 4.5,
+    "similarity": 1,
+    "identical": true,
+    "sentences": [
+      13,
+      13
+    ],
+    "problems": [],
+    "text": "Dear Ms Okoye,\n\nI am writing to you with regard to the apartment at 22 Cedar Road. I viewed the apartment on 3 April. I liked the apartment very much. However, there were some problems that I noticed. The heating was not working. There was also a leak under the sink.\n\nI would like to rent the apartment. I could move in on 1 May. Before I sign, the heating must be repaired and the leak must be fixed. I would also like to know if the rent of $950 includes water.\n\nKind regards,\nDaniel Reyes"
+  },
+  {
+    "id": "long-5",
+    "category": "long",
+    "level": "Light",
+    "seconds": 5,
+    "similarity": 1,
+    "identical": false,
+    "sentences": [
+      12,
+      12
+    ],
+    "problems": [],
+    "text": "Plastic bags are cheap and they are light. This is why shops like them. But most bags are used once and then they are thrown away. A bag may last for hundreds of years in the ground.\n\nIn 2017, Kenya banned plastic bags. The ban was strict. People who broke the ban could be fined. Some shop owners did not like the ban because paper bags cost more. After two years, the streets were cleaner, but there was no reliable count of how much waste had been avoided (Njoroge, 2020).\n\nOther countries should study this example. A ban is not a complete answer. It needs cheap alternatives and it needs people who agree with it."
+  },
+  {
+    "id": "long-6",
+    "category": "long",
+    "level": "Light",
+    "seconds": 4.2,
+    "similarity": 1,
+    "identical": false,
+    "sentences": [
+      9,
+      9
+    ],
+    "problems": [],
+    "text": "Project update\n\nThe new login page was finished on 12 May and it was tested by the team in Hanoi.\nThe search page is not finished. It is slow because it reads every record. It may need a new index.\nThe payment page must be checked by an external auditor before launch.\n\nWe planned to launch on 1 July. We cannot launch on 1 July if the audit is late. Grace will call the auditor this week and she will tell everyone the new date, if there is one."
+  },
+  {
+    "id": "long-7",
+    "category": "long",
+    "level": "Light",
+    "seconds": 7.2,
+    "similarity": 1,
+    "identical": true,
+    "sentences": [
+      14,
+      14
+    ],
+    "problems": [],
+    "text": "My first job was in a library. I was sixteen years old. I put books back on the shelves. The work was slow and it was quiet. I did not think that I was learning anything.\n\nOne day an old man asked me for a book about bees. He did not know the title. He did not know the author. He said it was green. We looked for an hour. We found it behind the radiator.\n\nI remember his face when he saw it. I think about that day when my work feels small. Finding the right thing for one person is not a small thing."
+  },
+  {
+    "id": "long-8",
+    "category": "long",
+    "level": "Light",
+    "seconds": 4.8,
+    "similarity": 0.991,
+    "identical": false,
+    "sentences": [
+      11,
+      11
+    ],
+    "problems": [],
+    "text": "Solar panels have become cheaper since 2010. The price of panels has fallen by about 85% [2]. This fall in price has made it possible for more homes to install panels. It has also made it possible for villages without a grid to have electric light.\n\nThere are still difficulties. Panels do not produce power at night. Batteries can store power, but they are expensive. In cloudy regions, a home may produce less than half of the power that it needs.\n\nGovernments could help by offering loans. Loans should be simple to apply for. In Bangladesh, more than 4 million homes received small solar systems in this way (Cabraal, 2016)."
+  },
+  {
+    "id": "business-10",
+    "category": "business",
+    "level": "Light",
+    "seconds": 3.2,
+    "similarity": 0.947,
+    "identical": false,
+    "sentences": [
+      6,
+      5
+    ],
+    "problems": [],
+    "text": "The training session is for new employees. New employees will learn how to use the till and how to deal with complaints. The session lasts 90 minutes. It is not optional. Employees who miss the session must attend the next one, which is on 9 September."
+  },
+  {
+    "id": "academic-1",
+    "category": "academic",
+    "level": "Balanced",
+    "seconds": 3.6,
+    "similarity": 0.672,
+    "identical": false,
+    "sentences": [
+      4,
+      3
+    ],
+    "problems": [
+      {
+        "code": "negation",
+        "message": "A word such as not, never or no was added, which could change the claim."
+      }
+    ],
+    "text": "The study investigated sleep patterns among nurses and found that night shifts led to an average reduction of 1.4 hours in sleep duration (Osei, 2021). This reduction was not evident in nurses who had worked night shifts for more than five years. It is plausible that experienced nurses adapt to their night shifts, though the sample size may not be sufficient to confirm this hypothesis."
+  },
+  {
+    "id": "academic-2",
+    "category": "academic",
+    "level": "Balanced",
+    "seconds": 3.2,
+    "similarity": 0.681,
+    "identical": false,
+    "sentences": [
+      5,
+      3
+    ],
+    "problems": [
+      {
+        "code": "facts",
+        "message": "Missing or changed: 4.2."
+      },
+      {
+        "code": "facts",
+        "message": "Added: 2, 4."
+      }
+    ],
+    "text": "Urban trees reduce surface temperatures through both shade and evaporation. A survey conducted in 38 streets of Leeds demonstrated a temperature difference of 4. 2 degrees between shaded and open pavements [7]. The authors indicate that the type of tree species may influence these effects."
+  },
+  {
+    "id": "academic-3",
+    "category": "academic",
+    "level": "Balanced",
+    "seconds": 3.7,
+    "similarity": 0.526,
+    "identical": false,
+    "sentences": [
+      5,
+      4
+    ],
+    "problems": [],
+    "text": "There has been an increase in the utilisation of digital textbooks in secondary schools, driven by several factors. One significant reason for this increase is cost savings, as digital versions are often less expensive than traditional textbooks. Additionally, the portability of digital texts enhances accessibility and convenience for students. However, empirical evidence does not support the claim that the use of digital textbooks improves examination results (Haddad, 2023)."
+  },
+  {
+    "id": "academic-4",
+    "category": "academic",
+    "level": "Balanced",
+    "seconds": 3.1,
+    "similarity": 0.405,
+    "identical": false,
+    "sentences": [
+      1,
+      2
+    ],
+    "problems": [],
+    "text": "Coastal erosion poses a significant challenge for numerous communities, exacerbated by the removal of sand for construction purposes. To protect villages like Korle, such as Mensah (2020) suggests, the removal of sand must be regulated."
+  },
+  {
+    "id": "academic-5",
+    "category": "academic",
+    "level": "Balanced",
+    "seconds": 3.3,
+    "similarity": 0.718,
+    "identical": false,
+    "sentences": [
+      6,
+      4
+    ],
+    "problems": [
+      {
+        "code": "negation",
+        "message": "A word such as not, never or no was removed, which could change the claim."
+      }
+    ],
+    "text": "Participants completed two tasks: the first measured memory, and the second measured attention. Scores in the memory task increased by 12% following training, whereas scores in the attention task remained unchanged. This suggests that the training may be specific to memory. Further research should therefore be conducted with older adults to validate these findings."
+  },
+  {
+    "id": "academic-6",
+    "category": "academic",
+    "level": "Balanced",
+    "seconds": 3.2,
+    "similarity": 0.766,
+    "identical": false,
+    "sentences": [
+      3,
+      3
+    ],
+    "problems": [],
+    "text": "The concept of food security has been defined in various ways. In this essay, the definition adopted is that provided by the United Nations in 1996. According to this definition, food security is achieved when individuals have access to sufficient safe food at all times."
+  },
+  {
+    "id": "academic-7",
+    "category": "academic",
+    "level": "Balanced",
+    "seconds": 3.4,
+    "similarity": 0.5,
+    "identical": false,
+    "sentences": [
+      5,
+      5
+    ],
+    "problems": [
+      {
+        "code": "facts",
+        "message": "Missing or changed: (Torres, 2018)."
+      },
+      {
+        "code": "facts",
+        "message": "Added: (2018)."
+      },
+      {
+        "code": "negation",
+        "message": "A word such as not, never or no was removed, which could change the claim."
+      },
+      {
+        "code": "possibility",
+        "message": "A word such as may, might or could was removed, which could change the claim."
+      }
+    ],
+    "text": "Bilingual children frequently switch between languages. Some educators view this behavior as indicative of confusion. However, research conducted by Torres (2018) does not support this perspective. Switching between languages requires proficiency in both grammatical systems. Consequently, it can be regarded as a skill rather than a weakness."
+  },
+  {
+    "id": "academic-8",
+    "category": "academic",
+    "level": "Balanced",
+    "seconds": 4.2,
+    "similarity": 0.659,
+    "identical": false,
+    "sentences": [
+      5,
+      4
+    ],
+    "problems": [],
+    "text": "The survey was distributed to 240 households, but only 96 responded. This yielded a response rate of 40%. Given the low response rate, the findings should not be generalized to the entire population of Dharan. However, the data may still provide insights into which services residents use most frequently."
+  },
+  {
+    "id": "academic-9",
+    "category": "academic",
+    "level": "Balanced",
+    "seconds": 7.8,
+    "similarity": 0.667,
+    "identical": false,
+    "sentences": [
+      3,
+      3
+    ],
+    "problems": [],
+    "text": "In the second quarter of 2022, the clinic introduced text reminders. This measure resulted in a reduction of missed appointments from 18% to 11%. However, the clinic cannot conclusively attribute this decrease to the introduction of text reminders, as a new bus route was launched during the same period."
+  },
+  {
+    "id": "business-1",
+    "category": "business",
+    "level": "Balanced",
+    "seconds": 7.8,
+    "similarity": 0.783,
+    "identical": false,
+    "sentences": [
+      4,
+      4
+    ],
+    "problems": [],
+    "text": "We are writing to inform you that your order has been delayed. This delay is attributed to a shortage of packaging materials. We anticipate that your order will be dispatched on March 14th. We sincerely apologize for any inconvenience this delay may have caused."
+  },
+  {
+    "id": "business-2",
+    "category": "business",
+    "level": "Balanced",
+    "seconds": 3.4,
+    "similarity": 0.714,
+    "identical": false,
+    "sentences": [
+      4,
+      3
+    ],
+    "problems": [
+      {
+        "code": "obligation",
+        "message": "A word such as must was removed, which could change the claim."
+      }
+    ],
+    "text": "The meeting, held on Tuesday, was attended by staff from Sales and Finance. At the meeting, it was decided to reduce the travel budget by 15%. Additionally, managers were instructed to approve every trip before it was booked."
+  },
+  {
+    "id": "business-3",
+    "category": "business",
+    "level": "Balanced",
+    "seconds": 4.4,
+    "similarity": 0.547,
+    "identical": false,
+    "sentences": [
+      5,
+      4
+    ],
+    "problems": [],
+    "text": "In June, our support team handled 312 tickets, which was higher than in May. The majority of these tickets pertained to password issues. Customers could reset their passwords themselves if we implemented a dedicated reset page. A reset page would allow our team to focus more on complex cases."
+  },
+  {
+    "id": "business-4",
+    "category": "business",
+    "level": "Balanced",
+    "seconds": 5.2,
+    "similarity": 0.771,
+    "identical": false,
+    "sentences": [
+      4,
+      3
+    ],
+    "problems": [
+      {
+        "code": "facts",
+        "message": "Missing or changed: 10."
+      },
+      {
+        "code": "advice",
+        "message": "A word such as should was removed, which could change the claim."
+      }
+    ],
+    "text": "The purpose of this document is to provide an overview of the new expenses process. Receipts must be uploaded within 10 days; claims submitted after this period will not be paid. For any questions, please contact Priya in Accounts."
+  },
+  {
+    "id": "business-5",
+    "category": "business",
+    "level": "Balanced",
+    "seconds": 6.8,
+    "similarity": 0.61,
+    "identical": false,
+    "sentences": [
+      1,
+      3
+    ],
+    "problems": [
+      {
+        "code": "negation",
+        "message": "A word such as not, never or no was removed, which could change the claim."
+      }
+    ],
+    "text": "Revenue in Q3 was $2.4 million, representing a 6% increase from the previous year. This growth was primarily attributed to the Nairobi office, which opened in April, whereas the Lisbon office failed to meet its target. The decline at the Lisbon office might be due to the loss of a significant client."
+  },
+  {
+    "id": "business-6",
+    "category": "business",
+    "level": "Balanced",
+    "seconds": 4.7,
+    "similarity": 0.638,
+    "identical": false,
+    "sentences": [
+      4,
+      3
+    ],
+    "problems": [
+      {
+        "code": "claim",
+        "message": "“offered” was dropped, which could change the claim."
+      }
+    ],
+    "text": "The contractor offered an 8% discount, contingent upon payment within 30 days. We have not yet accepted this offer. The legal team should review the contract before any signatures are made."
+  },
+  {
+    "id": "business-7",
+    "category": "business",
+    "level": "Balanced",
+    "seconds": 3.4,
+    "similarity": 0.604,
+    "identical": false,
+    "sentences": [
+      5,
+      3
+    ],
+    "problems": [
+      {
+        "code": "possibility",
+        "message": "A word such as may, might or could was removed, which could change the claim."
+      }
+    ],
+    "text": "We have three options available to us. The first option is to repair the machine, which is the most economical choice but carries the risk of failure. The second option involves leasing a machine, and the third option is to purchase a new machine for $48,000."
+  },
+  {
+    "id": "business-8",
+    "category": "business",
+    "level": "Balanced",
+    "seconds": 5.3,
+    "similarity": 0.685,
+    "identical": false,
+    "sentences": [
+      4,
+      3
+    ],
+    "problems": [],
+    "text": "Customer feedback suggests that customers appreciate the product but find the instructions challenging to follow. Consequently, it is recommended that the instructions be revised. The revised instructions should incorporate more pictures and fewer words."
+  },
+  {
+    "id": "business-9",
+    "category": "business",
+    "level": "Balanced",
+    "seconds": 8.9,
+    "similarity": 0.811,
+    "identical": false,
+    "sentences": [
+      4,
+      3
+    ],
+    "problems": [],
+    "text": "The figures for last month remain unverified. Notwithstanding, they indicate that the warehouse processed 9,150 parcels, which would set a record. Until these figures are verified, they must not be shared with clients or the press."
+  },
+  {
+    "id": "personal-1",
+    "category": "personal",
+    "level": "Balanced",
+    "seconds": 4,
+    "similarity": 1,
+    "identical": true,
+    "sentences": [
+      6,
+      6
+    ],
+    "problems": [],
+    "text": "My grandfather had a small shop. The shop was near the bus station. He sold tea and batteries and newspapers. People came for the newspapers but they stayed for the talking. When he died we did not sell the shop. My aunt runs it now and she still keeps his chair by the door."
+  },
+  {
+    "id": "personal-2",
+    "category": "personal",
+    "level": "Balanced",
+    "seconds": 3.5,
+    "similarity": 1,
+    "identical": true,
+    "sentences": [
+      8,
+      8
+    ],
+    "problems": [],
+    "text": "I moved to Pokhara in 2016. I did not know anyone. I was lonely at first. Every evening I walked around the lake. I started to see the same people. One of them was Suman. He asked me if I could play cards. We have played every Friday since then."
+  },
+  {
+    "id": "personal-3",
+    "category": "personal",
+    "level": "Balanced",
+    "seconds": 3.4,
+    "similarity": 0.835,
+    "identical": false,
+    "sentences": [
+      6,
+      5
+    ],
+    "problems": [],
+    "text": "The first time I cooked for my friends, I burned the rice. I was embarrassed. My friends were kind and ate both the lentils and the burned rice. After that, I practiced every weekend. Now, I can cook rice without checking the clock."
+  },
+  {
+    "id": "personal-4",
+    "category": "personal",
+    "level": "Balanced",
+    "seconds": 3.4,
+    "similarity": 1,
+    "identical": true,
+    "sentences": [
+      1,
+      1
+    ],
+    "problems": [],
+    "text": "Learning to swim as an adult is hard because you know that you can drown and children do not really know that, and so I held on to the side of the pool for three weeks, and my teacher, Ines, never laughed at me, and she only said that the water was not in a hurry."
+  },
+  {
+    "id": "personal-5",
+    "category": "personal",
+    "level": "Balanced",
+    "seconds": 3.2,
+    "similarity": 1,
+    "identical": true,
+    "sentences": [
+      7,
+      7
+    ],
+    "problems": [],
+    "text": "I used to think that being busy was good. I said yes to everything. I was tired all the time. Then I got ill for two months and I could not work. Nothing terrible happened. The office was fine without me. I should have learned that earlier."
+  },
+  {
+    "id": "personal-6",
+    "category": "personal",
+    "level": "Balanced",
+    "seconds": 3.5,
+    "similarity": 0.914,
+    "identical": false,
+    "sentences": [
+      6,
+      3
+    ],
+    "problems": [],
+    "text": "Our dog is old and sleeps most of the day. He gets up when he hears the gate, thinking it might be my brother. My brother moved to Canada in 2019, and the dog has not stopped waiting for him."
+  },
+  {
+    "id": "personal-7",
+    "category": "personal",
+    "level": "Balanced",
+    "seconds": 5.9,
+    "similarity": 0.881,
+    "identical": false,
+    "sentences": [
+      6,
+      6
+    ],
+    "problems": [],
+    "text": "I failed my driving test twice. The first time, I was too slow. The second time, I was too fast. For the third attempt, I had the same examiner. She said, \"I remember you.\" I drove at the correct speed and passed."
+  },
+  {
+    "id": "personal-8",
+    "category": "personal",
+    "level": "Balanced",
+    "seconds": 7.2,
+    "similarity": 1,
+    "identical": true,
+    "sentences": [
+      6,
+      6
+    ],
+    "problems": [],
+    "text": "There is a tree outside my window. It is a mango tree. It gives no fruit because the soil is poor. My mother says we should cut it down. I do not want to cut it down. The birds use it in the morning and I like to hear them."
+  },
+  {
+    "id": "learner-1",
+    "category": "learner",
+    "level": "Balanced",
+    "seconds": 3.5,
+    "similarity": 0.857,
+    "identical": false,
+    "sentences": [
+      5,
+      5
+    ],
+    "problems": [],
+    "text": "Last year I visited my uncle in Kathmandu. The city was very crowded, and I was afraid to cross the road. My uncle held my hand, as if I were a child. After few days I can cross alone. I was very proud of myself."
+  },
+  {
+    "id": "learner-2",
+    "category": "learner",
+    "level": "Balanced",
+    "seconds": 3.1,
+    "similarity": 0.488,
+    "identical": false,
+    "sentences": [
+      4,
+      4
+    ],
+    "problems": [
+      {
+        "code": "negation",
+        "message": "A word such as not, never or no was removed, which could change the claim."
+      }
+    ],
+    "text": "In my country, students must wear uniforms. Some students dislike this rule, believing it to be monotonous. I agree with uniforms. When everyone wears the same attire, it becomes impossible to distinguish between those who are poor and those who are rich."
+  },
+  {
+    "id": "learner-3",
+    "category": "learner",
+    "level": "Balanced",
+    "seconds": 3,
+    "similarity": 0.6,
+    "identical": false,
+    "sentences": [
+      6,
+      5
+    ],
+    "problems": [],
+    "text": "My favorite teacher is Mrs. Gurung, who teaches mathematics. Before her classes, I disliked numbers. She explained each problem multiple times and never got angry. Now, I plan to become an engineer."
+  },
+  {
+    "id": "learner-4",
+    "category": "learner",
+    "level": "Balanced",
+    "seconds": 3.2,
+    "similarity": 0.786,
+    "identical": false,
+    "sentences": [
+      5,
+      5
+    ],
+    "problems": [],
+    "text": "The internet has many advantages. We can find information very quickly. We can also talk with friends who live far away. However, it also has disadvantages. Some people spends more than 8 hours every day on the phone and they not sleep enough."
+  },
+  {
+    "id": "learner-5",
+    "category": "learner",
+    "level": "Balanced",
+    "seconds": 3.2,
+    "similarity": 0.808,
+    "identical": false,
+    "sentences": [
+      5,
+      5
+    ],
+    "problems": [
+      {
+        "code": "facts",
+        "message": "Missing or changed: 3."
+      }
+    ],
+    "text": "When I was arrive at the airport, my bag was not there. I waited for two hours. The woman in the office told me that my bag was in Doha. I was very angry, but she was kind. She gave me a toothbrush, and my bag arrived three days later."
+  },
+  {
+    "id": "learner-6",
+    "category": "learner",
+    "level": "Balanced",
+    "seconds": 3.1,
+    "similarity": 0.659,
+    "identical": false,
+    "sentences": [
+      4,
+      4
+    ],
+    "problems": [],
+    "text": "To improve my English, I aim to work in a hotel. Every day, I listen to the radio and jot down new words in a small notebook. My friend suggests I should speak more. However, I am shy, making it challenging."
+  },
+  {
+    "id": "learner-7",
+    "category": "learner",
+    "level": "Balanced",
+    "seconds": 3.1,
+    "similarity": 0.847,
+    "identical": false,
+    "sentences": [
+      5,
+      5
+    ],
+    "problems": [],
+    "text": "People in my village grow rice and potatoes. This year, the rain came late, so the harvest is small. Many young people are leaving for the city. If nobody stay, who will take care of the field? I am worried about this."
+  },
+  {
+    "id": "learner-8",
+    "category": "learner",
+    "level": "Balanced",
+    "seconds": 3,
+    "similarity": 0.854,
+    "identical": false,
+    "sentences": [
+      4,
+      4
+    ],
+    "problems": [],
+    "text": "The book was better than the film. In the film, they cut the part about the sister. This part is crucial for understanding why the man is sad. I recommend reading the book first and then watching the film."
+  },
+  {
+    "id": "cited-1",
+    "category": "cited",
+    "level": "Balanced",
+    "seconds": 3.6,
+    "similarity": 0.944,
+    "identical": false,
+    "sentences": [
+      4,
+      4
+    ],
+    "problems": [],
+    "text": "The vaccine reduced hospital admissions by 63% in adults over 70 (Lindqvist, 2022). Conversely, it did not reduce admissions in adults under 40 (Lindqvist, 2022). Protection may wane after six months [4]. The authors recommend that boosters should be considered for older adults [4, 5]."
+  },
+  {
+    "id": "cited-2",
+    "category": "cited",
+    "level": "Balanced",
+    "seconds": 3.5,
+    "similarity": 0.784,
+    "identical": false,
+    "sentences": [
+      4,
+      4
+    ],
+    "problems": [
+      {
+        "code": "facts",
+        "message": "Missing or changed: “every well will be tested by May”."
+      },
+      {
+        "code": "possibility",
+        "message": "A word such as may, might or could was removed, which could change the claim."
+      }
+    ],
+    "text": "According to the report at https://example.org/water-2021, 27% of wells in the district were deemed unsafe. The report did not identify the specific wells. Officials announced to the Daily Courier that every well would be tested by May. This testing process is expected to incur a cost of $310,000."
+  },
+  {
+    "id": "cited-3",
+    "category": "cited",
+    "level": "Balanced",
+    "seconds": 3.6,
+    "similarity": 0.8,
+    "identical": false,
+    "sentences": [
+      5,
+      5
+    ],
+    "problems": [
+      {
+        "code": "facts",
+        "message": "Added: “On the Origin of Species”."
+      }
+    ],
+    "text": "Darwin returned to England in October 1836. He did not publish \"On the Origin of Species\" until 1859. Some historians contend that he was concerned about the potential backlash from the Church (Desmond, 1991). Others suggest that he required additional evidence (van Wyhe, 2007). Both explanations may be valid."
+  },
+  {
+    "id": "cited-4",
+    "category": "cited",
+    "level": "Balanced",
+    "seconds": 3.7,
+    "similarity": 0.692,
+    "identical": false,
+    "sentences": [
+      5,
+      4
+    ],
+    "problems": [
+      {
+        "code": "facts",
+        "message": "Missing or changed: [12]."
+      },
+      {
+        "code": "facts",
+        "message": "Added: 12."
+      },
+      {
+        "code": "obligation",
+        "message": "A word such as must was removed, which could change the claim."
+      }
+    ],
+    "text": "The bridge was designed by Amara Nwosu and inaugurated on 3 May 2014. It spans 412 metres and accommodates approximately 18,000 vehicles daily. An inspection conducted in 2020 revealed rust in 9 of the 12 cables. The inspectors reported that the bridge remains safe but that the cables need to be replaced by 2026."
+  },
+  {
+    "id": "cited-5",
+    "category": "cited",
+    "level": "Balanced",
+    "seconds": 3.3,
+    "similarity": 0.65,
+    "identical": false,
+    "sentences": [
+      4,
+      3
+    ],
+    "problems": [
+      {
+        "code": "facts",
+        "message": "Missing or changed: 12."
+      }
+    ],
+    "text": "North Clinic treated 12 patients, all of whom recovered. In contrast, South Clinic treated 18 patients, with 15 recovering and 3 not. The disparity may be attributed to age, as patients at South Clinic were older (Iyer, 2019)."
+  },
+  {
+    "id": "cited-6",
+    "category": "cited",
+    "level": "Balanced",
+    "seconds": 3.4,
+    "similarity": 0.625,
+    "identical": false,
+    "sentences": [
+      4,
+      3
+    ],
+    "problems": [
+      {
+        "code": "facts",
+        "message": "Missing or changed: [3], “will not rise before 2027”."
+      },
+      {
+        "code": "facts",
+        "message": "Added: 2027."
+      }
+    ],
+    "text": "Minister Elena Rossi stated that the tax would not increase until at least 2027. The opposition, led by Tomas Berg, contested this claim, emphasizing a budget gap of 2.1 billion euros. Economists at Delft predicted a modest rise in the tax, though they acknowledged that their projections might be inaccurate."
+  },
+  {
+    "id": "cited-7",
+    "category": "cited",
+    "level": "Balanced",
+    "seconds": 3.5,
+    "similarity": 0.8,
+    "identical": false,
+    "sentences": [
+      4,
+      3
+    ],
+    "problems": [],
+    "text": "The trial enrolled 150 participants in 2017, with half receiving the drug and the other half a placebo. Pain scores decreased by 2.3 points in the drug group and by 2.1 points in the placebo group (Kaur, 2018). Based on this trial, the drug should not be recommended."
+  },
+  {
+    "id": "cited-8",
+    "category": "cited",
+    "level": "Balanced",
+    "seconds": 3.5,
+    "similarity": 0.49,
+    "identical": false,
+    "sentences": [
+      5,
+      4
+    ],
+    "problems": [
+      {
+        "code": "possibility",
+        "message": "A word such as may, might or could was added, which could change the claim."
+      }
+    ],
+    "text": "Since 1963, Lake Chad has experienced a reduction in size (UNEP, 2008). Climate change and irrigation practices are primary causes of this shrinkage. Recent measurements indicate that the lake may no longer be shrinking [9]. However, the surface area alone may not fully reflect the situation, as a significant portion of the water is now underground."
+  },
+  {
+    "id": "good-1",
+    "category": "good",
+    "level": "Balanced",
+    "seconds": 3.1,
+    "similarity": 0.875,
+    "identical": false,
+    "sentences": [
+      3,
+      3
+    ],
+    "problems": [],
+    "text": "The kitchen had a scent of cardamom and wet wool. Outside, the rain had settled in for the day, so nobody hurried. My aunt poured the tea and pushed the sugar towards me, asking without looking up if I was happy."
+  },
+  {
+    "id": "good-2",
+    "category": "good",
+    "level": "Balanced",
+    "seconds": 2.9,
+    "similarity": 0.714,
+    "identical": false,
+    "sentences": [
+      2,
+      2
+    ],
+    "problems": [],
+    "text": "Most maps of the valley depict only one road. In reality, there are three, but two are used by goats, and the goats are not considered by cartographers."
+  },
+  {
+    "id": "good-3",
+    "category": "good",
+    "level": "Balanced",
+    "seconds": 3,
+    "similarity": 0.806,
+    "identical": false,
+    "sentences": [
+      3,
+      3
+    ],
+    "problems": [],
+    "text": "Please send the signed form by Friday, June 6th. If you can't sign it digitally, print it, sign it, and mail it to the provided address. We'll confirm receipt within two business days."
+  },
+  {
+    "id": "good-4",
+    "category": "good",
+    "level": "Balanced",
+    "seconds": 3,
+    "similarity": 0.464,
+    "identical": false,
+    "sentences": [
+      3,
+      3
+    ],
+    "problems": [],
+    "text": "Caffeine inhibits adenosine, a compound that induces sleepiness. It does not remove tiredness; it hides it. Once caffeine’s effects fade, tiredness remains, sometimes even heightened."
+  },
+  {
+    "id": "good-5",
+    "category": "good",
+    "level": "Balanced",
+    "seconds": 3,
+    "similarity": 1,
+    "identical": true,
+    "sentences": [
+      2,
+      2
+    ],
+    "problems": [],
+    "text": "The committee rejected the proposal, not because it was expensive, but because nobody could explain who would maintain the system after 2025. A cheaper plan with a named owner would probably have passed."
+  },
+  {
+    "id": "good-6",
+    "category": "good",
+    "level": "Balanced",
+    "seconds": 3.1,
+    "similarity": 1,
+    "identical": true,
+    "sentences": [
+      3,
+      3
+    ],
+    "problems": [],
+    "text": "We tested the pump for 200 hours at full load. It failed once, at hour 163, when a seal split. We replaced the seal with a thicker one and repeated the test without a fault."
+  },
+  {
+    "id": "good-7",
+    "category": "good",
+    "level": "Balanced",
+    "seconds": 3,
+    "similarity": 0.925,
+    "identical": false,
+    "sentences": [
+      2,
+      2
+    ],
+    "problems": [],
+    "text": "She read the letter twice, folded it along its creases, and put it back in the drawer. Some answers come too late to be helpful, but she was glad to have this one."
+  },
+  {
+    "id": "good-8",
+    "category": "good",
+    "level": "Balanced",
+    "seconds": 2.9,
+    "similarity": 0.954,
+    "identical": false,
+    "sentences": [
+      2,
+      2
+    ],
+    "problems": [],
+    "text": "Reading aloud slows you down, and that’s the point. Your ear catches what your eye forgives: the sentence that never ends, the word used three times, the joke that is not funny."
+  },
+  {
+    "id": "long-1",
+    "category": "long",
+    "level": "Balanced",
+    "seconds": 4.4,
+    "similarity": 1,
+    "identical": true,
+    "sentences": [
+      13,
+      13
+    ],
+    "problems": [],
+    "text": "Remote learning became common in 2020. It became common because schools were closed. Many teachers had not taught online before. Many teachers had to learn quickly. They used video calls and they used shared documents.\n\nThe experience was not the same for every student. Students who had a quiet room and a laptop could continue their work. Students who shared one phone with three siblings could not. A survey by Okafor (2021) found that 34% of rural students attended fewer than half of their lessons.\n\nSchools should learn from this. Lending laptops is useful, but it is not enough. Families may also need help with the cost of data. Some of this help could come from local government."
+  },
+  {
+    "id": "long-2",
+    "category": "long",
+    "level": "Balanced",
+    "seconds": 4.7,
+    "similarity": 1,
+    "identical": true,
+    "sentences": [
+      16,
+      16
+    ],
+    "problems": [],
+    "text": "The Old Mill\nThe mill was built in 1842. It was built by the Harrow family. It was used to make flour for the town. The flour was sold in the market on Saturdays. The mill stopped working in 1931.\n\nRestoration\nA group of volunteers started to restore the mill in 2009. They did not have much money. They raised £60,000 in two years. The money was used to repair the roof and the wheel. The wheel turns again now, although it does not make flour.\n\nVisiting\nThe mill is open on Sundays. Visitors must wear flat shoes because the stairs are steep. Children under 8 should stay with an adult."
+  },
+  {
+    "id": "long-3",
+    "category": "long",
+    "level": "Balanced",
+    "seconds": 4.6,
+    "similarity": 1,
+    "identical": true,
+    "sentences": [
+      13,
+      13
+    ],
+    "problems": [],
+    "text": "Nepal is a country in South Asia. It lies between India and China. It has mountains in the north and it has plains in the south. The plains are called the Terai. Most of the food is grown in the Terai.\n\nTourism is important for the economy. Many tourists come to walk in the mountains. In 2019 the country received 1.19 million visitors. In 2020 the number fell because of the pandemic. Some villages which depended on trekking lost most of their income.\n\nThe government might reduce permit fees to attract visitors. This may help hotels. It would not solve every problem, because bad roads also keep visitors away."
+  },
+  {
+    "id": "long-4",
+    "category": "long",
+    "level": "Balanced",
+    "seconds": 4.2,
+    "similarity": 0.82,
+    "identical": false,
+    "sentences": [
+      13,
+      13
+    ],
+    "problems": [
+      {
+        "code": "negation",
+        "message": "A word such as not, never or no was added, which could change the claim."
+      }
+    ],
+    "text": "Dear Ms. Okoye,\n\nI am writing to discuss the apartment at 22 Cedar Road. I viewed it on April 3rd. I found it very appealing. The heating was not working. The heating wasn’t working, and there was a leak under the sink.\n\nI would like to rent the apartment. I could move in on 1 May. Before I sign, the heating must be repaired and the leak must be fixed. Additionally, I would like to know if the rent of $950 includes water.\n\nKind regards,\nDaniel Reyes"
+  },
+  {
+    "id": "long-5",
+    "category": "long",
+    "level": "Balanced",
+    "seconds": 4.3,
+    "similarity": 1,
+    "identical": true,
+    "sentences": [
+      12,
+      12
+    ],
+    "problems": [],
+    "text": "Plastic bags are cheap and they are light. This is why shops like them. But most bags are used once and then they are thrown away. A bag may last for hundreds of years in the ground.\n\nIn 2017 Kenya banned plastic bags. The ban was strict. People who broke the ban could be fined. Some shop owners did not like the ban because paper bags cost more. After two years the streets were cleaner, but there was no reliable count of how much waste had been avoided (Njoroge, 2020).\n\nOther countries should study this example. A ban is not a complete answer. It needs cheap alternatives and it needs people who agree with it."
+  },
+  {
+    "id": "long-6",
+    "category": "long",
+    "level": "Balanced",
+    "seconds": 4,
+    "similarity": 1,
+    "identical": true,
+    "sentences": [
+      9,
+      9
+    ],
+    "problems": [],
+    "text": "Project update\n\n- The new login page was finished on 12 May and it was tested by the team in Hanoi.\n- The search page is not finished. It is slow because it reads every record. It may need a new index.\n- The payment page must be checked by an external auditor before launch.\n\nWe planned to launch on 1 July. We cannot launch on 1 July if the audit is late. Grace will call the auditor this week and she will tell everyone the new date if there is one."
+  },
+  {
+    "id": "long-7",
+    "category": "long",
+    "level": "Balanced",
+    "seconds": 4,
+    "similarity": 1,
+    "identical": true,
+    "sentences": [
+      14,
+      14
+    ],
+    "problems": [],
+    "text": "My first job was in a library. I was sixteen years old. I put books back on the shelves. The work was slow and it was quiet. I did not think that I was learning anything.\n\nOne day an old man asked me for a book about bees. He did not know the title. He did not know the author. He said it was green. We looked for an hour. We found it behind the radiator.\n\nI remember his face when he saw it. I think about that day when my work feels small. Finding the right thing for one person is not a small thing."
+  },
+  {
+    "id": "long-8",
+    "category": "long",
+    "level": "Balanced",
+    "seconds": 4.5,
+    "similarity": 0.869,
+    "identical": false,
+    "sentences": [
+      11,
+      11
+    ],
+    "problems": [],
+    "text": "Solar panels have become cheaper since 2010. The price has fallen by about 85% [2]. This reduction has enabled more homes to install panels. It has also made it possible for villages without a grid to have electric light.\n\nHowever, there are still challenges. Panels do not generate power at night. Batteries can store power, but they are expensive. In cloudy regions a home may produce less than half of the power that it needs.\n\nGovernments could assist by offering loans. These should be easy to apply for. In Bangladesh, more than 4 million homes received small solar systems through this method (Cabraal, 2016)."
+  },
+  {
+    "id": "business-10",
+    "category": "business",
+    "level": "Balanced",
+    "seconds": 3.1,
+    "similarity": 0.747,
+    "identical": false,
+    "sentences": [
+      6,
+      3
+    ],
+    "problems": [
+      {
+        "code": "negation",
+        "message": "A word such as not, never or no was removed, which could change the claim."
+      }
+    ],
+    "text": "The training session is for new employees, who will learn how to use the till and how to handle complaints. The session lasts 90 minutes and is mandatory. Employees who miss the session must attend the next one, scheduled for September 9th."
+  },
+  {
+    "id": "academic-1",
+    "category": "academic",
+    "level": "Advanced",
+    "seconds": 3.5,
+    "similarity": 0.678,
+    "identical": false,
+    "sentences": [
+      4,
+      3
+    ],
+    "problems": [
+      {
+        "code": "negation",
+        "message": "A word such as not, never or no was added, which could change the claim."
+      }
+    ],
+    "text": "The study investigated sleep patterns among nurses and found that night shifts led to an average reduction of 1.4 hours in sleep duration (Osei, 2021). This reduction was not evident in nurses who had worked night shifts for more than five years. It is plausible that experienced nurses adapt to night shifts, though the sample size may not be sufficient to confirm this hypothesis."
+  },
+  {
+    "id": "academic-2",
+    "category": "academic",
+    "level": "Advanced",
+    "seconds": 3.7,
+    "similarity": 0.466,
+    "identical": false,
+    "sentences": [
+      5,
+      4
+    ],
+    "problems": [
+      {
+        "code": "facts",
+        "message": "Missing or changed: 4.2."
+      },
+      {
+        "code": "facts",
+        "message": "Added: 2, 4."
+      },
+      {
+        "code": "possibility",
+        "message": "A word such as may, might or could was removed, which could change the claim."
+      }
+    ],
+    "text": "Urban trees reduce surface temperatures through both shade and evaporation. Shade provides direct cooling by blocking sunlight, while evaporation from tree leaves and soil absorbs heat and cools the surrounding environment. A survey conducted in Leeds on 38 streets demonstrated a temperature difference of 4. 2 degrees between shaded and open pavements [7]. The authors note that the effectiveness of trees in this regard can vary depending on the species."
+  },
+  {
+    "id": "academic-3",
+    "category": "academic",
+    "level": "Advanced",
+    "seconds": 4.1,
+    "similarity": 0.517,
+    "identical": false,
+    "sentences": [
+      5,
+      4
+    ],
+    "problems": [],
+    "text": "There has been an increase in the utilisation of digital textbooks in secondary schools, driven by several factors. One of these factors is cost, as digital textbooks are often more affordable than their traditional counterparts. Additionally, the portability of digital textbooks is another significant advantage, allowing students to access their materials easily and conveniently. Despite these benefits, there is no evidence to suggest that the use of digital textbooks improves examination results (Haddad, 2023)."
+  },
+  {
+    "id": "academic-4",
+    "category": "academic",
+    "level": "Advanced",
+    "seconds": 5.3,
+    "similarity": 0.615,
+    "identical": false,
+    "sentences": [
+      1,
+      3
+    ],
+    "problems": [],
+    "text": "Coastal erosion is a problem that affects numerous communities. This issue is exacerbated by the removal of sand, which is often utilized for construction purposes. To protect villages such as Korle, the removal of sand must be controlled, according to Mensah (2020)."
+  },
+  {
+    "id": "academic-5",
+    "category": "academic",
+    "level": "Advanced",
+    "seconds": 5.9,
+    "similarity": 0.718,
+    "identical": false,
+    "sentences": [
+      6,
+      4
+    ],
+    "problems": [
+      {
+        "code": "negation",
+        "message": "A word such as not, never or no was removed, which could change the claim."
+      }
+    ],
+    "text": "Participants completed two tasks: the first measured memory, and the second measured attention. Scores in the memory task increased by 12% following training, whereas scores in the attention task remained unchanged. This suggests that the training may be specific to memory. Further research should therefore be conducted with older adults to validate these findings."
+  },
+  {
+    "id": "academic-6",
+    "category": "academic",
+    "level": "Advanced",
+    "seconds": 6,
+    "similarity": 0.766,
+    "identical": false,
+    "sentences": [
+      3,
+      3
+    ],
+    "problems": [],
+    "text": "The concept of food security has been defined in various ways. In this essay, the definition adopted is that provided by the United Nations in 1996. According to this definition, food security is achieved when individuals have access to sufficient safe food at all times."
+  },
+  {
+    "id": "academic-7",
+    "category": "academic",
+    "level": "Advanced",
+    "seconds": 5.1,
+    "similarity": 0.545,
+    "identical": false,
+    "sentences": [
+      5,
+      5
+    ],
+    "problems": [
+      {
+        "code": "facts",
+        "message": "Missing or changed: (Torres, 2018)."
+      },
+      {
+        "code": "facts",
+        "message": "Added: (2018)."
+      },
+      {
+        "code": "negation",
+        "message": "A word such as not, never or no was removed, which could change the claim."
+      },
+      {
+        "code": "possibility",
+        "message": "A word such as may, might or could was removed, which could change the claim."
+      }
+    ],
+    "text": "Bilingual children frequently switch between languages. Some teachers perceive this behavior as indicative of confusion. However, research conducted by Torres (2018) does not support this belief. Switching between languages requires proficiency in both grammatical systems. Consequently, it can be viewed as a skill rather than a weakness."
+  },
+  {
+    "id": "academic-8",
+    "category": "academic",
+    "level": "Advanced",
+    "seconds": 3.4,
+    "similarity": 0.725,
+    "identical": false,
+    "sentences": [
+      5,
+      3
+    ],
+    "problems": [],
+    "text": "The survey was sent to 240 households, but only 96 households replied, resulting in a response rate of 40%. Given the low response rate, the findings should not be generalized to the entire population of Dharan. However, the data may still provide insights into which services residents use most."
+  },
+  {
+    "id": "academic-9",
+    "category": "academic",
+    "level": "Advanced",
+    "seconds": 3.4,
+    "similarity": 0.652,
+    "identical": false,
+    "sentences": [
+      3,
+      3
+    ],
+    "problems": [],
+    "text": "In the second quarter of 2022, the clinic introduced text reminders. This intervention resulted in a decrease in missed appointments from 18% to 11%. However, the clinic cannot conclusively attribute this reduction solely to the introduction of text reminders, as a new bus route was also implemented during the same period."
+  },
+  {
+    "id": "business-1",
+    "category": "business",
+    "level": "Advanced",
+    "seconds": 3.2,
+    "similarity": 0.842,
+    "identical": false,
+    "sentences": [
+      4,
+      4
+    ],
+    "problems": [],
+    "text": "We are writing to inform you that the delivery of your order has been delayed. This delay is attributed to a shortage of packaging materials. We anticipate that your order will be dispatched on 14 March. We sincerely apologize for any inconvenience this delay may have caused."
+  },
+  {
+    "id": "business-2",
+    "category": "business",
+    "level": "Advanced",
+    "seconds": 3.2,
+    "similarity": 0.944,
+    "identical": false,
+    "sentences": [
+      4,
+      3
+    ],
+    "problems": [],
+    "text": "The meeting, held on Tuesday, was attended by staff from Sales and Finance. At the meeting, it was decided that the budget for travel would be reduced by 15%. Additionally, it was decided that managers must approve every trip before it is booked."
+  },
+  {
+    "id": "business-3",
+    "category": "business",
+    "level": "Advanced",
+    "seconds": 3.3,
+    "similarity": 0.632,
+    "identical": false,
+    "sentences": [
+      5,
+      4
+    ],
+    "problems": [],
+    "text": "Our support team handled 312 tickets in June, which was more than in May. The majority of these tickets pertained to password issues. Customers could reset their passwords themselves if a reset page was added. A reset page would provide the team with more time to address complex cases."
+  },
+  {
+    "id": "business-4",
+    "category": "business",
+    "level": "Advanced",
+    "seconds": 3.5,
+    "similarity": 0.847,
+    "identical": false,
+    "sentences": [
+      4,
+      4
+    ],
+    "problems": [
+      {
+        "code": "facts",
+        "message": "Missing or changed: 10."
+      }
+    ],
+    "text": "The purpose of this document is to provide an overview of the new process for expenses. Receipts must be uploaded within 10 days. Claims submitted after this deadline will not be paid. For any questions, you should contact Priya in Accounts."
+  },
+  {
+    "id": "business-5",
+    "category": "business",
+    "level": "Advanced",
+    "seconds": 3.7,
+    "similarity": 0.7,
+    "identical": false,
+    "sentences": [
+      1,
+      3
+    ],
+    "problems": [],
+    "text": "Revenue in Q3 was $2.4 million, representing a 6% increase from the previous year. This growth was primarily attributed to the Nairobi office, which opened in April. Conversely, the Lisbon office did not meet its target, which may be due to the loss of a significant client."
+  },
+  {
+    "id": "business-6",
+    "category": "business",
+    "level": "Advanced",
+    "seconds": 3,
+    "similarity": 0.667,
+    "identical": false,
+    "sentences": [
+      4,
+      3
+    ],
+    "problems": [
+      {
+        "code": "claim",
+        "message": "“offered” was dropped, which could change the claim."
+      }
+    ],
+    "text": "The contractor offered a 8% discount, contingent upon payment within 30 days. We have not yet accepted this offer. The legal team should review the contract before any signatures are made."
+  },
+  {
+    "id": "business-7",
+    "category": "business",
+    "level": "Advanced",
+    "seconds": 3.4,
+    "similarity": 0.598,
+    "identical": false,
+    "sentences": [
+      5,
+      3
+    ],
+    "problems": [],
+    "text": "There are three options available to us: repairing the machine, leasing a machine, or buying a new machine for $48,000. Repairing the machine is the cheapest option but it might fail again. Leasing a machine offers a middle ground, providing ongoing access without the immediate financial burden."
+  },
+  {
+    "id": "business-8",
+    "category": "business",
+    "level": "Advanced",
+    "seconds": 3.1,
+    "similarity": 0.805,
+    "identical": false,
+    "sentences": [
+      4,
+      4
+    ],
+    "problems": [],
+    "text": "Customer feedback indicates that customers like the product. Simultaneously, it suggests that customers find the instructions difficult to follow. Consequently, it is recommended that the instructions be rewritten. The revised instructions should incorporate more pictures and fewer words."
+  },
+  {
+    "id": "business-9",
+    "category": "business",
+    "level": "Advanced",
+    "seconds": 3.1,
+    "similarity": 0.849,
+    "identical": false,
+    "sentences": [
+      4,
+      3
+    ],
+    "problems": [],
+    "text": "The figures for last month remain unverified. They indicate that the warehouse handled 9,150 parcels, which would set a record. Until these figures are verified, they must not be shared with clients or the press."
+  },
+  {
+    "id": "personal-1",
+    "category": "personal",
+    "level": "Advanced",
+    "seconds": 3.4,
+    "similarity": 0.882,
+    "identical": false,
+    "sentences": [
+      6,
+      5
+    ],
+    "problems": [],
+    "text": "My grandfather had a small shop near the bus station. He sold tea, batteries, and newspapers. People came for the newspapers but stayed to talk. When he died, we did not sell the shop. My aunt now runs it, and she still keeps his chair by the door."
+  },
+  {
+    "id": "personal-2",
+    "category": "personal",
+    "level": "Advanced",
+    "seconds": 3.6,
+    "similarity": 0.827,
+    "identical": false,
+    "sentences": [
+      8,
+      6
+    ],
+    "problems": [
+      {
+        "code": "possibility",
+        "message": "A word such as may, might or could was removed, which could change the claim."
+      }
+    ],
+    "text": "I moved to Pokhara in 2016, where I did not know anyone, and I felt lonely at first. Every evening, I walked around the lake. As time passed, I began to see the same people. One of them was Suman. He invited me to play cards. We have been playing every Friday since then."
+  },
+  {
+    "id": "personal-3",
+    "category": "personal",
+    "level": "Advanced",
+    "seconds": 3.4,
+    "similarity": 0.891,
+    "identical": false,
+    "sentences": [
+      6,
+      5
+    ],
+    "problems": [],
+    "text": "The first time I cooked for my friends, I burned the rice. I was embarrassed. My friends were kind and ate both the lentils and the burned rice. After that, I practised every weekend. Now, I can cook rice without looking at the clock."
+  },
+  {
+    "id": "personal-4",
+    "category": "personal",
+    "level": "Advanced",
+    "seconds": 3.3,
+    "similarity": 0.904,
+    "identical": false,
+    "sentences": [
+      1,
+      4
+    ],
+    "problems": [],
+    "text": "Learning to swim as an adult is hard because you know you can drown, while children do not. I held on to the side of the pool for three weeks. My teacher, Ines, never laughed at me. She only said that the water was not in a hurry."
+  },
+  {
+    "id": "personal-5",
+    "category": "personal",
+    "level": "Advanced",
+    "seconds": 3.7,
+    "similarity": 0.672,
+    "identical": false,
+    "sentences": [
+      7,
+      6
+    ],
+    "problems": [
+      {
+        "code": "negation",
+        "message": "A word such as not, never or no was removed, which could change the claim."
+      },
+      {
+        "code": "possibility",
+        "message": "A word such as may, might or could was removed, which could change the claim."
+      }
+    ],
+    "text": "I used to think that being busy was good. I said yes to everything, often at the expense of my well-being. I was tired all the time. Then, I got ill for two months, which forced me to stop working. Nothing terrible happened during this time; the office functioned just fine without me. I should have realized earlier that constant busyness can lead to exhaustion and health issues."
+  },
+  {
+    "id": "personal-6",
+    "category": "personal",
+    "level": "Advanced",
+    "seconds": 3.2,
+    "similarity": 0.902,
+    "identical": false,
+    "sentences": [
+      6,
+      3
+    ],
+    "problems": [],
+    "text": "Our dog is old and sleeps most of the day. However, he gets up when he hears the gate, thinking it might be my brother. My brother moved to Canada in 2019, and the dog has not stopped waiting for him."
+  },
+  {
+    "id": "personal-7",
+    "category": "personal",
+    "level": "Advanced",
+    "seconds": 3.6,
+    "similarity": 0.943,
+    "identical": false,
+    "sentences": [
+      6,
+      6
+    ],
+    "problems": [
+      {
+        "code": "names",
+        "message": "Names that were not in your text: This."
+      }
+    ],
+    "text": "I failed my driving test twice. The first time, I went too slowly. The second time, I went too fast. On the third attempt, I had the same examiner. She said, \"I remember you.\" This time, I drove at the correct speed, and I passed."
+  },
+  {
+    "id": "personal-8",
+    "category": "personal",
+    "level": "Advanced",
+    "seconds": 3.5,
+    "similarity": 0.887,
+    "identical": false,
+    "sentences": [
+      6,
+      5
+    ],
+    "problems": [
+      {
+        "code": "advice",
+        "message": "A word such as should was removed, which could change the claim."
+      }
+    ],
+    "text": "There is a tree outside my window. It is a mango tree. It gives no fruit because the soil is poor. My mother suggests we cut it down, but I do not want to. The birds use it in the morning, and I enjoy listening to them."
+  },
+  {
+    "id": "learner-1",
+    "category": "learner",
+    "level": "Advanced",
+    "seconds": 3.6,
+    "similarity": 0.792,
+    "identical": false,
+    "sentences": [
+      5,
+      5
+    ],
+    "problems": [],
+    "text": "Last year, I visited my uncle in Kathmandu. The city was very crowded, and I was afraid to cross the road. My uncle held my hand, as if I were a child. After a few days, I was able to cross the road alone. I was very proud of myself."
+  },
+  {
+    "id": "learner-2",
+    "category": "learner",
+    "level": "Advanced",
+    "seconds": 3.3,
+    "similarity": 0.494,
+    "identical": false,
+    "sentences": [
+      4,
+      4
+    ],
+    "problems": [
+      {
+        "code": "negation",
+        "message": "A word such as not, never or no was removed, which could change the claim."
+      }
+    ],
+    "text": "In my country, students must wear uniforms. Some students dislike this rule, believing it to be monotonous. I agree with the necessity of uniforms. When everyone wears the same attire, it becomes difficult to distinguish between those who are poor and those who are rich."
+  },
+  {
+    "id": "learner-3",
+    "category": "learner",
+    "level": "Advanced",
+    "seconds": 3.7,
+    "similarity": 0.718,
+    "identical": false,
+    "sentences": [
+      6,
+      5
+    ],
+    "problems": [],
+    "text": "My favorite teacher is Mrs. Gurung, who teaches mathematics. Before her class, I used to hate numbers. She explained every problem to me two or three times, and she never got angry. Now, I am thinking about becoming an engineer."
+  },
+  {
+    "id": "learner-4",
+    "category": "learner",
+    "level": "Advanced",
+    "seconds": 3.3,
+    "similarity": 0.659,
+    "identical": false,
+    "sentences": [
+      5,
+      5
+    ],
+    "problems": [],
+    "text": "The internet has many advantages. We can find information very quickly. We can also talk with friends who live far away. However, it also has disadvantages. Some people spend more than 8 hours a day on the internet and do not get enough sleep."
+  },
+  {
+    "id": "learner-5",
+    "category": "learner",
+    "level": "Advanced",
+    "seconds": 3.4,
+    "similarity": 0.763,
+    "identical": false,
+    "sentences": [
+      5,
+      6
+    ],
+    "problems": [
+      {
+        "code": "facts",
+        "message": "Missing or changed: 3."
+      }
+    ],
+    "text": "When I arrived at the airport, my bag was not there. I waited for two hours. The woman in the office told me that my bag was in Doha. I was very angry, but she was kind. She gave me a toothbrush. My bag arrived three days later."
+  },
+  {
+    "id": "learner-6",
+    "category": "learner",
+    "level": "Advanced",
+    "seconds": 3.3,
+    "similarity": 0.813,
+    "identical": false,
+    "sentences": [
+      4,
+      4
+    ],
+    "problems": [],
+    "text": "I want to improve my English because I aspire to work in a hotel. Every day, I listen to the radio and write new words in a small book. My friend suggests that I should speak more. However, I am shy, which makes it difficult for me."
+  },
+  {
+    "id": "learner-7",
+    "category": "learner",
+    "level": "Advanced",
+    "seconds": 3.4,
+    "similarity": 0.674,
+    "identical": false,
+    "sentences": [
+      5,
+      5
+    ],
+    "problems": [
+      {
+        "code": "negation",
+        "message": "A word such as not, never or no was added, which could change the claim."
+      }
+    ],
+    "text": "People in my village grow rice and potatoes. This year, the rain came late, resulting in a smaller harvest. Many young people are leaving for the city. If no one stays, who will take care of the fields? I am worried about this."
+  },
+  {
+    "id": "learner-8",
+    "category": "learner",
+    "level": "Advanced",
+    "seconds": 3.1,
+    "similarity": 0.795,
+    "identical": false,
+    "sentences": [
+      4,
+      3
+    ],
+    "problems": [],
+    "text": "The book was more compelling than the film. In the film, they cut out the part about the sister, which is crucial for understanding why the man is sad. I recommend reading the book first and then watching the film."
+  },
+  {
+    "id": "cited-1",
+    "category": "cited",
+    "level": "Advanced",
+    "seconds": 3.9,
+    "similarity": 0.956,
+    "identical": false,
+    "sentences": [
+      4,
+      4
+    ],
+    "problems": [
+      {
+        "code": "facts",
+        "message": "Missing or changed: [4, 5], [4]."
+      },
+      {
+        "code": "facts",
+        "message": "Added: 4, 5."
+      }
+    ],
+    "text": "The vaccine reduced hospital admissions by 63% in adults over 70 (Lindqvist, 2022). In contrast, it did not reduce admissions in adults under 40 (Lindqvist, 2022). Protection may decline after six months. The authors advise that boosters should be considered for older adults (Lindqvist, 4; 5)."
+  },
+  {
+    "id": "cited-2",
+    "category": "cited",
+    "level": "Advanced",
+    "seconds": 3.5,
+    "similarity": 0.857,
+    "identical": false,
+    "sentences": [
+      4,
+      4
+    ],
+    "problems": [
+      {
+        "code": "facts",
+        "message": "Missing or changed: “every well will be tested by May”."
+      },
+      {
+        "code": "possibility",
+        "message": "A word such as may, might or could was removed, which could change the claim."
+      }
+    ],
+    "text": "According to the report at https://example.org/water-2021, 27% of wells in the district were unsafe. The report did not name the wells. Officials informed the Daily Courier that every well would be tested by May. Testing these wells is expected to cost $310,000."
+  },
+  {
+    "id": "cited-3",
+    "category": "cited",
+    "level": "Advanced",
+    "seconds": 3.8,
+    "similarity": 0.8,
+    "identical": false,
+    "sentences": [
+      5,
+      5
+    ],
+    "problems": [
+      {
+        "code": "facts",
+        "message": "Added: “On the Origin of Species”."
+      }
+    ],
+    "text": "Darwin returned to England in October 1836. He did not publish \"On the Origin of Species\" until 1859. Some historians contend that he was concerned about the potential backlash from the Church (Desmond, 1991). Others suggest that he required additional evidence (van Wyhe, 2007). Both explanations may be valid."
+  },
+  {
+    "id": "cited-4",
+    "category": "cited",
+    "level": "Advanced",
+    "seconds": 3.9,
+    "similarity": 0.796,
+    "identical": false,
+    "sentences": [
+      5,
+      4
+    ],
+    "problems": [
+      {
+        "code": "facts",
+        "message": "Missing or changed: [12]."
+      },
+      {
+        "code": "facts",
+        "message": "Added: 12."
+      },
+      {
+        "code": "obligation",
+        "message": "A word such as must was removed, which could change the claim."
+      }
+    ],
+    "text": "The bridge was designed by Amara Nwosu and was opened on 3 May 2014. It is 412 metres long and carries 18,000 vehicles daily. An inspection conducted in 2020 revealed rust in 12 of the 9 cables. The inspectors reported that the bridge was safe but that the cables needed to be replaced by 2026."
+  },
+  {
+    "id": "cited-5",
+    "category": "cited",
+    "level": "Advanced",
+    "seconds": 3.9,
+    "similarity": 0.591,
+    "identical": false,
+    "sentences": [
+      4,
+      3
+    ],
+    "problems": [
+      {
+        "code": "facts",
+        "message": "Missing or changed: 12."
+      }
+    ],
+    "text": "North Clinic treated 12 patients, all of whom recovered. In contrast, South Clinic treated 18 patients, with 15 recovering and 3 not recovering. The disparity in recovery rates may be attributed to the age of the patients; those at South Clinic were generally older (Iyer, 2019)."
+  },
+  {
+    "id": "cited-6",
+    "category": "cited",
+    "level": "Advanced",
+    "seconds": 3.5,
+    "similarity": 0.653,
+    "identical": false,
+    "sentences": [
+      4,
+      4
+    ],
+    "problems": [
+      {
+        "code": "facts",
+        "message": "Missing or changed: [3], “will not rise before 2027”."
+      },
+      {
+        "code": "facts",
+        "message": "Added: 2027."
+      }
+    ],
+    "text": "Minister Elena Rossi stated that the tax would not increase until at least 2027. The opposition, led by Tomas Berg, disagreed. Berg highlighted a budget gap of 2.1 billion euros. Economists at Delft predicted a modest rise in the tax, though they acknowledged that their model might be inaccurate."
+  },
+  {
+    "id": "cited-7",
+    "category": "cited",
+    "level": "Advanced",
+    "seconds": 3.9,
+    "similarity": 0.792,
+    "identical": false,
+    "sentences": [
+      4,
+      3
+    ],
+    "problems": [],
+    "text": "The trial enrolled 150 participants in 2017, with half receiving the drug and the other half receiving a placebo. Pain scores decreased by 2.3 points in the drug group and by 2.1 points in the placebo group (Kaur, 2018). Based on this trial, the drug should not be recommended."
+  },
+  {
+    "id": "cited-8",
+    "category": "cited",
+    "level": "Advanced",
+    "seconds": 7.7,
+    "similarity": 0.592,
+    "identical": false,
+    "sentences": [
+      5,
+      4
+    ],
+    "problems": [
+      {
+        "code": "possibility",
+        "message": "A word such as may, might or could was added, which could change the claim."
+      }
+    ],
+    "text": "Lake Chad has shrunk since 1963 (UNEP, 2008). Climate change and irrigation practices are two significant causes of this reduction. Recent measurements indicate that the lake may no longer be shrinking [9]. However, the surface area alone may not fully reflect the situation, as much of the water is now stored underground."
+  },
+  {
+    "id": "good-1",
+    "category": "good",
+    "level": "Advanced",
+    "seconds": 9.8,
+    "similarity": 0.892,
+    "identical": false,
+    "sentences": [
+      3,
+      3
+    ],
+    "problems": [],
+    "text": "The kitchen smelled of cardamom and wet wool. Outside, the rain had settled, so nobody hurried. My aunt poured the tea and pushed the sugar towards me, asking without looking up whether I was happy."
+  },
+  {
+    "id": "good-2",
+    "category": "good",
+    "level": "Advanced",
+    "seconds": 4.7,
+    "similarity": 0.842,
+    "identical": false,
+    "sentences": [
+      2,
+      2
+    ],
+    "problems": [],
+    "text": "Most maps of the valley show only one road. There are actually three, but two of them are used by goats, and the goats are not consulted by cartographers."
+  },
+  {
+    "id": "good-3",
+    "category": "good",
+    "level": "Advanced",
+    "seconds": 3.1,
+    "similarity": 1,
+    "identical": false,
+    "sentences": [
+      3,
+      3
+    ],
+    "problems": [],
+    "text": "Please send the signed form by Friday, 6 June. If you cannot sign it digitally, print it, sign it, and post it to the address below. We will confirm receipt within two working days."
+  },
+  {
+    "id": "good-4",
+    "category": "good",
+    "level": "Advanced",
+    "seconds": 3.2,
+    "similarity": 0.781,
+    "identical": false,
+    "sentences": [
+      3,
+      3
+    ],
+    "problems": [],
+    "text": "Caffeine blocks adenosine, a chemical that makes us feel sleepy. However, it does not eliminate tiredness; instead, it masks it. When the caffeine wears off, the tiredness remains, often accompanied by renewed interest."
+  },
+  {
+    "id": "good-5",
+    "category": "good",
+    "level": "Advanced",
+    "seconds": 3.2,
+    "similarity": 1,
+    "identical": false,
+    "sentences": [
+      2,
+      2
+    ],
+    "problems": [],
+    "text": "The committee rejected the proposal not because it was expensive, but because nobody could explain who would maintain the system after 2025. A cheaper plan with a named owner would probably have passed."
+  },
+  {
+    "id": "good-6",
+    "category": "good",
+    "level": "Advanced",
+    "seconds": 3.4,
+    "similarity": 0.865,
+    "identical": false,
+    "sentences": [
+      3,
+      3
+    ],
+    "problems": [
+      {
+        "code": "negation",
+        "message": "A word such as not, never or no was added, which could change the claim."
+      }
+    ],
+    "text": "We tested the pump for 200 hours at full load. It failed once, at hour 163, when a seal split. We replaced the seal with a thicker one and repeated the test, which did not result in any faults."
+  },
+  {
+    "id": "good-7",
+    "category": "good",
+    "level": "Advanced",
+    "seconds": 3.3,
+    "similarity": 0.882,
+    "identical": false,
+    "sentences": [
+      2,
+      2
+    ],
+    "problems": [],
+    "text": "She read the letter twice, folding it along its old creases before putting it back in the drawer. Some answers come too late to be useful, but she was glad to have this one."
+  },
+  {
+    "id": "good-8",
+    "category": "good",
+    "level": "Advanced",
+    "seconds": 3.4,
+    "similarity": 0.985,
+    "identical": false,
+    "sentences": [
+      2,
+      2
+    ],
+    "problems": [],
+    "text": "Reading aloud slows you down, and that is the point. Your ear catches what your eye forgives: the sentence that never ends, the word used three times, and the joke that is not funny."
+  },
+  {
+    "id": "long-1",
+    "category": "long",
+    "level": "Advanced",
+    "seconds": 6.1,
+    "similarity": 0.983,
+    "identical": false,
+    "sentences": [
+      13,
+      13
+    ],
+    "problems": [],
+    "text": "Remote learning became common in 2020. It became common as schools were closed. Many teachers had not taught online before. Many teachers had to learn quickly. They used video calls and shared documents.\n\nThe experience was not the same for every student. Students who had a quiet room and a laptop could continue their work. Students who shared one phone with three siblings could not. A survey by Okafor (2021) found that 34% of rural students attended fewer than half of their lessons.\n\nSchools should learn from this. Lending laptops is useful, but it is not enough. Families may also need help with the cost of data. Some of this help could come from local government."
+  },
+  {
+    "id": "long-2",
+    "category": "long",
+    "level": "Advanced",
+    "seconds": 6,
+    "similarity": 0.951,
+    "identical": false,
+    "sentences": [
+      16,
+      16
+    ],
+    "problems": [],
+    "text": "The Old Mill\nThe mill was built in 1842. It was built by the Harrow family. It was used to make flour for the town. The flour was sold in the market on Saturdays. The mill stopped working in 1931.\n\nRestoration\nA group of volunteers started restoring the mill in 2009. They did not have much money. They raised £60,000 in two years. The money was used to repair both the roof and the wheel. The wheel turns again, although it does not make flour.\n\nVisiting\nThe mill is open on Sundays. Visitors must wear flat shoes due to the steep stairs. Children under 8 should stay with an adult."
+  },
+  {
+    "id": "long-3",
+    "category": "long",
+    "level": "Advanced",
+    "seconds": 5.9,
+    "similarity": 0.954,
+    "identical": false,
+    "sentences": [
+      13,
+      13
+    ],
+    "problems": [],
+    "text": "Nepal is a country in South Asia. It lies between India and China. It has mountains in the north and plains in the south. The plains are called the Terai. Most of the food is grown in the Terai.\n\nTourism is important for the economy. Many tourists come to walk in the mountains. In 2019, the country received 1.19 million visitors. In 2020, the number fell due to the pandemic. Some villages that relied on trekking lost most of their income.\n\nThe government might reduce permit fees to attract visitors. This may help hotels. It would not solve every problem, because bad roads also keep visitors away."
+  },
+  {
+    "id": "long-4",
+    "category": "long",
+    "level": "Advanced",
+    "seconds": 5.2,
+    "similarity": 0.979,
+    "identical": false,
+    "sentences": [
+      13,
+      13
+    ],
+    "problems": [],
+    "text": "Dear Ms Okoye,\n\nI am writing to you regarding the apartment at 22 Cedar Road. I viewed the apartment on 3 April. I liked the apartment very much. However, there were some problems that I noticed. The heating was not working. There was also a leak under the sink.\n\nI would like to rent the apartment. I could move in on 1 May. Before I sign, the heating must be repaired, and the leak must be fixed. I would also like to know if the rent of $950 includes water.\n\nKind regards,\nDaniel Reyes"
+  },
+  {
+    "id": "long-5",
+    "category": "long",
+    "level": "Advanced",
+    "seconds": 6.1,
+    "similarity": 0.969,
+    "identical": false,
+    "sentences": [
+      12,
+      12
+    ],
+    "problems": [],
+    "text": "Plastic bags are cheap and light. This is why shops like them. But most bags are used once and then they are thrown away. A bag may last for hundreds of years in the ground.\n\nIn 2017, Kenya banned plastic bags. The ban was strict. People who broke the ban could be fined. Some shop owners did not like the ban because paper bags were more expensive. After two years, the streets were cleaner, but there was no reliable count of how much waste had been avoided (Njoroge, 2020).\n\nOther countries should study this example. A ban is not a complete answer. It needs cheap alternatives and people who agree with it."
+  },
+  {
+    "id": "long-6",
+    "category": "long",
+    "level": "Advanced",
+    "seconds": 10,
+    "similarity": 0.966,
+    "identical": false,
+    "sentences": [
+      9,
+      9
+    ],
+    "problems": [],
+    "text": "Project update\n\nThe new login page was finished on 12 May and was tested by the team in Hanoi.\nThe search page is not finished. It is slow because it reads every record. It may need a new index.\nThe payment page must be checked by an external auditor before launch.\n\nWe planned to launch on 1 July. We cannot launch on 1 July if the audit is late. Grace will call the auditor this week and inform everyone of the new date, if there is one."
+  },
+  {
+    "id": "long-7",
+    "category": "long",
+    "level": "Advanced",
+    "seconds": 7.3,
+    "similarity": 0.981,
+    "identical": false,
+    "sentences": [
+      14,
+      14
+    ],
+    "problems": [],
+    "text": "My first job was in a library. I was sixteen years old. I put books back on the shelves. The work was slow and quiet. I did not think that I was learning anything.\n\nOne day, an old man asked me for a book about bees. He did not know the title. He did not know the author. He said it was green. We looked for an hour. We found it behind the radiator.\n\nI remember his face when I saw it. I think about that day when my work feels small. Finding the right thing for one person is not a small thing."
+  },
+  {
+    "id": "long-8",
+    "category": "long",
+    "level": "Advanced",
+    "seconds": 6.7,
+    "similarity": 0.973,
+    "identical": false,
+    "sentences": [
+      11,
+      11
+    ],
+    "problems": [],
+    "text": "Solar panels have become cheaper since 2010. The price of panels has fallen by about 85% [2]. This fall in price has made it possible for more homes to install panels. It has also made it possible for villages without a grid to have electric light.\n\nThere are still difficulties. Panels do not produce power at night. Batteries can store power, but they are expensive. In cloudy regions, a home may produce less than half of the power it needs.\n\nGovernments could help by offering loans. Loans should be simple to apply for. In Bangladesh, more than 4 million homes received small solar systems, all in this manner (Cabraal, 2016)."
+  },
+  {
+    "id": "business-10",
+    "category": "business",
+    "level": "Advanced",
+    "seconds": 3.7,
+    "similarity": 0.725,
+    "identical": false,
+    "sentences": [
+      6,
+      3
+    ],
+    "problems": [
+      {
+        "code": "negation",
+        "message": "A word such as not, never or no was removed, which could change the claim."
+      }
+    ],
+    "text": "The training session is for new employees, who will learn how to use the till and how to handle complaints. The session lasts 90 minutes and is mandatory. Employees who miss the session must attend the next training, scheduled for September 9th."
+  }
+]

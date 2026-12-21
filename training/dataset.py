@@ -61,7 +61,9 @@ def load(path):
             for other, old_split in previous:
                 require(texts[0] != other[0], 'duplicate input')
                 if split != old_split:
-                    require(all(SequenceMatcher(None,x,y).ratio() < .92 for x in texts for y in other), 'similar material crosses splits')
+                    # quick_ratio is a cheap upper bound, which matters for many long pairs
+                    matchers = (SequenceMatcher(None,x,y) for x in texts for y in other)
+                    require(all(m.quick_ratio() < .92 or m.ratio() < .92 for m in matchers), 'similar material crosses splits')
             previous.append((texts,split))
             splits[split].append((a,b))
     if not all(splits.values()):
